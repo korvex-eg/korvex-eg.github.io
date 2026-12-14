@@ -57,9 +57,10 @@ try {
     SNAP[id] = rec; count++;
   }
   console.log('sheet snapshot: rows', count);
+  if (count < 100) throw new Error('snapshot too small: ' + count + ' rows');
 } catch (err) {
-  console.log('sheet snapshot FAILED — keeping previous snapshot:', String(err).slice(0, 160));
-  process.exit(0);
+  console.log('sheet snapshot FAILED — aborting this build:', String(err).slice(0, 200));
+  process.exit(1);
 }
 const at = new Date().toISOString();
 writeFileSync('src/sheetSnapshot.ts',

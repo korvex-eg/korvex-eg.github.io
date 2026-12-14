@@ -23,8 +23,8 @@ try {
   }
   console.log('sheet status: hidden', hidden.length, '| out', out.length, hidden.join(','));
 } catch (err) {
-  console.log('sheet status fetch failed, keeping previous file:', String(err).slice(0, 120));
-  process.exit(0);
+  console.log('sheet status fetch failed, aborting this build:', String(err).slice(0, 200));
+  process.exit(1);
 }
 writeFileSync('src/sheetStatus.ts',
   '// مولّد وقت البناء من الشيت (sheetstatus.mjs) — متعدّلوش بإيدك\nexport const HIDDEN_IDS: string[] = ' + JSON.stringify(hidden) + ';\nexport const OUT_IDS: string[] = ' + JSON.stringify(out) + ';\n');
