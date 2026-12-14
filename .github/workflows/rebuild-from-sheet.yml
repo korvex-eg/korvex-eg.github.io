@@ -1,0 +1,69 @@
+name: Rebuild from sheet
+
+# بيعيد بناء الموقع من الشيت تلقائيًا كل 20 دقيقة، وينفع تشغله بإيدك من تبويب Actions
+on:
+  schedule:
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-from-sheet
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout published site (main)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+          fetch-depth: 0
+
+      - name: Checkout site source (build-src)
+        uses: actions/checkout@v4
+        with:
+          ref: build-src
+          path: src
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: src/package-lock.json
+
+      - name: Install
+        working-directory: src
+        run: npm ci --no-audit --no-fund
+
+      # لو الشيت مش متاح الدورة دي بتفشل من هنا ومفيش أي نشر — آخر بناء بيفضل زي ما هو
+      - name: Snapshot sheet
+        working-directory: src
+        run: |
+          node syncsheet.mjs
+          node sheetstatus.mjs
+
+      - name: Build
+        working-directory: src
+        run: |
+          npx vite build
+          npx vite build --ssr src/entry-server.tsx --outDir dist-ssr
+          node prerender.mjs
+
+      - name: Publish
+        run: |
+          rsync -a --delete --exclude '.git' --exclude '.github' src/dist/ site/
+          cd site
+          git config user.name "korvex-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes since the last build."
+          else
+            git commit -m "auto rebuild from sheet"
+            git push
+          fi
