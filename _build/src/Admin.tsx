@@ -55,7 +55,7 @@ function shrink(f: File): Promise<string> {
     });
 }
 
-const sizesText = (p: Product) => (p.sizes || []).map(s => s.label + '=' + s.price + (s.was ? '~' + s.was : '')).join('; ');
+const sizesText = (p: Product) => (p.sizes || []).map(s => s.label + '=' + s.price + (s.was ? '~' + s.was : '') + (s.img ? '|' + s.img : '')).join('; ');
 const servingsOf = (name: string) => { const m = name.match(/(\d+)\s*servings/i); return m ? m[1] : ''; };
 function withServings(name: string, n: string): string {
     const v = Number(n);

@@ -301,6 +301,15 @@ import n_massgainer_14s from './photos/massgainer-14-card2-s.webp';
 import n_massgainer_15s from './photos/massgainer-15-card2-s.webp';
 import n_massgainer_16s from './photos/massgainer-16-card2-s.webp';
 
+// كارت Nitro-Tech + كروت Yava Pure Iso الجديدة
+import n_protein_5 from './photos/protein-5-card2.webp';
+import n_protein_5s from './photos/protein-5-card2-s.webp';
+import n_yava_pureiso_1kg from './photos/yava-pureiso-1kg-card2.webp';
+import n_yava_pureiso_1kgs from './photos/yava-pureiso-1kg-card2-s.webp';
+import n_yava_pureiso_2kg from './photos/yava-pureiso-2kg-card2.webp';
+import n_yava_pureiso_2kgs from './photos/yava-pureiso-2kg-card2-s.webp';
+
+
 // كروت قسم الأيزوليت الجديدة
 import n_novogen_isolate_2kg from './photos/novogen-isolate-2kg-card2.webp';
 import n_ahmedali_isolate from './photos/ahmedali-isolate-card2.webp';
@@ -416,6 +425,8 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
   'ahmedali-isolate:s': s_ahmedali_isolates,
   'redrex-isolate-1kg:s': s_redrex_isolate_1kgs,
   'redrex-isolate-2kg:s': s_redrex_isolate_2kgs,
+  'protein-5': s_protein_5,
+  'protein-5:s': s_protein_5s,
 };
 
 export const SHEET_PHOTO: Record<string,string> = {
@@ -518,7 +529,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'protein-2': s_protein_2,
   'protein-21': n_protein_21,
   'protein-4': s_protein_4,
-  'protein-5': s_protein_5,
+  'protein-5': n_protein_5,
   'protein-8': s_protein_8,
   'protein-9': s_protein_9,
   'protein-maxfit': s_protein_maxfit,
@@ -527,6 +538,9 @@ export const SHEET_PHOTO: Record<string,string> = {
   'redrex-isolate-1kg': n_redrex_isolate_1kg,
   'redrex-isolate-2kg': n_redrex_isolate_2kg,
   'redrex-protein-1900': s_redrex_protein_1900,
+
+  'yava-pureiso-1kg': n_yava_pureiso_1kg,
+  'yava-pureiso-2kg': n_yava_pureiso_2kg,
 };
 
 export const SHEET_PHOTO_S: Record<string,string> = {
@@ -629,7 +643,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'protein-2': s_protein_2s,
   'protein-21': n_protein_21s,
   'protein-4': s_protein_4s,
-  'protein-5': s_protein_5s,
+  'protein-5': n_protein_5s,
   'protein-8': s_protein_8s,
   'protein-9': s_protein_9s,
   'protein-maxfit': s_protein_maxfits,
@@ -638,4 +652,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'redrex-isolate-1kg': n_redrex_isolate_1kgs,
   'redrex-isolate-2kg': n_redrex_isolate_2kgs,
   'redrex-protein-1900': s_redrex_protein_1900s,
+
+  'yava-pureiso-1kg': n_yava_pureiso_1kgs,
+  'yava-pureiso-2kg': n_yava_pureiso_2kgs,
 };

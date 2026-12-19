@@ -119,6 +119,7 @@ const spec = (name: string, noType?: boolean): string => {
 // المفتاح = id المنتج، والقيمة = نفس سطر الحجم القديم اللي كان بيتحسب من الاسم
 const SPEC_LABEL: Record<string, string> = {
     'citrulline-1': '40 حصة · 130 جرام',
+    'protein-6': '70 حصة · 5 باوند',
     'protein-16': '90 حصة · 2.27 كجم',
     'massgainer-4': '15 حصة · 2.27 كجم',
     'massgainer-12': '18 حصة · 5.4 كجم',
@@ -233,10 +234,42 @@ const Tile = memo(function Tile({ p, qty, onBump }: { p: Product; qty: Record<st
     const q = qty[key] || 0;
     const n = q > 0 ? q : 1;
     const pct = old && old > price ? Math.round((1 - price / old) * 100) : 0;
-    const img = (flavor && p.flavorPhotos && p.flavorPhotos[flavor]) || p.photo;
-    const imgSm = (flavor && p.flavorPhotos && p.flavorPhotos[flavor]) || p.photoSm || p.photo;
+    // كروت الأحجام: صورة لكل حجم — التقليب بينها بيغيّر الحجم المختار (والسعر معاه) عشان الصورة والسعر يفضلوا متطابقين
+    const sizesArr = p.sizes || [];
+    const photoIdxs = sizesArr.map((_, i) => i).filter(i => !!sizesArr[i].photo);
+    const canFlip = photoIdxs.length > 1;
+    const goSize = (dir: number) => {
+        if (!canFlip) return;
+        const cur = photoIdxs.indexOf(si);
+        const nxt = cur < 0 ? 0 : (cur + dir + photoIdxs.length) % photoIdxs.length;
+        setSi(photoIdxs[nxt]);
+    };
+    const swipeRef = useRef<{ x: number; y: number } | null>(null);
+    const movedRef = useRef(false);
+    const onPhotoTouchStart = (e: React.TouchEvent) => { const t = e.touches[0]; swipeRef.current = { x: t.clientX, y: t.clientY }; movedRef.current = false; };
+    const onPhotoTouchEnd = (e: React.TouchEvent) => {
+        const st = swipeRef.current; swipeRef.current = null;
+        if (!st) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - st.x, dy = t.clientY - st.y;
+        if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { movedRef.current = true; goSize(dx < 0 ? 1 : -1); }
+    };
+    const onPhotoClick = (e: React.MouseEvent) => { if (movedRef.current) { movedRef.current = false; e.preventDefault(); e.stopPropagation(); } };
+    const sizePhoto = (size && size.photo) || null;
+    const sizePhotoSm = (size && size.photoSm) || sizePhoto;
+    const flavPhoto = (flavor && p.flavorPhotos && p.flavorPhotos[flavor]) || null;
+    const img = sizePhoto || flavPhoto || p.photo;
+    const imgSm = sizePhotoSm || sizePhoto || flavPhoto || p.photoSm || p.photo;
+    const flipIdx = canFlip ? photoIdxs.indexOf(si) : -1;
     return <article id={'prod-' + p.id} className={'shop-tile' + (out ? ' is-out' : '')}>
-        <Link className="shop-photo" to={'/p/' + p.id} aria-label={`${p.brand} ${p.name}`}><img src={imgSm} srcSet={imgSm !== img ? `${imgSm} 480w, ${img} 800w` : undefined} sizes="(max-width: 700px) 46vw, 240px" alt={`${p.brand} ${p.name}`} loading="lazy" decoding="async" data-alt-src={p.fbPhoto || p.photo} />{out ? <span className="shop-out-badge">غير متوفر</span> : null}</Link>
+        <div className="shop-photo-wrap">
+        <Link className="shop-photo" to={'/p/' + p.id} aria-label={`${p.brand} ${p.name}`} onClick={onPhotoClick} onTouchStart={canFlip ? onPhotoTouchStart : undefined} onTouchEnd={canFlip ? onPhotoTouchEnd : undefined}><img src={imgSm} srcSet={imgSm !== img ? `${imgSm} 480w, ${img} 800w` : undefined} sizes="(max-width: 700px) 46vw, 240px" alt={`${p.brand} ${p.name}`} loading="lazy" decoding="async" data-alt-src={p.fbPhoto || p.photo} />{out ? <span className="shop-out-badge">غير متوفر</span> : null}</Link>
+        {canFlip ? <>
+            <button type="button" className="sz-nav sz-prev" dir="ltr" aria-label="الحجم السابق" onClick={e => { e.preventDefault(); e.stopPropagation(); goSize(-1); }}>‹</button>
+            <button type="button" className="sz-nav sz-next" dir="ltr" aria-label="الحجم التالي" onClick={e => { e.preventDefault(); e.stopPropagation(); goSize(1); }}>›</button>
+            <span className="sz-dots" aria-hidden="true">{photoIdxs.map((_, k) => <i key={k} className={'sz-dot' + (k === flipIdx ? ' is-on' : '')} />)}</span>
+        </> : null}
+        </div>
         <div className="shop-body">
             <h3 className="shop-brand" dir="ltr">{p.brand}</h3>
             <Link className="shop-name pd-link" to={'/p/' + p.id} dir="ltr">{p.name}</Link>
@@ -953,8 +986,15 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
     const back = p.back || '';
     // بند ٣: الصورة الأصلية للمنتج الأول، وبعدها صور الكارت والصور الإضافية — بدل البانر الأحمر المكرر
     const rawPhoto = p.fbPhoto || p.photo;
-    const gal = [rawPhoto, front, ...(p.photos && p.photos.length ? p.photos : (back ? [back] : []))]
+    // صور الأحجام الأول في الجاليري (كارت لكل حجم)، وبعدها الصورة الأصلية وصورة النكهة وصورة الضهر
+    const sizeGals = (p.sizes || []).map(s => s.photo).filter(Boolean) as string[];
+    const gal = [...sizeGals, rawPhoto, front, ...(p.photos && p.photos.length ? p.photos : (back ? [back] : []))]
         .filter((u, i, a) => !!u && a.indexOf(u) === i);
+    const goSizeFace = (i: number) => {
+        setSi(i);
+        const ph = (p.sizes && p.sizes[i] && p.sizes[i].photo) || '';
+        if (ph) { const k = gal.indexOf(ph); if (k >= 0) setFace(k); }
+    };
     const img = gal[Math.min(face, gal.length - 1)] || front;
     const line = p.sizes && p.sizes.length > 1 && size ? size.label.replace(/\s*[-\u2013]\s*/g, ' \u00b7 ') : specLine(p);
     return <div className="pd-wrap" id="pd-scroll">
@@ -1007,7 +1047,7 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
                     {use ? <div className="pd-block pd-use"><h2 className="pd-h2">طريقة الاستخدام</h2>{has(x.freq) ? <p className="pd-freq">التكرار: {x.freq}</p> : null}{usage ? <ul className="pd-use-list">{usage.map(u => <li key={u}>{u}</li>)}</ul> : null}</div> : null}
                 </>;
             })()}
-            {p.sizes && p.sizes.length > 1 ? <div className="pd-block"><h2 className="pd-h2">الحجم</h2><div className="shop-opts">{p.sizes.map((sz, i) => <button key={sz.label} type="button" className={'shop-chip' + (i === si ? ' is-sel' : '')} onClick={() => setSi(i)}>{sz.label} · <Price v={sz.price} /></button>)}</div></div> : null}
+            {p.sizes && p.sizes.length > 1 ? <div className="pd-block"><h2 className="pd-h2">الحجم</h2><div className="shop-opts">{p.sizes.map((sz, i) => <button key={sz.label} type="button" className={'shop-chip' + (i === si ? ' is-sel' : '')} onClick={() => goSizeFace(i)}>{sz.label} · <Price v={sz.price} /></button>)}</div></div> : null}
             {p.flavors && p.flavors.length ? <div className="pd-block"><h2 className="pd-h2">الطعم</h2><FlavorPick flavors={p.flavors} value={fi} onChange={setFi} /></div> : null}
             <div className="pd-buy">
                 {out || price <= 0 ? <span className="shop-order is-disabled">{out ? 'غير متوفر حالياً' : 'السعر قريب'}</span> : <>

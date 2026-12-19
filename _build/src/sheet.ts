@@ -4,6 +4,7 @@ import { STATIC_SECTIONS, STATIC_INFO, STATIC_FAQ, STATIC_REVIEWS } from './shee
 import { PRICE_DATE } from './priceDate';
 import brandLogo from './photos/brand-logo.webp';
 import { SHEET_PHOTO, SHEET_PHOTO_S } from './sheetPhotos';
+import { SHEET_SIZE_PHOTO } from './sizePhotos';
 import { HIDDEN_IDS } from './sheetStatus';
 import verifiedFront0 from './photos/protein-15-verified-front.webp';
 import verifiedFront1 from './photos/massgainer-8-verified-front.webp';
@@ -164,25 +165,38 @@ const num = (x: any): number | null => {
 const str = (x: any): string => (x == null ? '' : String(x)).trim();
 const list = (x: any): string[] => str(x).split(/[;؛]/).map(s => s.trim()).filter(Boolean);
 
-function parseSizes(x: any): { label: string; price: number; was?: number }[] | undefined {
+function parseSizes(x: any): { label: string; price: number; was?: number; img?: string }[] | undefined {
     const t = str(x);
     if (!t) return undefined;
-    const out: { label: string; price: number; was?: number }[] = [];
+    const out: { label: string; price: number; was?: number; img?: string }[] = [];
     for (const part of t.split(/[;؛]/)) {
-        let core = part; let wasv: number | null = null;
-        const ti = part.lastIndexOf('~');
-        if (ti > 0) { core = part.slice(0, ti); wasv = num(part.slice(ti + 1)); }
+        let core = part; let wasv: number | null = null; let url: string | null = null;
+        // صورة الحجم: آخر الحجم بعد | — مثال: "1.5 كجم=2200|https://…"
+        const pi = core.indexOf('|');
+        if (pi > 0) { url = core.slice(pi + 1).trim(); core = core.slice(0, pi); }
+        const ti = core.lastIndexOf('~');
+        if (ti > 0) { wasv = num(core.slice(ti + 1)); core = core.slice(0, ti); }
         const i = core.lastIndexOf('=');
         if (i < 0) continue;
         const label = core.slice(0, i).trim();
         const price = num(core.slice(i + 1));
         if (label && price != null && price > 0) {
-            const o: { label: string; price: number; was?: number } = { label, price };
+            const o: { label: string; price: number; was?: number; img?: string } = { label, price };
             if (wasv != null && wasv > price) o.was = wasv;
+            if (url && /^https?:\/\//i.test(url)) o.img = url;
             out.push(o);
         }
     }
     return out.length ? out : undefined;
+}
+
+// كروت الأحجام المولّدة وقت البناء (sizecards.mjs) — لو مفيش، الحجم بيرجع للصورة الحالية زي الأول
+function withSizePhotos(id: string, sizes: any) {
+    if (!sizes || !sizes.length) return sizes;
+    return sizes.map((x: any, i: number) => {
+        const ph = SHEET_SIZE_PHOTO[id + ':' + i];
+        return ph ? { ...x, photo: ph.big, photoSm: ph.small } : x;
+    });
 }
 
 // بند ٣١: صفوف الأقسام بتتطبق من نسخة البناء الأول وبعدها من الشيت الحيّ (لو موجود)
@@ -226,7 +240,7 @@ function buildSiteData(tabs: Tabs | null): SiteData {
             photo: matching ? preferred.asset : (SHEET_PHOTO[id] || r.img || bundled),
             fbPhoto: SHEET_PHOTO[id] || bundled,
             photoSm: SHEET_PHOTO_S[id],
-            sizes: r.sizes ? r.sizes.map(x => ({ ...x })) : undefined,
+            sizes: r.sizes ? withSizePhotos(id, r.sizes.map(x => ({ ...x }))) : undefined,
             flavors: r.flavors && r.flavors.length ? r.flavors.slice() : undefined,
             flavorPhotos: !matching && EXTRAS[id] && EXTRAS[id].flavorPhotos ? { ...EXTRAS[id].flavorPhotos } : undefined,
             desc: r.desc || undefined,
@@ -271,7 +285,7 @@ function buildSiteData(tabs: Tabs | null): SiteData {
                 const dsc2 = num(row.discount ?? row['11']); if (dsc2 != null) p.disc = dsc2 > 0 ? dsc2 : undefined;
                 const fl = row.flavors ?? row['7'];
                 if (str(fl) !== '') { const l = list(fl); p.flavors = (str(fl) === '-' || str(fl) === 'بدون') ? undefined : (l.length ? l : p.flavors); }
-                const sz = parseSizes(row.sizes ?? row['8']); if (sz) p.sizes = sz;
+                const sz = parseSizes(row.sizes ?? row['8']); if (sz) p.sizes = withSizePhotos(id, sz);
                 const newSec = str(row.section ?? row['1']);
                 if (newSec && knownSections.has(newSec) && newSec !== sec) {
                     prods[sec] = prods[sec].filter(x => x.id !== id);
@@ -297,7 +311,7 @@ function buildSiteData(tabs: Tabs | null): SiteData {
                     best: num(row['الأكثر مبيعاً'] ?? row.best ?? row['15']) || undefined,
                 };
                 const fl = list(row.flavors ?? row['7']); if (fl.length) p.flavors = fl;
-                const sz = parseSizes(row.sizes ?? row['8']); if (sz) p.sizes = sz;
+                const sz = parseSizes(row.sizes ?? row['8']); if (sz) p.sizes = withSizePhotos(id, sz);
                 prods[sec].push(p);
                 byIdTmp.set(id, { p, sec });
             }
