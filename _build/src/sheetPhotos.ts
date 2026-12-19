@@ -260,6 +260,10 @@ import n_creapower_creatine_150s from './photos/creapower-creatine-150-card2-s.w
 import n_redrex_creatine_150s from './photos/redrex-creatine-150-card2-s.webp';
 import n_creapower_creatine_400s from './photos/creapower-creatine-400-card2-s.webp';
 
+// كارت بروتين protein-21 الجديد
+import n_protein_21 from './photos/protein-21-card2.webp';
+import n_protein_21s from './photos/protein-21-card2-s.webp';
+
 // كروت ماس جينر الجديدة
 import n_massgainer_0 from './photos/massgainer-0-card2.webp';
 import n_massgainer_1 from './photos/massgainer-1-card2.webp';
@@ -385,6 +389,10 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
   'massgainer-17:s': s_massgainer_17s,
   'massgainer-18:s': s_massgainer_18s,
   'massgainer-19:s': s_massgainer_19s,
+
+  // كارت بروتين protein-21 القديم — محفوظ
+  'protein-21': s_protein_21,
+  'protein-21:s': s_protein_21s,
 };
 
 export const SHEET_PHOTO: Record<string,string> = {
@@ -484,7 +492,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'protein-17': s_protein_17,
   'protein-19': s_protein_19,
   'protein-2': s_protein_2,
-  'protein-21': s_protein_21,
+  'protein-21': n_protein_21,
   'protein-4': s_protein_4,
   'protein-5': s_protein_5,
   'protein-8': s_protein_8,
@@ -594,7 +602,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'protein-17': s_protein_17s,
   'protein-19': s_protein_19s,
   'protein-2': s_protein_2s,
-  'protein-21': s_protein_21s,
+  'protein-21': n_protein_21s,
   'protein-4': s_protein_4s,
   'protein-5': s_protein_5s,
   'protein-8': s_protein_8s,
