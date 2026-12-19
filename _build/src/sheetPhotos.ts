@@ -260,6 +260,46 @@ import n_creapower_creatine_150s from './photos/creapower-creatine-150-card2-s.w
 import n_redrex_creatine_150s from './photos/redrex-creatine-150-card2-s.webp';
 import n_creapower_creatine_400s from './photos/creapower-creatine-400-card2-s.webp';
 
+// كروت ماس جينر الجديدة
+import n_massgainer_0 from './photos/massgainer-0-card2.webp';
+import n_massgainer_1 from './photos/massgainer-1-card2.webp';
+import n_massgainer_2 from './photos/massgainer-2-card2.webp';
+import n_massgainer_3 from './photos/massgainer-3-card2.webp';
+import n_massgainer_4 from './photos/massgainer-4-card2.webp';
+import n_massgainer_5 from './photos/massgainer-5-card2.webp';
+import n_massgainer_6 from './photos/massgainer-6-card2.webp';
+import n_massgainer_7 from './photos/massgainer-7-card2.webp';
+import n_massgainer_8 from './photos/massgainer-8-card2.webp';
+import n_massgainer_9 from './photos/massgainer-9-card2.webp';
+import n_massgainer_10 from './photos/massgainer-10-card2.webp';
+import n_massgainer_11 from './photos/massgainer-11-card2.webp';
+import n_massgainer_12 from './photos/massgainer-12-card2.webp';
+import n_massgainer_14 from './photos/massgainer-14-card2.webp';
+import n_massgainer_15 from './photos/massgainer-15-card2.webp';
+import n_massgainer_16 from './photos/massgainer-16-card2.webp';
+import n_massgainer_17 from './photos/massgainer-17-card2.webp';
+import n_massgainer_18 from './photos/massgainer-18-card2.webp';
+import n_massgainer_19 from './photos/massgainer-19-card2.webp';
+import n_massgainer_0s from './photos/massgainer-0-card2-s.webp';
+import n_massgainer_1s from './photos/massgainer-1-card2-s.webp';
+import n_massgainer_2s from './photos/massgainer-2-card2-s.webp';
+import n_massgainer_3s from './photos/massgainer-3-card2-s.webp';
+import n_massgainer_4s from './photos/massgainer-4-card2-s.webp';
+import n_massgainer_5s from './photos/massgainer-5-card2-s.webp';
+import n_massgainer_6s from './photos/massgainer-6-card2-s.webp';
+import n_massgainer_7s from './photos/massgainer-7-card2-s.webp';
+import n_massgainer_8s from './photos/massgainer-8-card2-s.webp';
+import n_massgainer_9s from './photos/massgainer-9-card2-s.webp';
+import n_massgainer_10s from './photos/massgainer-10-card2-s.webp';
+import n_massgainer_11s from './photos/massgainer-11-card2-s.webp';
+import n_massgainer_12s from './photos/massgainer-12-card2-s.webp';
+import n_massgainer_14s from './photos/massgainer-14-card2-s.webp';
+import n_massgainer_15s from './photos/massgainer-15-card2-s.webp';
+import n_massgainer_16s from './photos/massgainer-16-card2-s.webp';
+import n_massgainer_17s from './photos/massgainer-17-card2-s.webp';
+import n_massgainer_18s from './photos/massgainer-18-card2-s.webp';
+import n_massgainer_19s from './photos/massgainer-19-card2-s.webp';
+
 // الصور القديمة لكروت الكرياتين — محفوظة عشان الرجوع ليها في أي وقت
 export const SHEET_PHOTO_PREV: Record<string,string> = {
   'creatine-0': s_creatine_0,
@@ -305,6 +345,46 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
   'creapower-creatine-150:s': s_creapower_creatine_150s,
   'redrex-creatine-150:s': s_redrex_creatine_150s,
   'creapower-creatine-400:s': s_creapower_creatine_400s,
+
+  // كروت ماس جينر القديمة — محفوظة عشان الرجوع ليها
+  'massgainer-0': s_massgainer_0,
+  'massgainer-1': s_massgainer_1,
+  'massgainer-2': s_massgainer_2,
+  'massgainer-3': s_massgainer_3,
+  'massgainer-4': s_massgainer_4,
+  'massgainer-5': s_massgainer_5,
+  'massgainer-6': s_massgainer_6,
+  'massgainer-7': s_massgainer_7,
+  'massgainer-8': s_massgainer_8,
+  'massgainer-9': s_massgainer_9,
+  'massgainer-10': s_massgainer_10,
+  'massgainer-11': s_massgainer_11,
+  'massgainer-12': s_massgainer_12,
+  'massgainer-14': s_massgainer_14,
+  'massgainer-15': s_massgainer_15,
+  'massgainer-16': s_massgainer_16,
+  'massgainer-17': s_massgainer_17,
+  'massgainer-18': s_massgainer_18,
+  'massgainer-19': s_massgainer_19,
+  'massgainer-0:s': s_massgainer_0s,
+  'massgainer-1:s': s_massgainer_1s,
+  'massgainer-2:s': s_massgainer_2s,
+  'massgainer-3:s': s_massgainer_3s,
+  'massgainer-4:s': s_massgainer_4s,
+  'massgainer-5:s': s_massgainer_5s,
+  'massgainer-6:s': s_massgainer_6s,
+  'massgainer-7:s': s_massgainer_7s,
+  'massgainer-8:s': s_massgainer_8s,
+  'massgainer-9:s': s_massgainer_9s,
+  'massgainer-10:s': s_massgainer_10s,
+  'massgainer-11:s': s_massgainer_11s,
+  'massgainer-12:s': s_massgainer_12s,
+  'massgainer-14:s': s_massgainer_14s,
+  'massgainer-15:s': s_massgainer_15s,
+  'massgainer-16:s': s_massgainer_16s,
+  'massgainer-17:s': s_massgainer_17s,
+  'massgainer-18:s': s_massgainer_18s,
+  'massgainer-19:s': s_massgainer_19s,
 };
 
 export const SHEET_PHOTO: Record<string,string> = {
@@ -364,25 +444,25 @@ export const SHEET_PHOTO: Record<string,string> = {
   'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elite,
   'lipo6-black-uc': s_lipo6_black_uc,
   'lipo6-hardcore': s_lipo6_hardcore,
-  'massgainer-0': s_massgainer_0,
-  'massgainer-1': s_massgainer_1,
-  'massgainer-10': s_massgainer_10,
-  'massgainer-11': s_massgainer_11,
-  'massgainer-12': s_massgainer_12,
-  'massgainer-14': s_massgainer_14,
-  'massgainer-15': s_massgainer_15,
-  'massgainer-16': s_massgainer_16,
-  'massgainer-17': s_massgainer_17,
-  'massgainer-18': s_massgainer_18,
-  'massgainer-19': s_massgainer_19,
-  'massgainer-2': s_massgainer_2,
-  'massgainer-3': s_massgainer_3,
-  'massgainer-4': s_massgainer_4,
-  'massgainer-5': s_massgainer_5,
-  'massgainer-6': s_massgainer_6,
-  'massgainer-7': s_massgainer_7,
-  'massgainer-8': s_massgainer_8,
-  'massgainer-9': s_massgainer_9,
+  'massgainer-0': n_massgainer_0,
+  'massgainer-1': n_massgainer_1,
+  'massgainer-10': n_massgainer_10,
+  'massgainer-11': n_massgainer_11,
+  'massgainer-12': n_massgainer_12,
+  'massgainer-14': n_massgainer_14,
+  'massgainer-15': n_massgainer_15,
+  'massgainer-16': n_massgainer_16,
+  'massgainer-17': n_massgainer_17,
+  'massgainer-18': n_massgainer_18,
+  'massgainer-19': n_massgainer_19,
+  'massgainer-2': n_massgainer_2,
+  'massgainer-3': n_massgainer_3,
+  'massgainer-4': n_massgainer_4,
+  'massgainer-5': n_massgainer_5,
+  'massgainer-6': n_massgainer_6,
+  'massgainer-7': n_massgainer_7,
+  'massgainer-8': n_massgainer_8,
+  'massgainer-9': n_massgainer_9,
   'novogen-isolate-2kg': s_novogen_isolate_2kg,
   'preworkout-0': s_preworkout_0,
   'preworkout-1': s_preworkout_1,
@@ -474,25 +554,25 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elites,
   'lipo6-black-uc': s_lipo6_black_ucs,
   'lipo6-hardcore': s_lipo6_hardcores,
-  'massgainer-0': s_massgainer_0s,
-  'massgainer-1': s_massgainer_1s,
-  'massgainer-10': s_massgainer_10s,
-  'massgainer-11': s_massgainer_11s,
-  'massgainer-12': s_massgainer_12s,
-  'massgainer-14': s_massgainer_14s,
-  'massgainer-15': s_massgainer_15s,
-  'massgainer-16': s_massgainer_16s,
-  'massgainer-17': s_massgainer_17s,
-  'massgainer-18': s_massgainer_18s,
-  'massgainer-19': s_massgainer_19s,
-  'massgainer-2': s_massgainer_2s,
-  'massgainer-3': s_massgainer_3s,
-  'massgainer-4': s_massgainer_4s,
-  'massgainer-5': s_massgainer_5s,
-  'massgainer-6': s_massgainer_6s,
-  'massgainer-7': s_massgainer_7s,
-  'massgainer-8': s_massgainer_8s,
-  'massgainer-9': s_massgainer_9s,
+  'massgainer-0': n_massgainer_0s,
+  'massgainer-1': n_massgainer_1s,
+  'massgainer-10': n_massgainer_10s,
+  'massgainer-11': n_massgainer_11s,
+  'massgainer-12': n_massgainer_12s,
+  'massgainer-14': n_massgainer_14s,
+  'massgainer-15': n_massgainer_15s,
+  'massgainer-16': n_massgainer_16s,
+  'massgainer-17': n_massgainer_17s,
+  'massgainer-18': n_massgainer_18s,
+  'massgainer-19': n_massgainer_19s,
+  'massgainer-2': n_massgainer_2s,
+  'massgainer-3': n_massgainer_3s,
+  'massgainer-4': n_massgainer_4s,
+  'massgainer-5': n_massgainer_5s,
+  'massgainer-6': n_massgainer_6s,
+  'massgainer-7': n_massgainer_7s,
+  'massgainer-8': n_massgainer_8s,
+  'massgainer-9': n_massgainer_9s,
   'novogen-isolate-2kg': s_novogen_isolate_2kgs,
   'preworkout-0': s_preworkout_0s,
   'preworkout-1': s_preworkout_1s,
