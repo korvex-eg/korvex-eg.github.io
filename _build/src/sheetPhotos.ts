@@ -300,6 +300,19 @@ import n_massgainer_12s from './photos/massgainer-12-card2-s.webp';
 import n_massgainer_14s from './photos/massgainer-14-card2-s.webp';
 import n_massgainer_15s from './photos/massgainer-15-card2-s.webp';
 import n_massgainer_16s from './photos/massgainer-16-card2-s.webp';
+
+// كروت قسم الأيزوليت الجديدة
+import n_novogen_isolate_2kg from './photos/novogen-isolate-2kg-card2.webp';
+import n_ahmedali_isolate from './photos/ahmedali-isolate-card2.webp';
+import n_redrex_isolate_1kg from './photos/redrex-isolate-1kg-card2.webp';
+import n_redrex_isolate_2kg from './photos/redrex-isolate-2kg-card2.webp';
+import n_custom_mxdswt48 from './photos/custom-mxdswt48-card2.webp';
+import n_novogen_isolate_2kgs from './photos/novogen-isolate-2kg-card2-s.webp';
+import n_ahmedali_isolates from './photos/ahmedali-isolate-card2-s.webp';
+import n_redrex_isolate_1kgs from './photos/redrex-isolate-1kg-card2-s.webp';
+import n_redrex_isolate_2kgs from './photos/redrex-isolate-2kg-card2-s.webp';
+import n_custom_mxdswt48s from './photos/custom-mxdswt48-card2-s.webp';
+
 import n_massgainer_17s from './photos/massgainer-17-card2-s.webp';
 import n_massgainer_18s from './photos/massgainer-18-card2-s.webp';
 import n_massgainer_19s from './photos/massgainer-19-card2-s.webp';
@@ -393,10 +406,20 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
   // كارت بروتين protein-21 القديم — محفوظ
   'protein-21': s_protein_21,
   'protein-21:s': s_protein_21s,
+
+  // كروت الأيزوليت القديمة — محفوظة
+  'novogen-isolate-2kg': s_novogen_isolate_2kg,
+  'ahmedali-isolate': s_ahmedali_isolate,
+  'redrex-isolate-1kg': s_redrex_isolate_1kg,
+  'redrex-isolate-2kg': s_redrex_isolate_2kg,
+  'novogen-isolate-2kg:s': s_novogen_isolate_2kgs,
+  'ahmedali-isolate:s': s_ahmedali_isolates,
+  'redrex-isolate-1kg:s': s_redrex_isolate_1kgs,
+  'redrex-isolate-2kg:s': s_redrex_isolate_2kgs,
 };
 
 export const SHEET_PHOTO: Record<string,string> = {
-  'ahmedali-isolate': s_ahmedali_isolate,
+  'ahmedali-isolate': n_ahmedali_isolate,
   'anabolic-cuts': s_anabolic_cuts,
   'animal-cuts': s_animal_cuts,
   'black-spider-25': s_black_spider_25,
@@ -449,6 +472,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'creatine-7': n_creatine_7,
   'creatine-8': n_creatine_8,
   'creatine-9': n_creatine_9,
+  'custom-mxdswt48': n_custom_mxdswt48,
   'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elite,
   'lipo6-black-uc': s_lipo6_black_uc,
   'lipo6-hardcore': s_lipo6_hardcore,
@@ -471,7 +495,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'massgainer-7': n_massgainer_7,
   'massgainer-8': n_massgainer_8,
   'massgainer-9': n_massgainer_9,
-  'novogen-isolate-2kg': s_novogen_isolate_2kg,
+  'novogen-isolate-2kg': n_novogen_isolate_2kg,
   'preworkout-0': s_preworkout_0,
   'preworkout-1': s_preworkout_1,
   'preworkout-11': s_preworkout_11,
@@ -500,13 +524,13 @@ export const SHEET_PHOTO: Record<string,string> = {
   'protein-maxfit': s_protein_maxfit,
   'redrex-big-whey-1020': s_redrex_big_whey_1020,
   'redrex-creatine-150': n_redrex_creatine_150,
-  'redrex-isolate-1kg': s_redrex_isolate_1kg,
-  'redrex-isolate-2kg': s_redrex_isolate_2kg,
+  'redrex-isolate-1kg': n_redrex_isolate_1kg,
+  'redrex-isolate-2kg': n_redrex_isolate_2kg,
   'redrex-protein-1900': s_redrex_protein_1900,
 };
 
 export const SHEET_PHOTO_S: Record<string,string> = {
-  'ahmedali-isolate': s_ahmedali_isolates,
+  'ahmedali-isolate': n_ahmedali_isolates,
   'anabolic-cuts': s_anabolic_cutss,
   'animal-cuts': s_animal_cutss,
   'black-spider-25': s_black_spider_25s,
@@ -559,6 +583,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'creatine-7': n_creatine_7s,
   'creatine-8': n_creatine_8s,
   'creatine-9': n_creatine_9s,
+  'custom-mxdswt48': n_custom_mxdswt48s,
   'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elites,
   'lipo6-black-uc': s_lipo6_black_ucs,
   'lipo6-hardcore': s_lipo6_hardcores,
@@ -581,7 +606,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'massgainer-7': n_massgainer_7s,
   'massgainer-8': n_massgainer_8s,
   'massgainer-9': n_massgainer_9s,
-  'novogen-isolate-2kg': s_novogen_isolate_2kgs,
+  'novogen-isolate-2kg': n_novogen_isolate_2kgs,
   'preworkout-0': s_preworkout_0s,
   'preworkout-1': s_preworkout_1s,
   'preworkout-11': s_preworkout_11s,
@@ -610,7 +635,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'protein-maxfit': s_protein_maxfits,
   'redrex-big-whey-1020': s_redrex_big_whey_1020s,
   'redrex-creatine-150': n_redrex_creatine_150s,
-  'redrex-isolate-1kg': s_redrex_isolate_1kgs,
-  'redrex-isolate-2kg': s_redrex_isolate_2kgs,
+  'redrex-isolate-1kg': n_redrex_isolate_1kgs,
+  'redrex-isolate-2kg': n_redrex_isolate_2kgs,
   'redrex-protein-1900': s_redrex_protein_1900s,
 };
