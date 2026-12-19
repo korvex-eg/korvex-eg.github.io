@@ -217,6 +217,8 @@ import n_creatine_20 from './photos/creatine-20-card2.webp';
 import n_creatine_24 from './photos/creatine-24-card2.webp';
 import n_creatine_25 from './photos/creatine-25-card2.webp';
 import n_creatine_26 from './photos/creatine-26-card2.webp';
+import n_creatine_27 from './photos/creatine-27-card2.webp';
+import n_creatine_29 from './photos/creatine-29-card2.webp';
 import n_creatine_37 from './photos/creatine-37-card2.webp';
 import n_creapower_creatine_150 from './photos/creapower-creatine-150-card2.webp';
 import n_redrex_creatine_150 from './photos/redrex-creatine-150-card2.webp';
@@ -237,6 +239,8 @@ import n_creatine_20s from './photos/creatine-20-card2-s.webp';
 import n_creatine_24s from './photos/creatine-24-card2-s.webp';
 import n_creatine_25s from './photos/creatine-25-card2-s.webp';
 import n_creatine_26s from './photos/creatine-26-card2-s.webp';
+import n_creatine_27s from './photos/creatine-27-card2-s.webp';
+import n_creatine_29s from './photos/creatine-29-card2-s.webp';
 import n_creatine_37s from './photos/creatine-37-card2-s.webp';
 import n_creapower_creatine_150s from './photos/creapower-creatine-150-card2-s.webp';
 import n_redrex_creatine_150s from './photos/redrex-creatine-150-card2-s.webp';
@@ -327,6 +331,8 @@ export const SHEET_PHOTO: Record<string,string> = {
   'creatine-24': n_creatine_24,
   'creatine-25': n_creatine_25,
   'creatine-26': n_creatine_26,
+  'creatine-27': n_creatine_27,
+  'creatine-29': n_creatine_29,
   'creatine-3': n_creatine_3,
   'creatine-37': n_creatine_37,
   'creatine-4': n_creatine_4,
@@ -430,6 +436,8 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'creatine-24': n_creatine_24s,
   'creatine-25': n_creatine_25s,
   'creatine-26': n_creatine_26s,
+  'creatine-27': n_creatine_27s,
+  'creatine-29': n_creatine_29s,
   'creatine-3': n_creatine_3s,
   'creatine-37': n_creatine_37s,
   'creatine-4': n_creatine_4s,
