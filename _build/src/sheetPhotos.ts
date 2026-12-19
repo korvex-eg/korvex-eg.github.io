@@ -202,6 +202,12 @@ import s_redrex_isolate_2kgs from './photos/redrex-isolate-2kg-sheet-s.webp';
 import s_redrex_protein_1900s from './photos/redrex-protein-1900.webp';
 
 import n_creatine_0 from './photos/creatine-0-card2.webp';
+import n_creatine_0b from './photos/creatine-0-card3.webp';
+import n_creatine_38 from './photos/creatine-38-card2.webp';
+import n_creatine_39 from './photos/creatine-39-card2.webp';
+import n_creatine_40 from './photos/creatine-40-card2.webp';
+import n_creatine_41 from './photos/creatine-41-card2.webp';
+import n_creatine_42 from './photos/creatine-42-card2.webp';
 import n_creatine_1 from './photos/creatine-1-card2.webp';
 import n_creatine_2 from './photos/creatine-2-card2.webp';
 import n_creatine_3 from './photos/creatine-3-card2.webp';
@@ -225,6 +231,12 @@ import n_creapower_creatine_150 from './photos/creapower-creatine-150-card2.webp
 import n_redrex_creatine_150 from './photos/redrex-creatine-150-card2.webp';
 import n_creapower_creatine_400 from './photos/creapower-creatine-400-card2.webp';
 import n_creatine_0s from './photos/creatine-0-card2-s.webp';
+import n_creatine_0bs from './photos/creatine-0-card3-s.webp';
+import n_creatine_38s from './photos/creatine-38-card2-s.webp';
+import n_creatine_39s from './photos/creatine-39-card2-s.webp';
+import n_creatine_40s from './photos/creatine-40-card2-s.webp';
+import n_creatine_41s from './photos/creatine-41-card2-s.webp';
+import n_creatine_42s from './photos/creatine-42-card2-s.webp';
 import n_creatine_1s from './photos/creatine-1-card2-s.webp';
 import n_creatine_2s from './photos/creatine-2-card2-s.webp';
 import n_creatine_3s from './photos/creatine-3-card2-s.webp';
@@ -251,6 +263,7 @@ import n_creapower_creatine_400s from './photos/creapower-creatine-400-card2-s.w
 // الصور القديمة لكروت الكرياتين — محفوظة عشان الرجوع ليها في أي وقت
 export const SHEET_PHOTO_PREV: Record<string,string> = {
   'creatine-0': s_creatine_0,
+  'creatine-0:card2': n_creatine_0,
   'creatine-1': s_creatine_1,
   'creatine-2': s_creatine_2,
   'creatine-3': s_creatine_3,
@@ -323,7 +336,12 @@ export const SHEET_PHOTO: Record<string,string> = {
   'citrulline-8': s_citrulline_8,
   'creapower-creatine-150': n_creapower_creatine_150,
   'creapower-creatine-400': n_creapower_creatine_400,
-  'creatine-0': n_creatine_0,
+  'creatine-0': n_creatine_0b,
+  'creatine-38': n_creatine_38,
+  'creatine-39': n_creatine_39,
+  'creatine-40': n_creatine_40,
+  'creatine-41': n_creatine_41,
+  'creatine-42': n_creatine_42,
   'creatine-1': n_creatine_1,
   'creatine-12': n_creatine_12,
   'creatine-13': n_creatine_13,
@@ -428,7 +446,12 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'citrulline-8': s_citrulline_8s,
   'creapower-creatine-150': n_creapower_creatine_150s,
   'creapower-creatine-400': n_creapower_creatine_400s,
-  'creatine-0': n_creatine_0s,
+  'creatine-0': n_creatine_0bs,
+  'creatine-38': n_creatine_38s,
+  'creatine-39': n_creatine_39s,
+  'creatine-40': n_creatine_40s,
+  'creatine-41': n_creatine_41s,
+  'creatine-42': n_creatine_42s,
   'creatine-1': n_creatine_1s,
   'creatine-12': n_creatine_12s,
   'creatine-13': n_creatine_13s,
