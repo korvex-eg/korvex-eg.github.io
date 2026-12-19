@@ -308,6 +308,8 @@ import n_yava_pureiso_1kg from './photos/yava-pureiso-1kg-card2.webp';
 import n_yava_pureiso_1kgs from './photos/yava-pureiso-1kg-card2-s.webp';
 import n_yava_pureiso_2kg from './photos/yava-pureiso-2kg-card2.webp';
 import n_yava_pureiso_2kgs from './photos/yava-pureiso-2kg-card2-s.webp';
+import n_custom_mxdt9e8y from './photos/custom-mxdt9e8y-card2.webp';
+import n_custom_mxdt9e8ys from './photos/custom-mxdt9e8y-card2-s.webp';
 
 
 // كروت قسم الأيزوليت الجديدة
@@ -484,6 +486,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'creatine-8': n_creatine_8,
   'creatine-9': n_creatine_9,
   'custom-mxdswt48': n_custom_mxdswt48,
+  'custom-mxdt9e8y': n_custom_mxdt9e8y,
   'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elite,
   'lipo6-black-uc': s_lipo6_black_uc,
   'lipo6-hardcore': s_lipo6_hardcore,
@@ -598,6 +601,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'creatine-8': n_creatine_8s,
   'creatine-9': n_creatine_9s,
   'custom-mxdswt48': n_custom_mxdswt48s,
+  'custom-mxdt9e8y': n_custom_mxdt9e8ys,
   'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elites,
   'lipo6-black-uc': s_lipo6_black_ucs,
   'lipo6-hardcore': s_lipo6_hardcores,
