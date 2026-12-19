@@ -25,7 +25,7 @@ export function jsonld(url: string): string {
     return JSON.stringify({
       '@context': 'https://schema.org', '@type': 'Organization', name: 'KORVEX',
       alternateName: 'كورفكس', url: ORIGIN + '/', areaServed: 'EG',
-      description: 'مكملات رياضية أصلية في مصر: بروتين، كرياتين، ماس جينر، بري ورك أوت. توصيل الدقهلية.',
+      description: 'مكملات رياضية أصلية في مصر: بروتين، كرياتين، ماس جينر، بري ورك أوت. توصيل لكل محافظات مصر.',
     });
   }
   const m = url.match(/^\/p\/([^/]+)/);
@@ -43,7 +43,7 @@ export function jsonld(url: string): string {
     name: String(p.brand || '') + ' ' + String(p.name || ''),
     brand: { '@type': 'Brand', name: String(p.brand || 'KORVEX') },
     sku: id, url: ORIGIN + '/p/' + id + '/',
-    description: String(p.desc || '').trim() || (p.name + ' من ' + p.brand + ' متوفر في KORVEX مع توصيل لكل الدقهلية.'),
+    description: String(p.desc || '').trim() || (p.name + ' من ' + p.brand + ' متوفر في KORVEX مع توصيل لكل محافظات مصر.'),
   };
   if (imgUrl) o.image = [imgUrl];
   if (sec && SECLAB[sec]) o.category = SECLAB[sec];
@@ -58,7 +58,7 @@ export function jsonld(url: string): string {
 }
 
 export function routes(): RouteMeta[] {
-  const out: RouteMeta[] = [{ path: '/', title: 'KORVEX - مكملات رياضية أصلية في مصر', desc: 'أشهر ماركات المكملات في مصر في مكان واحد: بروتين، كرياتين، ماس جينر، بري ورك أوت. توصيل الدقهلية.' }];
+  const out: RouteMeta[] = [{ path: '/', title: 'KORVEX - مكملات رياضية أصلية في مصر', desc: 'أشهر ماركات المكملات في مصر في مكان واحد: بروتين، كرياتين، ماس جينر، بري ورك أوت. توصيل لكل محافظات مصر.' }];
   for (const s of BUILTIN_SECTIONS) out.push({ path: s.path, title: s.label + ' | KORVEX', desc: (s.lead || s.title || s.label).slice(0, 155) });
   const seen: Record<string, boolean> = {};
   for (const p of ALL) {
@@ -68,11 +68,11 @@ export function routes(): RouteMeta[] {
       out.push({ path: '/p/' + p.id, title: 'المنتج مش موجود | KORVEX', desc: 'المنتج ده مش متاح دلوقتي في KORVEX.', noindex: true, inSitemap: false, noCanon: true });
       continue;
     }
-    const d = p.desc && String(p.desc).trim() ? String(p.desc).trim() : (p.name + ' من ' + p.brand + ' متوفر في KORVEX مع توصيل لكل الدقهلية.');
+    const d = p.desc && String(p.desc).trim() ? String(p.desc).trim() : (p.name + ' من ' + p.brand + ' متوفر في KORVEX مع توصيل لكل محافظات مصر.');
     out.push({ path: '/p/' + p.id, title: p.brand + ' ' + p.name + ' | KORVEX', desc: d.slice(0, 155), inSitemap: Number(p.price) > 0 && !OUT.has(p.id) });
   }
   out.push({ path: '/checkout', title: 'إتمام الطلب | KORVEX', desc: 'إتمام الطلب في KORVEX.', noindex: true });
-  out.push({ path: '/about', title: 'عننا | KORVEX', desc: 'KORVEX موزّع مكملات رياضية في مصر، وبيوصل داخل الدقهلية.' });
+  out.push({ path: '/about', title: 'عننا | KORVEX', desc: 'KORVEX موزّع مكملات رياضية في مصر، وبيوصل لكل محافظات مصر.' });
   out.push({ path: '/policy', title: 'السياسة والشروط | KORVEX', desc: 'البيانات، التوصيل، الأسعار، والاسترجاع في KORVEX.' });
   out.push({ path: '/admin', title: 'KORVEX', desc: '', noindex: true });
   return out;

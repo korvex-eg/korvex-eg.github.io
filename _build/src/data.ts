@@ -296,7 +296,7 @@ export const products:Record<string,Product[]>={
     {id:'protein-0',brand:"Optimum Nutrition (ON)",name:"Gold Standard Whey 907g, 29 servings",price:3100,was:3300,photo:card_protein_0,flavors:['Chocolate','Strawberry','Vanilla Ice Cream']},
     {id:'protein-1',brand:"Muscle Add",name:"Whey Add Plus 1kg, 30 servings",price:1750,was:null,photo:card_protein_1,flavors:['Chocolate Ice Cream','Vanilla Ice Cream','Strawberry Milkshake','Chocolate Peanut Butter Ice Cream'],photos:[p1b],back:p1b},
     {id:'protein-2',brand:"Red Rex (Big Ramy)",name:"All-In Protein, 30 servings",price:1450,was:1550,photo:p2,flavors:['Chocolate','Strawberry','Chocolate Peanut Butter','Vanilla']},
-    {id:'redrex-protein-1900',brand:"Red Rex (Big Ramy)",name:"All-In Protein 1.9kg, 60 servings",price:0,was:null,photo:rrProt1900},
+    {id:'redrex-protein-1900',brand:"Red Rex (Big Ramy)",name:"All-In Protein 1920g, 60 servings",price:0,was:null,photo:rrProt1900},
     {id:'protein-3',brand:"Challenger Nutrition",name:"Whey Protein 2.2kg, 66 servings",price:3350,was:3799,photo:card_protein_3,flavors:['Chocolate','Strawberry']},
     {id:'protein-4',brand:"Novogen",name:"Whey Protein 1kg",price:1800,was:1950,photo:card_protein_4,flavors:['Double Chocolate','Vanilla Ice Cream','Strawberry Milkshake']},
     {id:'protein-5',brand:"MuscleTech",name:"Nitro-Tech Whey 1.81kg",price:4000,was:null,photo:card_protein_5,flavors:['Milk Chocolate','Vanilla Cream','Cookies & Cream','Strawberry','Salted Caramel']},

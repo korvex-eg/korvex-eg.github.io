@@ -17,7 +17,7 @@ export function AboutPage() {
         <InfoBar label="عننا" />
         <section className="info-head" aria-label="عن KORVEX">
             <h1 className="cat-h1">عننا <span className="shop-en" dir="ltr">ABOUT</span></h1>
-            <p className="cat-lead">KORVEX موزّع مكملات رياضية في مصر، وبيوصل داخل الدقهلية.</p>
+            <p className="cat-lead">KORVEX موزّع مكملات رياضية في مصر، وبيوصل لكل محافظات مصر.</p>
         </section>
         <div className="info-grid">
             <div className="info-card">
@@ -66,7 +66,7 @@ export function PolicyPage() {
             </div>
             <div className="info-card">
                 <h2>التوصيل</h2>
-                <p>التوصيل داخل الدقهلية بس، من يوم لـ ٣ أيام. {SHIP_PREPAID} (انستاباي أو فودافون كاش)، وشحن مجاني كمان فوق ٢٠٠٠ ج.</p>
+                <p>التوصيل لكل محافظات مصر، من يوم لـ ٣ أيام. {SHIP_PREPAID} (انستاباي أو فودافون كاش)، وشحن مجاني كمان فوق ٢٠٠٠ ج.</p>
             </div>
             <div className="info-card">
                 <h2>الاسترجاع والاستبدال</h2>

@@ -949,3 +949,49 @@ a.shop-photo { text-decoration: none; }
 }
 .shop-body > .flavor-pick { margin-top: auto; }
 .shop-body > .flavor-pick + .shop-qty { margin-top: 6px; }
+
+/* ---- رفع صورة التحويل (الشيك أوت) ---- */
+.rcpt { margin: 10px 0 4px; }
+.rcpt-in { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.rcpt-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 100%; box-sizing: border-box; padding: 20px 14px; border-radius: 16px; border: 1.5px dashed #4a4a56; background: linear-gradient(180deg, #17171b, #101013); color: #eef0f3; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; transition: border-color .15s, background .15s; }
+.rcpt-btn:hover, .rcpt-btn:focus-within { border-color: #d92542; background: #1a1417; }
+.rcpt-btn:active { background: #1c1c22; }
+.rcpt-ico { display: inline-flex; color: #d92542; }
+.rcpt-sub { font-size: 11px; font-weight: 500; color: #9aa0a9; }
+.rcpt-done { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 14px; border: 1px solid #2f7d4f; background: #10241a; }
+.rcpt-thumb { width: 46px; height: 46px; border-radius: 10px; object-fit: cover; flex: 0 0 auto; background: #0a0a0c; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.rcpt-thumb-no { border: 1px solid #2b2b33; }
+.rcpt-meta { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.rcpt-meta strong { font-size: 13px; color: #6ee7a0; font-weight: 700; }
+.rcpt-name { font-size: 11px; color: #a8adb6; word-break: break-all; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.rcpt-change { flex: 0 0 auto; font-size: 12px; font-weight: 700; color: #eef0f3; border: 1px solid #3a3a44; background: #1c1c22; border-radius: 999px; padding: 7px 12px; cursor: pointer; }
+.rcpt-err { color: #ff8fa2; font-size: 12px; margin: 6px 0 0; }
+
+.pay-title { font-size: 15px; font-weight: 700; color: #fff; text-align: center; margin: 2px 0 2px; line-height: 1.5; }
+.pay-brands { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 2px 0 6px; }
+.pay-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #eef0f3; border: 1px solid #2b2b33; background: #141417; border-radius: 999px; padding: 6px 10px; }
+.pay-brand i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.pay-brand-vf i { background: #e60000; }
+.pay-brand-ip i { background: #6c3ff5; }
+.pay-sender { display: grid; gap: 6px; margin: 8px 0 2px; }
+.pay-sender span { font-size: 13px; color: #d4d7dd; font-weight: 700; }
+
+.pay-wa-2 { display: block; text-align: center; font-size: 12px; color: #a8adb6; text-decoration: underline; padding: 6px 0 2px; }
+
+.pay-note { color: #d4d7dd; font-size: 13px; font-weight: 700; text-align: center; margin: 2px 0 4px; line-height: 1.6; }
+
+.order-done-ok { color: #6ee7a0; font-size: 15px; font-weight: 700; margin: 0 0 6px; }
+.order-done-hint { color: #b6bac2; font-size: 13px; margin: 6px 0 0; }
+
+/* الشعار بيفتح الصفحة الرئيسية */
+a.kvx-top-en, a.solb-logo { text-decoration: none; cursor: pointer; }
+
+/* ملخص الطلب: سعر المنتجات، سطر الشحن، وبعده الإجمالي */
+.co-sum { margin: 0 0 4px; display: flex; flex-direction: column; gap: 7px; }
+.co-sum-row { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; font-size: 14px; color: #c3c8d0; }
+.co-sum-row > span { color: #b6bac2; }
+.co-sum-row > strong { color: #eef0f3; font-size: 15px; font-weight: 700; }
+.co-sum-ship > strong { color: #eef0f3; }
+.co-sum-row.co-sum-total { margin-top: 1px; padding: 9px 0 2px; border-top: 1px solid #2b2b33; color: #fff; font-size: 15px; }
+.co-sum-row.co-sum-total > span { color: #fff; font-weight: 700; }
+.co-sum-row.co-sum-total > strong { font-size: 19px; color: #fff; }

@@ -2,7 +2,7 @@ import React, { memo, useCallback, useContext, useEffect, useMemo, useRef, useSt
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Product } from './data';
 import { PDP_CONTENT } from './pdpContent';
-import { loadSiteData, BUILTIN, SiteData, SectionDef, BundleDef, Rating, SHIP_LINE, SHIP_FREE_2000, SHIP_PREPAID, PAY_NUMBER, ACTIVE_CITIES, DEFAULT_FEE } from './sheet';
+import { loadSiteData, BUILTIN, SiteData, SectionDef, BundleDef, Rating, SHIP_LINE, SHIP_FREE_2000, SHIP_PREPAID, PAY_NUMBER, ACTIVE_CITIES, DAKAHLIA, GOVERNORATES, govFee } from './sheet';
 import { Admin } from './Admin';
 import { ADMIN_ENDPOINT } from './adminConfig';
 import { AboutPage, PolicyPage } from './Info';
@@ -65,7 +65,7 @@ const trustIcons: Record<string, React.ReactNode> = {
 const TRUST = [
     { icon: 'shield', label: 'أصلي 100% بضمان' },
     { icon: 'cash', label: 'دفع عند الاستلام' },
-    { icon: 'truck', label: 'توصيل الدقهلية' },
+    { icon: 'truck', label: 'توصيل لكل المحافظات' },
     { icon: 'ret', label: 'استرجاع 14 يوم' },
 ];
 const scrollTo = (sel: string) => (e: React.MouseEvent) => { e.preventDefault(); document.querySelector(sel)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -472,10 +472,11 @@ function GlobalSearch({ qty, onBump }: { qty: Record<string, number>; onBump: (i
 
 
 
-const DELIVERY_GOV = 'الدقهلية';
 const OTHER_AREA = '__other__';
 
 const COUPON_ON = false; // خانة كود الخصم مقفولة لحد ما السكربت الجديد يتنشر
+// رفع صورة التحويل: بيتفعّل مع نسخة السكريبت اللي بتستقبل الملف
+const RECEIPT_UPLOAD = true;
 const ORDER_WS = 'https://script.google.com/macros/s/AKfycbywVt9WH6NpH01N_JuaBrjGoqHHX57eJ6o-izTsRpX0K_wNZJU3OX7x9Bdb9sMXP4Ez/exec';
 
 type CartItem = { key: string; img?: string; p: Product; size: { label: string; price: number } | null; flavor: string | null; price: number; n: number };
@@ -501,7 +502,8 @@ function cartParts(it: CartItem) {
 const PAY_LABEL = { cash: 'كاش عند الاستلام', instapay: 'انستاباي', vodafone: 'فودافون كاش' } as const;
 function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]; total: number; onClear: () => void; onDone: (pay: 'cash' | 'instapay' | 'vodafone', final: number) => void; onBump: (k: string, d: number) => void }) {
     const [name, setName] = useState('');
-    const [city, setCity] = useState(ACTIVE_CITIES.length === 1 ? ACTIVE_CITIES[0].name : '');
+    const [governorate, setGovernorate] = useState('');
+    const [city, setCity] = useState('');
     const [area, setArea] = useState('');
     const [addr, setAddr] = useState('');
     const [phone, setPhone] = useState('');
@@ -509,16 +511,22 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
     const [notes, setNotes] = useState('');
     const [pay, setPay] = useState<'cash' | 'instapay' | 'vodafone'>('cash');
     const [copied, setCopied] = useState(false);
+    const [receipt, setReceipt] = useState<File | null>(null);
+    const [receiptUrl, setReceiptUrl] = useState('');
+    const [rcptErr, setRcptErr] = useState(false);
+    const [sender, setSender] = useState('');
     const [code, setCode] = useState('');
     const [applied, setApplied] = useState<string | null>(null);
     const [codeErr, setCodeErr] = useState(false);
     const [rate, setRate] = useState(0);
     const [checking, setChecking] = useState(false);
-    const shipBase = ACTIVE_CITIES.find(c => c.name === city)?.fee ?? DEFAULT_FEE;
+    const shipBase = governorate ? govFee(governorate) : 0;
     const prepaid = pay !== 'cash';
     const ship = (prepaid || total >= FREE_SHIP_OVER) ? 0 : shipBase;
     const disc = applied ? Math.round(total * rate) : 0;
-    const final = total + ship - disc;
+    // خصم الدفع المسبق 2% على (المنتجات + الشحن)
+    const prepaidDisc = prepaid ? Math.round((total + ship) * 0.02 * 100) / 100 : 0;
+    const final = total + ship - disc - prepaidDisc;
     const applyCode = async () => {
         const c = code.trim().toUpperCase();
         if (!c) { setApplied(null); setRate(0); setCodeErr(true); return; }
@@ -531,13 +539,44 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
         } catch (e) { setApplied(null); setRate(0); setCodeErr(true); }
         setChecking(false);
     };
+    const pickReceipt = (f: File | undefined) => {
+        if (receiptUrl) { try { URL.revokeObjectURL(receiptUrl); } catch (_) { /* ignore */ } }
+        if (!f) { setReceipt(null); setReceiptUrl(''); return; }
+        setReceipt(f); setRcptErr(false);
+        try { setReceiptUrl(URL.createObjectURL(f)); } catch (_) { setReceiptUrl(''); }
+    };
     const lines = items.map((it, i) => `${i + 1}) ${it.p.brand} - ${it.p.name}${it.size ? ` (${it.size.label})` : ''}${it.flavor ? ` - ${it.flavor}` : ''} × ${it.n} = ${money(it.price * it.n)}`);
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
-        if (ORDER_WS) {
-            const payload = JSON.stringify({ time: new Date().toISOString(), products: lines.join('\n') + '\nسعر الشحن: ' + money(ship) + '\nطريقة الدفع: ' + PAY_LABEL[pay], qty: items.reduce((s, it) => s + it.n, 0), total: final, coupon: applied || '', discount: disc, name, gov: DELIVERY_GOV + ' - ' + city + ' - ' + area, addr, phone: phone + (phone2 ? ' / ' + phone2 : '') + (notes ? ' - ملاحظات: ' + notes : '') });
-            try { fetch(ORDER_WS, { method: 'POST', mode: 'no-cors', keepalive: true, body: payload }).catch(() => {}); } catch (_) {}
-        }
+        if (RECEIPT_UPLOAD && prepaid && !receipt) { setRcptErr(true); return; }
+        const base = {
+            time: new Date().toISOString(),
+            products: lines.join('\n') + '\nسعر الشحن: ' + money(ship) + '\nطريقة الدفع: ' + PAY_LABEL[pay],
+            qty: items.reduce((s2, it) => s2 + it.n, 0),
+            total: final, coupon: applied || '', discount: disc,
+            name, gov: governorate + (city ? ' - ' + city : '') + (area ? ' - ' + area : ''), addr,
+            phone: phone + (phone2 ? ' / ' + phone2 : '') + (notes ? ' - ملاحظات: ' + notes : ''),
+            sender: sender, prepaidDiscount: prepaidDisc, receipt: receipt ? receipt.name : ''
+        };
+        // بنبعت JSON عادي (نفس الشكل القديم) والصورة جواه base64 —
+        // كده السكريبت القديم يفضل شغال، والجديد يرفع الصورة على درايف ويبعتها على تليجرام.
+        const sendJson = (extra?: Record<string, unknown>) => {
+            if (!ORDER_WS) return;
+            const body = JSON.stringify(extra ? { ...base, ...extra } : base);
+            try { fetch(ORDER_WS, { method: 'POST', mode: 'no-cors', body: body }).catch(() => {}); } catch (_) { /* ignore */ }
+        };
+        if (RECEIPT_UPLOAD && receipt) {
+            try {
+                const fr = new FileReader();
+                fr.onload = () => {
+                    const s2 = String(fr.result || '');
+                    const b64 = s2.indexOf(',') >= 0 ? s2.slice(s2.indexOf(',') + 1) : '';
+                    sendJson({ receiptData: b64, receiptType: receipt.type || 'image/jpeg', receiptName: receipt.name });
+                };
+                fr.onerror = () => sendJson();
+                fr.readAsDataURL(receipt);
+            } catch (_) { sendJson(); }
+        } else sendJson();
         onDone(pay, final);
         window.scrollTo(0, 0);
     };
@@ -570,10 +609,21 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
         </div> : null}
         {codeErr ? <p className="coupon-err" role="alert">الكود مش صحيح</p> : null}
         {applied ? <p className="checkout-discount">خصم {applied}: -{Math.round(rate * 100)}% (−{money(disc)})</p> : null}
-        <p className="checkout-total">الإجمالي: <strong><Price v={total} /></strong> <span className="checkout-ship">+ شحن {ship === 0 ? 'مجاني' : <Price v={ship} />}</span>{applied ? <span className="checkout-ship">- خصم <Price v={disc} /></span> : null} = <strong><Price v={final} /></strong></p>
-        {ship === 0 ? <p className="free-nudge is-ok">الشحن عليك مجاني{prepaid ? ' (دفع مسبق)' : ''}</p> : <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني (الشحن دلوقتي <Price v={shipBase} />) — أو اختار الدفع المسبق وتوصلك مجانًا</p>}
+        <div className="co-sum">
+            <p className="co-sum-row"><span>المنتجات</span><strong><Price v={total} /></strong></p>
+            <p className="co-sum-row co-sum-ship"><span>الشحن</span><strong>{ship === 0 ? 'مجاني' : (governorate ? <Price v={ship} /> : 'بيتحدد بعد اختيار المحافظة')}</strong></p>
+            {applied ? <p className="co-sum-row"><span>خصم {applied}</span><strong>−<Price v={disc} /></strong></p> : null}
+            {prepaidDisc > 0 ? <p className="co-sum-row"><span>خصم دفع مسبق 2%</span><strong>−<Price v={prepaidDisc} /></strong></p> : null}
+            <p className="co-sum-row co-sum-total checkout-total"><span>الإجمالي</span><strong><Price v={final} /></strong></p>
+        </div>
+        {ship === 0 ? <p className="free-nudge is-ok">الشحن عليك مجاني{prepaid ? ' (دفع مسبق)' : ''}</p> : <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني — أو اختار الدفع المسبق وتوصلك مجانًا</p>}
         <input required className="shop-search" placeholder="الاسم الثلاثي *" value={name} onChange={e => setName(e.target.value)} aria-label="الاسم الثلاثي" />
-        <p className="deliv-note">التوصيل داخل محافظة {DELIVERY_GOV} بس.</p>
+        <p className="deliv-note">التوصيل لكل محافظات مصر. اختار المحافظة، وبعدها المنطقة لو محتاج.</p>
+        <select required value={governorate} onChange={e => { const g = e.target.value; setGovernorate(g); setArea(''); setCity(g === DAKAHLIA && ACTIVE_CITIES.length === 1 ? ACTIVE_CITIES[0].name : ''); }} aria-label="المحافظة">
+            <option value="" disabled>المحافظة *</option>
+            {GOVERNORATES.map(g => <option key={g} value={g}>{g}</option>)}
+        </select>
+        {governorate === DAKAHLIA ? <>
         <select required value={city} onChange={e => { setCity(e.target.value); setArea(''); }} aria-label="المدينة">
             <option value="" disabled>المدينة *</option>
             {ACTIVE_CITIES.map(c => <option key={c.name} value={c.name}>{c.name}</option>)}
@@ -583,6 +633,7 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
             {(ACTIVE_CITIES.find(c => c.name === city)?.areas || []).map(a => <option key={a} value={a}>{a}</option>)}
             <option value={OTHER_AREA}>منطقتي مش موجودة</option>
         </select>
+        </> : null}
         <textarea required className="shop-search" rows={2} placeholder="العنوان بشكل مفصل: المدينة، الحي، الشارع، علامة مميزة *" value={addr} onChange={e => setAddr(e.target.value)} aria-label="العنوان بشكل مفصل" />
         <input required className="shop-search" type="tel" inputMode="tel" pattern="01[0-9]{9}" dir="ltr" placeholder="رقم للتواصل (01xxxxxxxxx) *" value={phone} onChange={e => setPhone(e.target.value)} aria-label="رقم للتواصل" />
         <input className="shop-search" type="tel" inputMode="tel" pattern="01[0-9]{9}" dir="ltr" placeholder="رقم إضافي (اختياري)" value={phone2} onChange={e => setPhone2(e.target.value)} aria-label="رقم إضافي" />
@@ -591,10 +642,26 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
             <legend>طريقة الدفع</legend>
             {(['cash', 'instapay', 'vodafone'] as const).map(k => <label key={k} className={'pay-opt' + (pay === k ? ' is-sel' : '')}><input type="radio" name="pay" value={k} checked={pay === k} onChange={() => setPay(k)} /><span>{PAY_LABEL[k]}</span></label>)}
             {pay !== 'cash' ? <div className="pay-info">
+                <p className="pay-title">استفيد بخصم 2% وارفع صورة التحويل</p>
+                <div className="pay-brands" aria-hidden="true">
+                    <span className="pay-brand pay-brand-vf"><i />فودافون كاش</span>
+                    <span className="pay-brand pay-brand-ip"><i />انستاباي</span>
+                </div>
                 <p>حوّل المبلغ <strong>{money(final)}</strong> على {PAY_LABEL[pay]}:</p>
                 <div className="pay-num-row"><bdi className="pay-num" dir="ltr">{PAY_NUMBER}</bdi><button type="button" className="pay-copy" onClick={() => { try { navigator.clipboard.writeText(PAY_NUMBER); } catch (_) {} setCopied(true); setTimeout(() => setCopied(false), 2000); }}>{copied ? 'اتنسخ ✓' : 'انسخ الرقم'}</button></div>
-                <p className="pay-hint">⚠️ مهم: بعد التحويل ابعت صورة الإيصال على واتساب، طلبك مش بيتأكد من غيرها.</p>
-                <a className="pay-wa" href={wa('أهلا KORVEX، هبعتلك إيصال التحويل بقيمة ' + money(final) + ' (' + PAY_LABEL[pay] + ')')} target="_blank" rel="noopener noreferrer">ابعت الإيصال على واتساب</a>
+                <label className="pay-sender"><span>رقم أو حساب المرسل</span><input className="shop-search" dir="ltr" inputMode="tel" placeholder="01xxxxxxxxx" value={sender} onChange={e => setSender(e.target.value)} aria-label="رقم أو حساب المرسل" /></label>
+                <div className="rcpt">
+                    <input id="rcpt-file" className="rcpt-in" type="file" accept="image/*" aria-label="صورة التحويل" onChange={e => { pickReceipt(e.target.files ? e.target.files[0] : undefined); e.target.value = ''; }} />
+                    {!receipt
+                        ? <label className="rcpt-btn" htmlFor="rcpt-file"><span className="rcpt-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h2.2l1.3-2h9l1.3 2H20a1.5 1.5 0 0 1 1.5 1.5v8A1.5 1.5 0 0 1 20 19.5H4A1.5 1.5 0 0 1 2.5 18v-8A1.5 1.5 0 0 1 4 8.5Z"/><circle cx="12" cy="13.6" r="3.3"/></svg></span> ارفع صورة التحويل<span className="rcpt-sub">اضغط هنا واختار صورة الإيصال من معرض الصور</span></label>
+                        : <div className="rcpt-done">
+                            {receiptUrl ? <img className="rcpt-thumb" src={receiptUrl} alt="صورة التحويل" /> : <span className="rcpt-thumb rcpt-thumb-no" aria-hidden="true">🧾</span>}
+                            <span className="rcpt-meta"><strong>تم اختيار الصورة ✓</strong><span className="rcpt-name" dir="ltr">{receipt.name}</span></span>
+                            <label className="rcpt-change" htmlFor="rcpt-file">غيّر الصورة</label>
+                        </div>}
+                    {rcptErr ? <p className="rcpt-err" role="alert">لازم ترفع صورة التحويل عشان نأكد الطلب</p> : null}
+                </div>
+                <p className="pay-note">صورة التحويل هي اللي بتكمّل طلبك — ارفعها هنا مع الطلب.</p>
             </div> : null}
         </fieldset>
         <div className="basket-actions">
@@ -628,7 +695,7 @@ function CheckoutPage({ items, total, onClear, onBump }: { items: CartItem[]; to
     return <div className="co-page">
         <header className="co-head">
             <a className="co-back" href="/" onClick={(e) => { e.preventDefault(); nav('/'); }}>→ رجوع للتسوق</a>
-            <div className="solb-logo solb-logo-sm" role="img" aria-label="KORVEX"><span className="solb-en" dir="ltr">KORVEX</span><span className="solb-bar" /><span className="solb-sub" dir="ltr">SPORTS NUTRITION</span></div>
+            <a className="solb-logo solb-logo-sm" href="/" aria-label="KORVEX - الصفحة الرئيسية" onClick={(e) => { e.preventDefault(); nav('/'); }}><span className="solb-en" dir="ltr">KORVEX</span><span className="solb-bar" /><span className="solb-sub" dir="ltr">SPORTS NUTRITION</span></a>
         </header>
         <h1 className="co-title">إتمام الطلب</h1>
         <p className="co-lead">راجع طلبك واملأ بياناتك، وهيوصلنا على طول واحنا هنكلمك للتأكيد.</p>
@@ -636,7 +703,7 @@ function CheckoutPage({ items, total, onClear, onBump }: { items: CartItem[]; to
             <p className="order-done-check" aria-hidden="true">✅</p>
             <h2 className="order-done-title">وصلنا طلبك!</h2>
             <p>هنراجع الطلب ونكلمك على واتساب على رقمك لتأكيده قبل التجهيز.</p>
-            {done.pay !== 'cash' ? <div className="order-done-pay"><p className="order-done-warn">آخر خطوة: ابعت صورة إيصال التحويل على واتساب عشان نأكد طلبك.</p><p>حوّلت {money(done.final)} على {PAY_LABEL[done.pay]} ({PAY_NUMBER})</p><a className="basket-send order-done-wa" href={wa('أهلا KORVEX، دي صورة إيصال التحويل بقيمة ' + money(done.final) + ' (' + PAY_LABEL[done.pay] + ')')} target="_blank" rel="noopener noreferrer">ابعت الإيصال على واتساب</a></div> : null}
+            {done.pay !== 'cash' ? <div className="order-done-pay"><p className="order-done-ok">تم استلام طلبك مع صورة التحويل ✓</p><p>حوّلت {money(done.final)} على {PAY_LABEL[done.pay]} ({PAY_NUMBER})</p><p className="order-done-hint">هنراجع التحويل ونأكد الطلب على رقمك في أقرب وقت.</p></div> : null}
             <p className="order-done-num">لو محتاج تضيف أو تعدل حاجة، كلمنا على واتساب من اللينك تحت في الصفحة.</p>
             <RateOrder items={done.items} />
         </div> : items.length > 0 ? <Checkout items={items} total={total} onClear={onClear} onBump={onBump} onDone={(pay, final) => { setDone({ pay, final, items: items.slice() }); onClear(); }} /> : <div className="co-empty">
@@ -909,7 +976,7 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
             {site.ratings[p.id] ? <Stars r={site.ratings[p.id]} big /> : null}
             <div className="pd-price">{price > 0 ? <>{p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}<span className={'pd-avail' + (out ? ' is-out' : '')}>{out ? 'غير متوفر' : 'متوفر'}</span></div>
             {(() => { const pd = PDP_CONTENT[p.id]; const dt = pd ? ((pd.desc && pd.desc !== 'غير متوفر' ? pd.desc : '') || p.desc || '') : (p.desc || PDESC[sec ? sec.id : ''] || PDESC.protein); return dt ? <p className="pd-desc">{dt}</p> : null; })()}
-            <p className="pd-ar">{AR_CAT[sec ? sec.id : ''] || (sec ? sec.label : 'مكمل')} من <bdi dir="ltr">{p.brand}</bdi>{line ? ' — ' + line : ''}. متاح في KORVEX مع توصيل داخل الدقهلية{price > 0 ? '، بسعر ' + money(price) : ''}.</p>
+            <p className="pd-ar">{AR_CAT[sec ? sec.id : ''] || (sec ? sec.label : 'مكمل')} من <bdi dir="ltr">{p.brand}</bdi>{line ? ' — ' + line : ''}. متاح في KORVEX مع توصيل لكل محافظات مصر{price > 0 ? '، بسعر ' + money(price) : ''}.</p>
             <dl className="pd-facts">
                 {line ? <><dt>الحجم</dt><dd dir="auto">{line}</dd></> : null}
                 {p.flavors && p.flavors.length ? <><dt>النكهات</dt><dd>{p.flavors.length === 1 ? 'نكهة واحدة' : p.flavors.length + ' نكهات'}</dd></> : null}
@@ -1084,7 +1151,7 @@ export function App() {
         const prod = pid ? site.byId.get(pid) : null;
         const sec = site.sections.find(c => c.path === pn) || null;
         document.title = prod ? (prod.brand + ' ' + prod.name + ' | KORVEX') : sec ? (sec.label + ' | KORVEX') : pn === '/checkout' ? 'إتمام الطلب | KORVEX' : pn === '/admin' ? 'لوحة التحكم | KORVEX' : pn === '/about' ? 'عننا | KORVEX' : pn === '/policy' ? 'السياسة والشروط | KORVEX' : 'KORVEX - مكملات رياضية أصلية في مصر';
-        const d = prod ? (prod.desc || (prod.name + ' من ' + prod.brand + ' متوفر في KORVEX مع توصيل لكل الدقهلية.')) : sec ? (sec.lead || sec.title || sec.label) : pn === '/about' ? 'KORVEX موزّع مكملات رياضية في مصر، وبيوصل داخل الدقهلية.' : pn === '/policy' ? 'البيانات، التوصيل، الأسعار، والاسترجاع في KORVEX.' : 'أشهر ماركات المكملات في مصر في مكان واحد: بروتين، كرياتين، ماس جينر، بري ورك أوت.';
+        const d = prod ? (prod.desc || (prod.name + ' من ' + prod.brand + ' متوفر في KORVEX مع توصيل لكل محافظات مصر.')) : sec ? (sec.lead || sec.title || sec.label) : pn === '/about' ? 'KORVEX موزّع مكملات رياضية في مصر، وبيوصل لكل محافظات مصر.' : pn === '/policy' ? 'البيانات، التوصيل، الأسعار، والاسترجاع في KORVEX.' : 'أشهر ماركات المكملات في مصر في مكان واحد: بروتين، كرياتين، ماس جينر، بري ورك أوت.';
         const m = document.querySelector('meta[name="description"]');
         if (m) m.setAttribute('content', String(d).slice(0, 155));
     }, [locT.pathname, site]);
@@ -1141,7 +1208,7 @@ export function App() {
     const addedItem = addedKey ? (items.find(it => it.key === addedKey) || null) : null;
     const basketPanel = items.length > 0 ? <div className="basket-card">
         <div className="basket-sum"><strong>{count}</strong> منتج في طلبك · الإجمالي <strong><Price v={total} /></strong></div>
-        {total < FREE_SHIP_OVER ? <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني (الشحن <Price v={DEFAULT_FEE} />) — أو ادفع مسبق في الشيك أوت وتوصلك مجانًا</p> : <p className="free-nudge is-ok">الشحن عليك مجاني</p>}
+        {total < FREE_SHIP_OVER ? <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني — أو ادفع مسبق في الشيك أوت وتوصلك مجانًا</p> : <p className="free-nudge is-ok">الشحن عليك مجاني</p>}
         <div className="basket-actions">
             <a className="basket-send" href="/checkout" onClick={(e) => { e.preventDefault(); nav('/checkout'); }}>إتمام الطلب ←</a>
             <button type="button" className="basket-clear" onClick={() => setQty({})}>مسح</button>
@@ -1186,7 +1253,7 @@ export function App() {
         </div> : null}
         {(loc.pathname || '').replace(/\/+$/, '') === '/checkout' ? null : <a className={'wa-float' + (waHidden ? ' is-hidden' : '') + (isInfo ? ' wa-float-hi' : '')} href={wa('أهلا KORVEX، عندي استفسار')} target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">{waIco}</a>}
         {loc.pathname === '/checkout' ? <CheckoutPage items={items} total={total} onClear={() => setQty({})} onBump={(k, d) => bump(k, d)} /> : <>
-        <header className="kvx-top"><button type="button" className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="قائمة المنتجات" aria-expanded={menuOpen}><span /><span /><span /></button><span className="kvx-top-en" dir="ltr">KORVEX</span><span className="kvx-top-bar" /><HeaderActions count={count} onCart={() => nav('/checkout')} /></header>
+        <header className="kvx-top"><button type="button" className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="قائمة المنتجات" aria-expanded={menuOpen}><span /><span /><span /></button><a className="kvx-top-en" href="/" dir="ltr" aria-label="KORVEX - الصفحة الرئيسية" onClick={(e) => { e.preventDefault(); nav('/'); }}>KORVEX</a><span className="kvx-top-bar" /><HeaderActions count={count} onCart={() => nav('/checkout')} /></header>
         {isInfo ? (infoPath === '/policy' ? <PolicyPage /> : <AboutPage />) : <>
         {isProduct ? null : onlyCat ? <CategoryHead cat={onlyCat} /> : <>
         <div className="solb-hero" style={{ backgroundImage: `url(/assets/hero-brand-v4.webp)` }}>
@@ -1249,7 +1316,7 @@ export function App() {
         </section>
         </>}
         <footer className="solb-foot">
-            <div className="solb-logo solb-logo-sm" role="img" aria-label="KORVEX"><span className="solb-en" dir="ltr">KORVEX</span><span className="solb-bar" /><span className="solb-sub" dir="ltr">SPORTS NUTRITION</span></div>
+            <a className="solb-logo solb-logo-sm" href="/" aria-label="KORVEX - الصفحة الرئيسية" onClick={(e) => { e.preventDefault(); nav('/'); }}><span className="solb-en" dir="ltr">KORVEX</span><span className="solb-bar" /><span className="solb-sub" dir="ltr">SPORTS NUTRITION</span></a>
             <p className="foot-links"><a href="/about" onClick={e => { e.preventDefault(); nav('/about'); }}>عننا</a><span aria-hidden="true">·</span><a href="/policy" onClick={e => { e.preventDefault(); nav('/policy'); }}>السياسة والشروط</a></p>
             <p className="solb-social"><a href={wa('أهلا KORVEX، عندي استفسار')} target="_blank" rel="noopener noreferrer">كلمنا على واتساب</a><a className="solb-ico" href="https://instagram.com/korvex.eg" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.25.07 1.65.07 4.85s0 3.6-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.25.06-1.65.07-4.85.07s-3.6 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.2 8.8 2.2 12 2.2Zm0 1.98c-3.14 0-3.5.01-4.74.07-.9.04-1.39.19-1.71.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.32-.28.81-.32 1.71-.06 1.24-.07 1.6-.07 4.74s.01 3.5.07 4.74c.04.9.19 1.39.32 1.71.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.13.81.28 1.71.32 1.24.06 1.6.07 4.74.07s3.5-.01 4.74-.07c.9-.04 1.39-.19 1.71-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.32.28-.81.32-1.71.06-1.24.07-1.6.07-4.74s-.01-3.5-.07-4.74c-.04-.9-.19-1.39-.32-1.71a2.85 2.85 0 0 0-.69-1.06 2.85 2.85 0 0 0-1.06-.69c-.32-.13-.81-.28-1.71-.32-1.24-.06-1.6-.07-4.74-.07Zm0 3.37a4.45 4.45 0 1 1 0 8.9 4.45 4.45 0 0 1 0-8.9Zm0 1.98a2.47 2.47 0 1 0 0 4.94 2.47 2.47 0 0 0 0-4.94Zm4.66-2.2a1.04 1.04 0 1 1 0 2.08 1.04 1.04 0 0 1 0-2.08Z"/></svg></a><a className="solb-ico" href="https://www.facebook.com/people/Korvex-Sports-Nutrition/61596767356055/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.5-3.91 3.77-3.91 1.09 0 2.23.2 2.23.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22c4.78-.76 8.45-4.92 8.45-9.94Z"/></svg></a></p>
             <p><a href={wa('أهلا KORVEX، عندي بلاغ/شكوى:')} target="_blank" rel="noopener noreferrer">بلاغات وشكاوى</a></p>

@@ -94,12 +94,18 @@ export const DELIVERY_CITIES: DeliveryCity[] = [
     ...['طلخا', 'منية النصر', 'دكرنس', 'ميت غمر', 'السنبلاوين', 'بلقاس', 'شربين', 'أجا', 'المنزلة', 'المطرية', 'بني عبيد', 'تمي الأمديد', 'الجمالية', 'ميت سلسيل', 'الكردي', 'محلة دمنة', 'نبروه', 'جمصة'].map(name => ({ name, on: false, fee: 70, areas: [] as string[] })),
 ];
 export const ACTIVE_CITIES = DELIVERY_CITIES.filter(c => c.on && c.areas.length > 0);
+// محافظات مصر الـ٢٧ — الدقهلية الأولانية (هي الأساس)، وباقي المحافظات وراها.
+export const DAKAHLIA = 'الدقهلية';
+export const FEE_DAKAHLIA = 50;
+export const FEE_OTHER_GOV = 75;
+export const GOVERNORATES: string[] = [DAKAHLIA, 'القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الشرقية', 'البحيرة', 'المنوفية', 'الغربية', 'كفر الشيخ', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'شمال سيناء', 'جنوب سيناء', 'الفيوم', 'بني سويف', 'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'البحر الأحمر', 'الوادي الجديد', 'مطروح'];
+export const govFee = (gov: string) => (gov === DAKAHLIA ? FEE_DAKAHLIA : FEE_OTHER_GOV);
 export const DEFAULT_FEE = Math.min(...ACTIVE_CITIES.map(c => c.fee));
 const toAr = (n: number) => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
 export const HOURS_LINE = 'متاح ٢٤ ساعة لاستقبال الطلبات — الجمعة إجازة';
 export const SHIP_FREE_2000 = 'شحن مجاني فوق ٢٠٠٠ ج';
 export const SHIP_PREPAID = 'شحن مجاني عند الدفع المسبق';
-export const SHIP_LINE = 'التوصيل داخل الدقهلية بس' + '. ' + SHIP_PREPAID + '، و' + SHIP_FREE_2000 + '. التوصيل من يوم لـ ٣ أيام.';
+export const SHIP_LINE = 'التوصيل لكل محافظات مصر' + '. ' + SHIP_PREPAID + '، و' + SHIP_FREE_2000 + '. التوصيل من يوم لـ ٣ أيام.';
 export const PAY_NUMBER = '01152884715';
 const PAY_ANSWER = 'كاش عند الاستلام، أو انستاباي، أو فودافون كاش على رقم ' + PAY_NUMBER + '. بعد التحويل ابعت صورة الإيصال على واتساب.';
 const ORDER_ANSWER = 'اختار المنتج، حدّد الكمية، واضغط Order Now، املأ بياناتك واختار طريقة الدفع. طلبك بيوصلنا على طول وبنكلمك على واتساب لتأكيده.';
