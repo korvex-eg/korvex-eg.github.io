@@ -201,6 +201,93 @@ import s_redrex_isolate_1kgs from './photos/redrex-isolate-1kg-sheet-s.webp';
 import s_redrex_isolate_2kgs from './photos/redrex-isolate-2kg-sheet-s.webp';
 import s_redrex_protein_1900s from './photos/redrex-protein-1900.webp';
 
+import n_creatine_0 from './photos/creatine-0-card2.webp';
+import n_creatine_1 from './photos/creatine-1-card2.webp';
+import n_creatine_2 from './photos/creatine-2-card2.webp';
+import n_creatine_3 from './photos/creatine-3-card2.webp';
+import n_creatine_4 from './photos/creatine-4-card2.webp';
+import n_creatine_5 from './photos/creatine-5-card2.webp';
+import n_creatine_6 from './photos/creatine-6-card2.webp';
+import n_creatine_7 from './photos/creatine-7-card2.webp';
+import n_creatine_8 from './photos/creatine-8-card2.webp';
+import n_creatine_9 from './photos/creatine-9-card2.webp';
+import n_creatine_12 from './photos/creatine-12-card2.webp';
+import n_creatine_19 from './photos/creatine-19-card2.webp';
+import n_creatine_20 from './photos/creatine-20-card2.webp';
+import n_creatine_24 from './photos/creatine-24-card2.webp';
+import n_creatine_25 from './photos/creatine-25-card2.webp';
+import n_creatine_26 from './photos/creatine-26-card2.webp';
+import n_creatine_37 from './photos/creatine-37-card2.webp';
+import n_creapower_creatine_150 from './photos/creapower-creatine-150-card2.webp';
+import n_redrex_creatine_150 from './photos/redrex-creatine-150-card2.webp';
+import n_creapower_creatine_400 from './photos/creapower-creatine-400-card2.webp';
+import n_creatine_0s from './photos/creatine-0-card2-s.webp';
+import n_creatine_1s from './photos/creatine-1-card2-s.webp';
+import n_creatine_2s from './photos/creatine-2-card2-s.webp';
+import n_creatine_3s from './photos/creatine-3-card2-s.webp';
+import n_creatine_4s from './photos/creatine-4-card2-s.webp';
+import n_creatine_5s from './photos/creatine-5-card2-s.webp';
+import n_creatine_6s from './photos/creatine-6-card2-s.webp';
+import n_creatine_7s from './photos/creatine-7-card2-s.webp';
+import n_creatine_8s from './photos/creatine-8-card2-s.webp';
+import n_creatine_9s from './photos/creatine-9-card2-s.webp';
+import n_creatine_12s from './photos/creatine-12-card2-s.webp';
+import n_creatine_19s from './photos/creatine-19-card2-s.webp';
+import n_creatine_20s from './photos/creatine-20-card2-s.webp';
+import n_creatine_24s from './photos/creatine-24-card2-s.webp';
+import n_creatine_25s from './photos/creatine-25-card2-s.webp';
+import n_creatine_26s from './photos/creatine-26-card2-s.webp';
+import n_creatine_37s from './photos/creatine-37-card2-s.webp';
+import n_creapower_creatine_150s from './photos/creapower-creatine-150-card2-s.webp';
+import n_redrex_creatine_150s from './photos/redrex-creatine-150-card2-s.webp';
+import n_creapower_creatine_400s from './photos/creapower-creatine-400-card2-s.webp';
+
+// الصور القديمة لكروت الكرياتين — محفوظة عشان الرجوع ليها في أي وقت
+export const SHEET_PHOTO_PREV: Record<string,string> = {
+  'creatine-0': s_creatine_0,
+  'creatine-1': s_creatine_1,
+  'creatine-2': s_creatine_2,
+  'creatine-3': s_creatine_3,
+  'creatine-4': s_creatine_4,
+  'creatine-5': s_creatine_5,
+  'creatine-6': s_creatine_6,
+  'creatine-7': s_creatine_7,
+  'creatine-8': s_creatine_8,
+  'creatine-9': s_creatine_9,
+  'creatine-12': s_creatine_12,
+  'creatine-13': s_creatine_13,
+  'creatine-19': s_creatine_19,
+  'creatine-20': s_creatine_20,
+  'creatine-24': s_creatine_24,
+  'creatine-25': s_creatine_25,
+  'creatine-26': s_creatine_26,
+  'creatine-37': s_creatine_37,
+  'creapower-creatine-150': s_creapower_creatine_150,
+  'redrex-creatine-150': s_redrex_creatine_150,
+  'creapower-creatine-400': s_creapower_creatine_400,
+  'creatine-0:s': s_creatine_0s,
+  'creatine-1:s': s_creatine_1s,
+  'creatine-2:s': s_creatine_2s,
+  'creatine-3:s': s_creatine_3s,
+  'creatine-4:s': s_creatine_4s,
+  'creatine-5:s': s_creatine_5s,
+  'creatine-6:s': s_creatine_6s,
+  'creatine-7:s': s_creatine_7s,
+  'creatine-8:s': s_creatine_8s,
+  'creatine-9:s': s_creatine_9s,
+  'creatine-12:s': s_creatine_12s,
+  'creatine-13:s': s_creatine_13s,
+  'creatine-19:s': s_creatine_19s,
+  'creatine-20:s': s_creatine_20s,
+  'creatine-24:s': s_creatine_24s,
+  'creatine-25:s': s_creatine_25s,
+  'creatine-26:s': s_creatine_26s,
+  'creatine-37:s': s_creatine_37s,
+  'creapower-creatine-150:s': s_creapower_creatine_150s,
+  'redrex-creatine-150:s': s_redrex_creatine_150s,
+  'creapower-creatine-400:s': s_creapower_creatine_400s,
+};
+
 export const SHEET_PHOTO: Record<string,string> = {
   'ahmedali-isolate': s_ahmedali_isolate,
   'anabolic-cuts': s_anabolic_cuts,
@@ -228,26 +315,26 @@ export const SHEET_PHOTO: Record<string,string> = {
   'citrulline-5': s_citrulline_5,
   'citrulline-6': s_citrulline_6,
   'citrulline-8': s_citrulline_8,
-  'creapower-creatine-150': s_creapower_creatine_150,
-  'creapower-creatine-400': s_creapower_creatine_400,
-  'creatine-0': s_creatine_0,
-  'creatine-1': s_creatine_1,
-  'creatine-12': s_creatine_12,
+  'creapower-creatine-150': n_creapower_creatine_150,
+  'creapower-creatine-400': n_creapower_creatine_400,
+  'creatine-0': n_creatine_0,
+  'creatine-1': n_creatine_1,
+  'creatine-12': n_creatine_12,
   'creatine-13': s_creatine_13,
-  'creatine-19': s_creatine_19,
-  'creatine-2': s_creatine_2,
-  'creatine-20': s_creatine_20,
-  'creatine-24': s_creatine_24,
-  'creatine-25': s_creatine_25,
-  'creatine-26': s_creatine_26,
-  'creatine-3': s_creatine_3,
-  'creatine-37': s_creatine_37,
-  'creatine-4': s_creatine_4,
-  'creatine-5': s_creatine_5,
-  'creatine-6': s_creatine_6,
-  'creatine-7': s_creatine_7,
-  'creatine-8': s_creatine_8,
-  'creatine-9': s_creatine_9,
+  'creatine-19': n_creatine_19,
+  'creatine-2': n_creatine_2,
+  'creatine-20': n_creatine_20,
+  'creatine-24': n_creatine_24,
+  'creatine-25': n_creatine_25,
+  'creatine-26': n_creatine_26,
+  'creatine-3': n_creatine_3,
+  'creatine-37': n_creatine_37,
+  'creatine-4': n_creatine_4,
+  'creatine-5': n_creatine_5,
+  'creatine-6': n_creatine_6,
+  'creatine-7': n_creatine_7,
+  'creatine-8': n_creatine_8,
+  'creatine-9': n_creatine_9,
   'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elite,
   'lipo6-black-uc': s_lipo6_black_uc,
   'lipo6-hardcore': s_lipo6_hardcore,
@@ -298,7 +385,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'protein-9': s_protein_9,
   'protein-maxfit': s_protein_maxfit,
   'redrex-big-whey-1020': s_redrex_big_whey_1020,
-  'redrex-creatine-150': s_redrex_creatine_150,
+  'redrex-creatine-150': n_redrex_creatine_150,
   'redrex-isolate-1kg': s_redrex_isolate_1kg,
   'redrex-isolate-2kg': s_redrex_isolate_2kg,
   'redrex-protein-1900': s_redrex_protein_1900,
@@ -331,26 +418,26 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'citrulline-5': s_citrulline_5s,
   'citrulline-6': s_citrulline_6s,
   'citrulline-8': s_citrulline_8s,
-  'creapower-creatine-150': s_creapower_creatine_150s,
-  'creapower-creatine-400': s_creapower_creatine_400s,
-  'creatine-0': s_creatine_0s,
-  'creatine-1': s_creatine_1s,
-  'creatine-12': s_creatine_12s,
+  'creapower-creatine-150': n_creapower_creatine_150s,
+  'creapower-creatine-400': n_creapower_creatine_400s,
+  'creatine-0': n_creatine_0s,
+  'creatine-1': n_creatine_1s,
+  'creatine-12': n_creatine_12s,
   'creatine-13': s_creatine_13s,
-  'creatine-19': s_creatine_19s,
-  'creatine-2': s_creatine_2s,
-  'creatine-20': s_creatine_20s,
-  'creatine-24': s_creatine_24s,
-  'creatine-25': s_creatine_25s,
-  'creatine-26': s_creatine_26s,
-  'creatine-3': s_creatine_3s,
-  'creatine-37': s_creatine_37s,
-  'creatine-4': s_creatine_4s,
-  'creatine-5': s_creatine_5s,
-  'creatine-6': s_creatine_6s,
-  'creatine-7': s_creatine_7s,
-  'creatine-8': s_creatine_8s,
-  'creatine-9': s_creatine_9s,
+  'creatine-19': n_creatine_19s,
+  'creatine-2': n_creatine_2s,
+  'creatine-20': n_creatine_20s,
+  'creatine-24': n_creatine_24s,
+  'creatine-25': n_creatine_25s,
+  'creatine-26': n_creatine_26s,
+  'creatine-3': n_creatine_3s,
+  'creatine-37': n_creatine_37s,
+  'creatine-4': n_creatine_4s,
+  'creatine-5': n_creatine_5s,
+  'creatine-6': n_creatine_6s,
+  'creatine-7': n_creatine_7s,
+  'creatine-8': n_creatine_8s,
+  'creatine-9': n_creatine_9s,
   'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elites,
   'lipo6-black-uc': s_lipo6_black_ucs,
   'lipo6-hardcore': s_lipo6_hardcores,
@@ -401,7 +488,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'protein-9': s_protein_9s,
   'protein-maxfit': s_protein_maxfits,
   'redrex-big-whey-1020': s_redrex_big_whey_1020s,
-  'redrex-creatine-150': s_redrex_creatine_150s,
+  'redrex-creatine-150': n_redrex_creatine_150s,
   'redrex-isolate-1kg': s_redrex_isolate_1kgs,
   'redrex-isolate-2kg': s_redrex_isolate_2kgs,
   'redrex-protein-1900': s_redrex_protein_1900s,
