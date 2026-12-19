@@ -121,7 +121,7 @@ const SPEC_LABEL: Record<string, string> = {
     'citrulline-1': '40 حصة · 130 جرام',
     'protein-16': '90 حصة · 2.27 كجم',
     'massgainer-4': '15 حصة · 2.27 كجم',
-    'massgainer-12': '10 حصة · 5.4 كجم',
+    'massgainer-12': '18 حصة · 5.4 كجم',
     'creatine-9': '80 حصة · 400 جرام',
     'creatine-29': '60 حصة · 300 جرام',
     'preworkout-0': '60 حصة · 600 جرام',
