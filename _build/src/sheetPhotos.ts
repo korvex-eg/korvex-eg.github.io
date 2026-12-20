@@ -331,6 +331,19 @@ import n_carb_12 from './photos/carb-12-card2.webp';
 import n_carb_14 from './photos/carb-14-card2.webp';
 import n_carb_20 from './photos/carb-20-card2.webp';
 import n_carb_21 from './photos/carb-21-card2.webp';
+import n_preworkout_8 from './photos/preworkout-8-card2.webp';
+import n_preworkout_10 from './photos/preworkout-10-card2.webp';
+import n_preworkout_12 from './photos/preworkout-12-card2.webp';
+import n_preworkout_13 from './photos/preworkout-13-card2.webp';
+import n_preworkout_14 from './photos/preworkout-14-card2.webp';
+import n_preworkout_15 from './photos/preworkout-15-card2.webp';
+import n_preworkout_0 from './photos/preworkout-0-card2.webp';
+import n_preworkout_1 from './photos/preworkout-1-card2.webp';
+import n_preworkout_2 from './photos/preworkout-2-card2.webp';
+import n_preworkout_3 from './photos/preworkout-3-card2.webp';
+import n_preworkout_4 from './photos/preworkout-4-card2.webp';
+import n_preworkout_6 from './photos/preworkout-6-card2.webp';
+import n_preworkout_7 from './photos/preworkout-7-card2.webp';
 import n_black_spider_25 from './photos/black-spider-25-card2.webp';
 import n_lipo6_black_uc from './photos/lipo6-black-uc-card2.webp';
 import n_lipo6_hardcore from './photos/lipo6-hardcore-card2.webp';
@@ -359,6 +372,19 @@ import n_carb_12s from './photos/carb-12-card2-s.webp';
 import n_carb_14s from './photos/carb-14-card2-s.webp';
 import n_carb_20s from './photos/carb-20-card2-s.webp';
 import n_carb_21s from './photos/carb-21-card2-s.webp';
+import n_preworkout_8s from './photos/preworkout-8-card2-s.webp';
+import n_preworkout_10s from './photos/preworkout-10-card2-s.webp';
+import n_preworkout_12s from './photos/preworkout-12-card2-s.webp';
+import n_preworkout_13s from './photos/preworkout-13-card2-s.webp';
+import n_preworkout_14s from './photos/preworkout-14-card2-s.webp';
+import n_preworkout_15s from './photos/preworkout-15-card2-s.webp';
+import n_preworkout_0s from './photos/preworkout-0-card2-s.webp';
+import n_preworkout_1s from './photos/preworkout-1-card2-s.webp';
+import n_preworkout_2s from './photos/preworkout-2-card2-s.webp';
+import n_preworkout_3s from './photos/preworkout-3-card2-s.webp';
+import n_preworkout_4s from './photos/preworkout-4-card2-s.webp';
+import n_preworkout_6s from './photos/preworkout-6-card2-s.webp';
+import n_preworkout_7s from './photos/preworkout-7-card2-s.webp';
 import n_black_spider_25s from './photos/black-spider-25-card2-s.webp';
 import n_lipo6_black_ucs from './photos/lipo6-black-uc-card2-s.webp';
 import n_lipo6_hardcores from './photos/lipo6-hardcore-card2-s.webp';
@@ -509,6 +535,30 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
   'animal-cuts:card2': n_animal_cuts,
   'anabolic-cuts': s_anabolic_cuts,
   'anabolic-cuts:card2': n_anabolic_cuts,
+
+  // كروت البري ورك أوت القديمة — محفوظة عشان الرجوع ليها
+  'preworkout-0': s_preworkout_0,
+  'preworkout-0:card2': n_preworkout_0,
+  'preworkout-1': s_preworkout_1,
+  'preworkout-1:card2': n_preworkout_1,
+  'preworkout-2': s_preworkout_2,
+  'preworkout-2:card2': n_preworkout_2,
+  'preworkout-3': s_preworkout_3,
+  'preworkout-3:card2': n_preworkout_3,
+  'preworkout-4': s_preworkout_4,
+  'preworkout-4:card2': n_preworkout_4,
+  'preworkout-7': s_preworkout_7,
+  'preworkout-7:card2': n_preworkout_7,
+  'preworkout-6:card2': n_preworkout_6,
+  'preworkout-12': s_preworkout_12,
+  'preworkout-12:card2': n_preworkout_12,
+  'preworkout-14': s_preworkout_14,
+  'preworkout-14:card2': n_preworkout_14,
+  'preworkout-15': s_preworkout_15,
+  'preworkout-15:card2': n_preworkout_15,
+  'preworkout-8:card2': n_preworkout_8,
+  'preworkout-10:card2': n_preworkout_10,
+  'preworkout-13:card2': n_preworkout_13,
 };
 
 export const SHEET_PHOTO: Record<string,string> = {
@@ -590,17 +640,21 @@ export const SHEET_PHOTO: Record<string,string> = {
   'massgainer-8': n_massgainer_8,
   'massgainer-9': n_massgainer_9,
   'novogen-isolate-2kg': n_novogen_isolate_2kg,
-  'preworkout-0': s_preworkout_0,
-  'preworkout-1': s_preworkout_1,
+  'preworkout-0': n_preworkout_0,
+  'preworkout-1': n_preworkout_1,
   'preworkout-11': s_preworkout_11,
-  'preworkout-12': s_preworkout_12,
-  'preworkout-14': s_preworkout_14,
-  'preworkout-15': s_preworkout_15,
-  'preworkout-2': s_preworkout_2,
-  'preworkout-3': s_preworkout_3,
-  'preworkout-4': s_preworkout_4,
+  'preworkout-12': n_preworkout_12,
+  'preworkout-14': n_preworkout_14,
+  'preworkout-15': n_preworkout_15,
+  'preworkout-2': n_preworkout_2,
+  'preworkout-3': n_preworkout_3,
+  'preworkout-4': n_preworkout_4,
   'preworkout-5': s_preworkout_5,
+  'preworkout-6': n_preworkout_6,
   'preworkout-7': s_preworkout_7,
+  'preworkout-13': n_preworkout_13,
+  'preworkout-10': n_preworkout_10,
+  'preworkout-8': n_preworkout_8,
   'protein-1': s_protein_1,
   'protein-11': s_protein_11,
   'protein-12': s_protein_12,
@@ -705,17 +759,21 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'massgainer-8': n_massgainer_8s,
   'massgainer-9': n_massgainer_9s,
   'novogen-isolate-2kg': n_novogen_isolate_2kgs,
-  'preworkout-0': s_preworkout_0s,
-  'preworkout-1': s_preworkout_1s,
+  'preworkout-0': n_preworkout_0s,
+  'preworkout-1': n_preworkout_1s,
   'preworkout-11': s_preworkout_11s,
-  'preworkout-12': s_preworkout_12s,
-  'preworkout-14': s_preworkout_14s,
-  'preworkout-15': s_preworkout_15s,
-  'preworkout-2': s_preworkout_2s,
-  'preworkout-3': s_preworkout_3s,
-  'preworkout-4': s_preworkout_4s,
+  'preworkout-12': n_preworkout_12s,
+  'preworkout-14': n_preworkout_14s,
+  'preworkout-15': n_preworkout_15s,
+  'preworkout-2': n_preworkout_2s,
+  'preworkout-3': n_preworkout_3s,
+  'preworkout-4': n_preworkout_4s,
   'preworkout-5': s_preworkout_5s,
+  'preworkout-6': n_preworkout_6s,
   'preworkout-7': s_preworkout_7s,
+  'preworkout-13': n_preworkout_13s,
+  'preworkout-10': n_preworkout_10s,
+  'preworkout-8': n_preworkout_8s,
   'protein-1': s_protein_1s,
   'protein-11': s_protein_11s,
   'protein-12': s_protein_12s,
