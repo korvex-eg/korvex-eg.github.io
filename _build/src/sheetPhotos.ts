@@ -318,6 +318,19 @@ import n_ahmedali_isolate from './photos/ahmedali-isolate-card2.webp';
 import n_redrex_isolate_1kg from './photos/redrex-isolate-1kg-card2.webp';
 import n_redrex_isolate_2kg from './photos/redrex-isolate-2kg-card2.webp';
 import n_custom_mxdswt48 from './photos/custom-mxdswt48-card2.webp';
+import n_carb_1 from './photos/carb-1-card2.webp';
+import n_carb_2 from './photos/carb-2-card2.webp';
+import n_carb_3 from './photos/carb-3-card2.webp';
+import n_carb_4 from './photos/carb-4-card2.webp';
+import n_carb_5 from './photos/carb-5-card2.webp';
+import n_carb_6 from './photos/carb-6-card2.webp';
+import n_carb_7 from './photos/carb-7-card2.webp';
+import n_carb_8 from './photos/carb-8-card2.webp';
+import n_carb_9 from './photos/carb-9-card2.webp';
+import n_carb_12 from './photos/carb-12-card2.webp';
+import n_carb_14 from './photos/carb-14-card2.webp';
+import n_carb_20 from './photos/carb-20-card2.webp';
+import n_carb_21 from './photos/carb-21-card2.webp';
 import n_novogen_isolate_2kgs from './photos/novogen-isolate-2kg-card2-s.webp';
 import n_ahmedali_isolates from './photos/ahmedali-isolate-card2-s.webp';
 import n_redrex_isolate_1kgs from './photos/redrex-isolate-1kg-card2-s.webp';
@@ -327,6 +340,19 @@ import n_custom_mxdswt48s from './photos/custom-mxdswt48-card2-s.webp';
 import n_massgainer_17s from './photos/massgainer-17-card2-s.webp';
 import n_massgainer_18s from './photos/massgainer-18-card2-s.webp';
 import n_massgainer_19s from './photos/massgainer-19-card2-s.webp';
+import n_carb_1s from './photos/carb-1-card2-s.webp';
+import n_carb_2s from './photos/carb-2-card2-s.webp';
+import n_carb_3s from './photos/carb-3-card2-s.webp';
+import n_carb_4s from './photos/carb-4-card2-s.webp';
+import n_carb_5s from './photos/carb-5-card2-s.webp';
+import n_carb_6s from './photos/carb-6-card2-s.webp';
+import n_carb_7s from './photos/carb-7-card2-s.webp';
+import n_carb_8s from './photos/carb-8-card2-s.webp';
+import n_carb_9s from './photos/carb-9-card2-s.webp';
+import n_carb_12s from './photos/carb-12-card2-s.webp';
+import n_carb_14s from './photos/carb-14-card2-s.webp';
+import n_carb_20s from './photos/carb-20-card2-s.webp';
+import n_carb_21s from './photos/carb-21-card2-s.webp';
 
 // الصور القديمة لكروت الكرياتين — محفوظة عشان الرجوع ليها في أي وقت
 export const SHEET_PHOTO_PREV: Record<string,string> = {
@@ -429,6 +455,34 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
   'redrex-isolate-2kg:s': s_redrex_isolate_2kgs,
   'protein-5': s_protein_5,
   'protein-5:s': s_protein_5s,
+
+  // كروت الكارب القديمة — محفوظة عشان الرجوع ليها
+  'carb-1': s_carb_1,
+  'carb-1:card2': n_carb_1,
+  'carb-2': s_carb_2,
+  'carb-2:card2': n_carb_2,
+  'carb-3': s_carb_3,
+  'carb-3:card2': n_carb_3,
+  'carb-4': s_carb_4,
+  'carb-4:card2': n_carb_4,
+  'carb-5': s_carb_5,
+  'carb-5:card2': n_carb_5,
+  'carb-6': s_carb_6,
+  'carb-6:card2': n_carb_6,
+  'carb-7': s_carb_7,
+  'carb-7:card2': n_carb_7,
+  'carb-8': s_carb_8,
+  'carb-8:card2': n_carb_8,
+  'carb-9': s_carb_9,
+  'carb-9:card2': n_carb_9,
+  'carb-12': s_carb_12,
+  'carb-12:card2': n_carb_12,
+  'carb-14': s_carb_14,
+  'carb-14:card2': n_carb_14,
+  'carb-20': s_carb_20,
+  'carb-20:card2': n_carb_20,
+  'carb-21': s_carb_21,
+  'carb-21:card2': n_carb_21,
 };
 
 export const SHEET_PHOTO: Record<string,string> = {
@@ -436,19 +490,19 @@ export const SHEET_PHOTO: Record<string,string> = {
   'anabolic-cuts': s_anabolic_cuts,
   'animal-cuts': s_animal_cuts,
   'black-spider-25': s_black_spider_25,
-  'carb-1': s_carb_1,
-  'carb-12': s_carb_12,
-  'carb-14': s_carb_14,
-  'carb-2': s_carb_2,
-  'carb-20': s_carb_20,
-  'carb-21': s_carb_21,
-  'carb-3': s_carb_3,
-  'carb-4': s_carb_4,
-  'carb-5': s_carb_5,
-  'carb-6': s_carb_6,
-  'carb-7': s_carb_7,
-  'carb-8': s_carb_8,
-  'carb-9': s_carb_9,
+  'carb-1': n_carb_1,
+  'carb-12': n_carb_12,
+  'carb-14': n_carb_14,
+  'carb-2': n_carb_2,
+  'carb-20': n_carb_20,
+  'carb-21': n_carb_21,
+  'carb-3': n_carb_3,
+  'carb-4': n_carb_4,
+  'carb-5': n_carb_5,
+  'carb-6': n_carb_6,
+  'carb-7': n_carb_7,
+  'carb-8': n_carb_8,
+  'carb-9': n_carb_9,
   'citrulline-0': s_citrulline_0,
   'citrulline-1': s_citrulline_1,
   'citrulline-11': s_citrulline_11,
@@ -551,19 +605,19 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'anabolic-cuts': s_anabolic_cutss,
   'animal-cuts': s_animal_cutss,
   'black-spider-25': s_black_spider_25s,
-  'carb-1': s_carb_1s,
-  'carb-12': s_carb_12s,
-  'carb-14': s_carb_14s,
-  'carb-2': s_carb_2s,
-  'carb-20': s_carb_20s,
-  'carb-21': s_carb_21s,
-  'carb-3': s_carb_3s,
-  'carb-4': s_carb_4s,
-  'carb-5': s_carb_5s,
-  'carb-6': s_carb_6s,
-  'carb-7': s_carb_7s,
-  'carb-8': s_carb_8s,
-  'carb-9': s_carb_9s,
+  'carb-1': n_carb_1s,
+  'carb-12': n_carb_12s,
+  'carb-14': n_carb_14s,
+  'carb-2': n_carb_2s,
+  'carb-20': n_carb_20s,
+  'carb-21': n_carb_21s,
+  'carb-3': n_carb_3s,
+  'carb-4': n_carb_4s,
+  'carb-5': n_carb_5s,
+  'carb-6': n_carb_6s,
+  'carb-7': n_carb_7s,
+  'carb-8': n_carb_8s,
+  'carb-9': n_carb_9s,
   'citrulline-0': s_citrulline_0s,
   'citrulline-1': s_citrulline_1s,
   'citrulline-11': s_citrulline_11s,
