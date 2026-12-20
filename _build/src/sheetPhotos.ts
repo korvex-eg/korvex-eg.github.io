@@ -331,6 +331,8 @@ import n_carb_12 from './photos/carb-12-card2.webp';
 import n_carb_14 from './photos/carb-14-card2.webp';
 import n_carb_20 from './photos/carb-20-card2.webp';
 import n_carb_21 from './photos/carb-21-card2.webp';
+import n_preworkout_5 from './photos/preworkout-5-card2.webp';
+import n_preworkout_7 from './photos/preworkout-7-card2.webp';
 import n_preworkout_8 from './photos/preworkout-8-card2.webp';
 import n_preworkout_10 from './photos/preworkout-10-card2.webp';
 import n_preworkout_12 from './photos/preworkout-12-card2.webp';
@@ -372,6 +374,8 @@ import n_carb_12s from './photos/carb-12-card2-s.webp';
 import n_carb_14s from './photos/carb-14-card2-s.webp';
 import n_carb_20s from './photos/carb-20-card2-s.webp';
 import n_carb_21s from './photos/carb-21-card2-s.webp';
+import n_preworkout_5s from './photos/preworkout-5-card2-s.webp';
+import n_preworkout_7s from './photos/preworkout-7-card2-s.webp';
 import n_preworkout_8s from './photos/preworkout-8-card2-s.webp';
 import n_preworkout_10s from './photos/preworkout-10-card2-s.webp';
 import n_preworkout_12s from './photos/preworkout-12-card2-s.webp';
@@ -649,9 +653,9 @@ export const SHEET_PHOTO: Record<string,string> = {
   'preworkout-2': n_preworkout_2,
   'preworkout-3': n_preworkout_3,
   'preworkout-4': n_preworkout_4,
-  'preworkout-5': s_preworkout_5,
+  'preworkout-5': n_preworkout_5,
   'preworkout-6': n_preworkout_6,
-  'preworkout-7': s_preworkout_7,
+  'preworkout-7': n_preworkout_7,
   'preworkout-13': n_preworkout_13,
   'preworkout-10': n_preworkout_10,
   'preworkout-8': n_preworkout_8,
@@ -768,9 +772,9 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'preworkout-2': n_preworkout_2s,
   'preworkout-3': n_preworkout_3s,
   'preworkout-4': n_preworkout_4s,
-  'preworkout-5': s_preworkout_5s,
+  'preworkout-5': n_preworkout_5s,
   'preworkout-6': n_preworkout_6s,
-  'preworkout-7': s_preworkout_7s,
+  'preworkout-7': n_preworkout_7s,
   'preworkout-13': n_preworkout_13s,
   'preworkout-10': n_preworkout_10s,
   'preworkout-8': n_preworkout_8s,
