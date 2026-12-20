@@ -133,6 +133,15 @@ const SPEC_LABEL: Record<string, string> = {
     'lipo6-black-uc': '60 حصة · 60 كبسولة',
 };
 const specLine = (p: { id: string; name: string }): string => SPEC_LABEL[p.id] || spec(p.name);
+
+// اسم وسطر مواصفات لكل مقاس — للمنتجات اللي ليها أكتر من مقاس والاسم لازم يتبع المقاس المختار
+const SIZE_FACE: Record<string, { name: string; spec: string }[]> = {
+    'preworkout-11': [
+        { name: 'C4 Original, 470g, 50 servings', spec: '50 حصة · 470 جرام' },
+        { name: 'C4 Original, 267g, 30 servings', spec: '30 حصة · 267 جرام' },
+    ],
+};
+const sizeFace = (id: string, si: number, multi: boolean) => (multi ? (SIZE_FACE[id] || [])[si] : undefined);
 // اسم المنتج من غير الوزن والحصص (اللي بتتعرض عربي في سطر المواصفات)
 const coreName = (name: string): string => name
     .replace(/\s*,?\s*\d+\s*(?:servings?|scoops?|tablets?|capsules?|caps)\b/ig, '')
@@ -223,11 +232,13 @@ const Tile = memo(function Tile({ p, qty, onBump }: { p: Product; qty: Record<st
     const site = useContext(SiteCtx);
     const onAdd = useContext(AddCtx);
     const out = site.out.has(p.id);
-    const line = specLine(p);
     const [si, setSi] = useState(0);
     const [fi, setFi] = useState(0);
     const size = p.sizes && p.sizes.length ? p.sizes[Math.min(si, p.sizes.length - 1)] : null;
     const flavor = p.flavors && p.flavors.length ? p.flavors[Math.min(fi, p.flavors.length - 1)] : null;
+    const face = sizeFace(p.id, Math.min(si, (p.sizes || []).length - 1), !!(p.sizes && p.sizes.length > 1));
+    const line = face ? face.spec : specLine(p);
+    const shownName = face ? face.name : p.name;
     const price = size ? size.price : p.price;
     const old = size ? (size.was ?? null) : (p.was ?? null);
     const key = `${p.id}~${size ? si : 0}~${flavor ? fi : 0}`;
@@ -272,7 +283,7 @@ const Tile = memo(function Tile({ p, qty, onBump }: { p: Product; qty: Record<st
         </div>
         <div className="shop-body">
             <h3 className="shop-brand" dir="ltr">{p.brand}</h3>
-            <Link className="shop-name pd-link" to={'/p/' + p.id} dir="ltr">{p.name}</Link>
+            <Link className="shop-name pd-link" to={'/p/' + p.id} dir="ltr">{shownName}</Link>
             {site.ratings[p.id] ? <Stars r={site.ratings[p.id]} /> : null}
             <p className="shop-spec">{line}</p>
             <p className="shop-price">{price > 0 ? <>{p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}{!out ? <span className="shop-avail">متوفر</span> : null}</p>
