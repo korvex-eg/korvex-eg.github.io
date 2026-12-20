@@ -126,7 +126,7 @@ const SPEC_LABEL: Record<string, string> = {
     'creatine-9': '80 حصة · 400 جرام',
     'creatine-29': '60 حصة · 300 جرام',
     'preworkout-0': '60 حصة · 600 جرام',
-    'preworkout-2': '30 حصة · 300 جرام',
+    'preworkout-2': '30 حصة · 330 جرام',
     'preworkout-14': '20 حصة · 380 جرام',
     'preworkout-15': '40 حصة · 380 جرام',
     'hydroxycut-hardcore-elite': '50 حصة · 100 كبسولة',
