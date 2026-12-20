@@ -331,6 +331,7 @@ import n_carb_12 from './photos/carb-12-card2.webp';
 import n_carb_14 from './photos/carb-14-card2.webp';
 import n_carb_20 from './photos/carb-20-card2.webp';
 import n_carb_21 from './photos/carb-21-card2.webp';
+import n_preworkout_11 from './photos/preworkout-11-card2.webp';
 import n_preworkout_5 from './photos/preworkout-5-card2.webp';
 import n_preworkout_7 from './photos/preworkout-7-card2.webp';
 import n_preworkout_8 from './photos/preworkout-8-card2.webp';
@@ -374,6 +375,7 @@ import n_carb_12s from './photos/carb-12-card2-s.webp';
 import n_carb_14s from './photos/carb-14-card2-s.webp';
 import n_carb_20s from './photos/carb-20-card2-s.webp';
 import n_carb_21s from './photos/carb-21-card2-s.webp';
+import n_preworkout_11s from './photos/preworkout-11-card2-s.webp';
 import n_preworkout_5s from './photos/preworkout-5-card2-s.webp';
 import n_preworkout_7s from './photos/preworkout-7-card2-s.webp';
 import n_preworkout_8s from './photos/preworkout-8-card2-s.webp';
@@ -563,6 +565,8 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
   'preworkout-8:card2': n_preworkout_8,
   'preworkout-10:card2': n_preworkout_10,
   'preworkout-13:card2': n_preworkout_13,
+  'preworkout-11': s_preworkout_11,
+  'preworkout-11:card2': n_preworkout_11,
 };
 
 export const SHEET_PHOTO: Record<string,string> = {
@@ -646,7 +650,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'novogen-isolate-2kg': n_novogen_isolate_2kg,
   'preworkout-0': n_preworkout_0,
   'preworkout-1': n_preworkout_1,
-  'preworkout-11': s_preworkout_11,
+  'preworkout-11': n_preworkout_11,
   'preworkout-12': n_preworkout_12,
   'preworkout-14': n_preworkout_14,
   'preworkout-15': n_preworkout_15,
@@ -765,7 +769,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'novogen-isolate-2kg': n_novogen_isolate_2kgs,
   'preworkout-0': n_preworkout_0s,
   'preworkout-1': n_preworkout_1s,
-  'preworkout-11': s_preworkout_11s,
+  'preworkout-11': n_preworkout_11s,
   'preworkout-12': n_preworkout_12s,
   'preworkout-14': n_preworkout_14s,
   'preworkout-15': n_preworkout_15s,
