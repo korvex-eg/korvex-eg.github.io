@@ -331,6 +331,12 @@ import n_carb_12 from './photos/carb-12-card2.webp';
 import n_carb_14 from './photos/carb-14-card2.webp';
 import n_carb_20 from './photos/carb-20-card2.webp';
 import n_carb_21 from './photos/carb-21-card2.webp';
+import n_black_spider_25 from './photos/black-spider-25-card2.webp';
+import n_lipo6_black_uc from './photos/lipo6-black-uc-card2.webp';
+import n_lipo6_hardcore from './photos/lipo6-hardcore-card2.webp';
+import n_hydroxycut_hardcore_elite from './photos/hydroxycut-hardcore-elite-card2.webp';
+import n_animal_cuts from './photos/animal-cuts-card2.webp';
+import n_anabolic_cuts from './photos/anabolic-cuts-card2.webp';
 import n_novogen_isolate_2kgs from './photos/novogen-isolate-2kg-card2-s.webp';
 import n_ahmedali_isolates from './photos/ahmedali-isolate-card2-s.webp';
 import n_redrex_isolate_1kgs from './photos/redrex-isolate-1kg-card2-s.webp';
@@ -353,6 +359,12 @@ import n_carb_12s from './photos/carb-12-card2-s.webp';
 import n_carb_14s from './photos/carb-14-card2-s.webp';
 import n_carb_20s from './photos/carb-20-card2-s.webp';
 import n_carb_21s from './photos/carb-21-card2-s.webp';
+import n_black_spider_25s from './photos/black-spider-25-card2-s.webp';
+import n_lipo6_black_ucs from './photos/lipo6-black-uc-card2-s.webp';
+import n_lipo6_hardcores from './photos/lipo6-hardcore-card2-s.webp';
+import n_hydroxycut_hardcore_elites from './photos/hydroxycut-hardcore-elite-card2-s.webp';
+import n_animal_cutss from './photos/animal-cuts-card2-s.webp';
+import n_anabolic_cutss from './photos/anabolic-cuts-card2-s.webp';
 
 // الصور القديمة لكروت الكرياتين — محفوظة عشان الرجوع ليها في أي وقت
 export const SHEET_PHOTO_PREV: Record<string,string> = {
@@ -483,13 +495,27 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
   'carb-20:card2': n_carb_20,
   'carb-21': s_carb_21,
   'carb-21:card2': n_carb_21,
+
+  // كروت الحوارق القديمة — محفوظة عشان الرجوع ليها
+  'black-spider-25': s_black_spider_25,
+  'black-spider-25:card2': n_black_spider_25,
+  'lipo6-black-uc': s_lipo6_black_uc,
+  'lipo6-black-uc:card2': n_lipo6_black_uc,
+  'lipo6-hardcore': s_lipo6_hardcore,
+  'lipo6-hardcore:card2': n_lipo6_hardcore,
+  'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elite,
+  'hydroxycut-hardcore-elite:card2': n_hydroxycut_hardcore_elite,
+  'animal-cuts': s_animal_cuts,
+  'animal-cuts:card2': n_animal_cuts,
+  'anabolic-cuts': s_anabolic_cuts,
+  'anabolic-cuts:card2': n_anabolic_cuts,
 };
 
 export const SHEET_PHOTO: Record<string,string> = {
   'ahmedali-isolate': n_ahmedali_isolate,
-  'anabolic-cuts': s_anabolic_cuts,
-  'animal-cuts': s_animal_cuts,
-  'black-spider-25': s_black_spider_25,
+  'anabolic-cuts': n_anabolic_cuts,
+  'animal-cuts': n_animal_cuts,
+  'black-spider-25': n_black_spider_25,
   'carb-1': n_carb_1,
   'carb-12': n_carb_12,
   'carb-14': n_carb_14,
@@ -541,9 +567,9 @@ export const SHEET_PHOTO: Record<string,string> = {
   'creatine-9': n_creatine_9,
   'custom-mxdswt48': n_custom_mxdswt48,
   'custom-mxdt9e8y': n_custom_mxdt9e8y,
-  'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elite,
-  'lipo6-black-uc': s_lipo6_black_uc,
-  'lipo6-hardcore': s_lipo6_hardcore,
+  'hydroxycut-hardcore-elite': n_hydroxycut_hardcore_elite,
+  'lipo6-black-uc': n_lipo6_black_uc,
+  'lipo6-hardcore': n_lipo6_hardcore,
   'massgainer-0': n_massgainer_0,
   'massgainer-1': n_massgainer_1,
   'massgainer-10': n_massgainer_10,
@@ -602,9 +628,9 @@ export const SHEET_PHOTO: Record<string,string> = {
 
 export const SHEET_PHOTO_S: Record<string,string> = {
   'ahmedali-isolate': n_ahmedali_isolates,
-  'anabolic-cuts': s_anabolic_cutss,
-  'animal-cuts': s_animal_cutss,
-  'black-spider-25': s_black_spider_25s,
+  'anabolic-cuts': n_anabolic_cutss,
+  'animal-cuts': n_animal_cutss,
+  'black-spider-25': n_black_spider_25s,
   'carb-1': n_carb_1s,
   'carb-12': n_carb_12s,
   'carb-14': n_carb_14s,
@@ -656,9 +682,9 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'creatine-9': n_creatine_9s,
   'custom-mxdswt48': n_custom_mxdswt48s,
   'custom-mxdt9e8y': n_custom_mxdt9e8ys,
-  'hydroxycut-hardcore-elite': s_hydroxycut_hardcore_elites,
-  'lipo6-black-uc': s_lipo6_black_ucs,
-  'lipo6-hardcore': s_lipo6_hardcores,
+  'hydroxycut-hardcore-elite': n_hydroxycut_hardcore_elites,
+  'lipo6-black-uc': n_lipo6_black_ucs,
+  'lipo6-hardcore': n_lipo6_hardcores,
   'massgainer-0': n_massgainer_0s,
   'massgainer-1': n_massgainer_1s,
   'massgainer-10': n_massgainer_10s,
