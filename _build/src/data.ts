@@ -417,7 +417,7 @@ export const products:Record<string,Product[]>={
     {id:'citrulline-11',brand:"Muscle Add",name:"Xtreme Citrulline 90g, 30 servings",price:850,was:null,photo:card_citrulline_11},
     {id:'citrulline-12',brand:"Zoomad Labs",name:"Raw One Citrulline Malate 300g",price:1250,was:null,photo:card_citrulline_12,flavors:['Unflavored','Cherry Bomb','Wild Berries']},
     {id:'citrulline-13',brand:"BioTechUSA",name:"Citrulline Malate 300g, 100 servings",price:1600,was:null,photo:card_citrulline_13,flavors:['Unflavored','Green Apple']},
-    {id:'citrulline-14',brand:"Marvelous",name:"Citrulline Malate 300g, 100 servings",price:1199,was:null,photo:p106,flavors:['Unflavored']},
+    {id:'citrulline-14',brand:"Marvelous",name:"Citrulline Malate 250g, 63 servings",price:1199,was:null,photo:p106,flavors:['Unflavored']},
     {id:'citrulline-15',brand:"Farah Secrets",name:"Citrulline Malate 300g, 100 servings",price:1400,was:null,photo:card_citrulline_15,flavors:['Vanilla','Strawberry','Cookies & Cream','Chocolate','Brownies']},
     {id:'citrulline-16',brand:"Raw Fuel",name:"Citrulline Malate 3:1",price:630,was:null,photo:card_citrulline_16,flavors:['Blueberry','Watermelon','Unflavored']},
     {id:'citrulline-17',brand:"Dr. Mohamed Mahmoud",name:"Citrulline Malate 2:1, 300g, 50 servings",price:900,was:null,photo:p109,flavors:['Fruit Punch']},
