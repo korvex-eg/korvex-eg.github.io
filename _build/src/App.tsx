@@ -138,8 +138,8 @@ const specLine = (p: { id: string; name: string }): string => SPEC_LABEL[p.id] |
 // اسم وسطر مواصفات لكل مقاس — للمنتجات اللي ليها أكتر من مقاس والاسم لازم يتبع المقاس المختار
 const SIZE_FACE: Record<string, { name: string; spec: string }[]> = {
     'protein-21': [
-        { name: 'Z Protein, 1kg, 30 servings', spec: '30 حصة · 1 كجم' },
         { name: 'Z Protein, 1.5kg, 45 servings', spec: '45 حصة · 1.5 كجم' },
+        { name: 'Z Protein, 1kg, 30 servings', spec: '30 حصة · 1 كجم' },
     ],
     'citrulline-1': [
         { name: 'Citrulline Malate 3000', spec: '40 حصة · 130 جرام' },
@@ -1032,7 +1032,7 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
             </div> : null}
             </div>
             <p className="pd-brand" dir="ltr">{p.brand}</p>
-            <h1 className="pd-name" dir="ltr">{p.name}</h1>
+            <h1 className="pd-name" dir="ltr">{(sizeFace(p.id, Math.min(si, (p.sizes || []).length - 1), !!(p.sizes && p.sizes.length > 1)) || { name: p.name }).name}</h1>
             {site.ratings[p.id] ? <Stars r={site.ratings[p.id]} big /> : null}
             <div className="pd-price">{price > 0 ? <>{p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}<span className={'pd-avail' + (out ? ' is-out' : '')}>{out ? 'غير متوفر' : 'متوفر'}</span></div>
             {(() => { const pd = PDP_CONTENT[p.id]; const dt = pd ? ((pd.desc && pd.desc !== 'غير متوفر' ? pd.desc : '') || p.desc || '') : (p.desc || PDESC[sec ? sec.id : ''] || PDESC.protein); return dt ? <p className="pd-desc">{dt}</p> : null; })()}

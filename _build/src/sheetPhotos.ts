@@ -262,6 +262,7 @@ import n_creapower_creatine_400s from './photos/creapower-creatine-400-card2-s.w
 
 // كارت بروتين protein-21 الجديد
 import n_protein_21 from './photos/protein-21-card2.webp';
+import n_protein_21_prev from './photos/protein-21-card2-prev.webp';
 import n_protein_21s from './photos/protein-21-card2-s.webp';
 
 // كروت ماس جينر الجديدة
@@ -530,6 +531,7 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
 
   // كارت بروتين protein-21 القديم — محفوظ
   'protein-21': s_protein_21,
+  'protein-21:card2prev': n_protein_21_prev,
   'protein-21:s': s_protein_21s,
 
   // كروت الأيزوليت القديمة — محفوظة
