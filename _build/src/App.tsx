@@ -119,6 +119,7 @@ const spec = (name: string, noType?: boolean): string => {
 // المفتاح = id المنتج، والقيمة = نفس سطر الحجم القديم اللي كان بيتحسب من الاسم
 const SPEC_LABEL: Record<string, string> = {
     'citrulline-1': '40 حصة · 130 جرام',
+    'citrulline-14': '63 حصة · 250 جرام',
     'protein-6': '70 حصة · 5 باوند',
     'protein-16': '90 حصة · 2.27 كجم',
     'massgainer-4': '15 حصة · 2.27 كجم',

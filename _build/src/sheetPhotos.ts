@@ -407,6 +407,7 @@ import n_citrulline_5 from './photos/citrulline-5-card2.webp';
 import n_citrulline_8 from './photos/citrulline-8-card2.webp';
 import n_citrulline_11 from './photos/citrulline-11-card2.webp';
 import n_citrulline_14 from './photos/citrulline-14-card2.webp';
+import n_citrulline_14_prev from './photos/citrulline-14-card2-prev.webp';
 import n_citrulline_17 from './photos/citrulline-17-card2.webp';
 import n_citrulline_0s from './photos/citrulline-0-card2-s.webp';
 import n_citrulline_1s from './photos/citrulline-1-card2-s.webp';
@@ -441,7 +442,7 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
   'citrulline-11': s_citrulline_11,
   'citrulline-11:card2': n_citrulline_11,
   'citrulline-11:s': s_citrulline_11s,
-  'citrulline-14:card2': n_citrulline_14,
+  'citrulline-14:card2': n_citrulline_14_prev,
   'citrulline-17:card2': n_citrulline_17,
   'creatine-0': s_creatine_0,
   'creatine-0:card2': n_creatine_0,
@@ -640,6 +641,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'citrulline-5': n_citrulline_5,
   'citrulline-6': s_citrulline_6,
   'citrulline-8': n_citrulline_8,
+  'citrulline-14': n_citrulline_14,
   'creapower-creatine-150': n_creapower_creatine_150,
   'creapower-creatine-400': n_creapower_creatine_400,
   'creatine-0': n_creatine_0b,
@@ -760,6 +762,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'citrulline-5': n_citrulline_5s,
   'citrulline-6': s_citrulline_6s,
   'citrulline-8': n_citrulline_8s,
+  'citrulline-14': n_citrulline_14s,
   'creapower-creatine-150': n_creapower_creatine_150s,
   'creapower-creatine-400': n_creapower_creatine_400s,
   'creatine-0': n_creatine_0bs,
