@@ -398,8 +398,51 @@ import n_hydroxycut_hardcore_elites from './photos/hydroxycut-hardcore-elite-car
 import n_animal_cutss from './photos/animal-cuts-card2-s.webp';
 import n_anabolic_cutss from './photos/anabolic-cuts-card2-s.webp';
 
+// كروت السيترولين الجديدة (القالب الجديد)
+import n_citrulline_0 from './photos/citrulline-0-card2.webp';
+import n_citrulline_1 from './photos/citrulline-1-card2.webp';
+import n_citrulline_2 from './photos/citrulline-2-card2.webp';
+import n_citrulline_3 from './photos/citrulline-3-card2.webp';
+import n_citrulline_5 from './photos/citrulline-5-card2.webp';
+import n_citrulline_8 from './photos/citrulline-8-card2.webp';
+import n_citrulline_11 from './photos/citrulline-11-card2.webp';
+import n_citrulline_14 from './photos/citrulline-14-card2.webp';
+import n_citrulline_17 from './photos/citrulline-17-card2.webp';
+import n_citrulline_0s from './photos/citrulline-0-card2-s.webp';
+import n_citrulline_1s from './photos/citrulline-1-card2-s.webp';
+import n_citrulline_2s from './photos/citrulline-2-card2-s.webp';
+import n_citrulline_3s from './photos/citrulline-3-card2-s.webp';
+import n_citrulline_5s from './photos/citrulline-5-card2-s.webp';
+import n_citrulline_8s from './photos/citrulline-8-card2-s.webp';
+import n_citrulline_11s from './photos/citrulline-11-card2-s.webp';
+import n_citrulline_14s from './photos/citrulline-14-card2-s.webp';
+import n_citrulline_17s from './photos/citrulline-17-card2-s.webp';
+
 // الصور القديمة لكروت الكرياتين — محفوظة عشان الرجوع ليها في أي وقت
 export const SHEET_PHOTO_PREV: Record<string,string> = {
+  'citrulline-0': s_citrulline_0,
+  'citrulline-0:card2': n_citrulline_0,
+  'citrulline-0:s': s_citrulline_0s,
+  'citrulline-1': s_citrulline_1,
+  'citrulline-1:card2': n_citrulline_1,
+  'citrulline-1:s': s_citrulline_1s,
+  'citrulline-2': s_citrulline_2,
+  'citrulline-2:card2': n_citrulline_2,
+  'citrulline-2:s': s_citrulline_2s,
+  'citrulline-3': s_citrulline_3,
+  'citrulline-3:card2': n_citrulline_3,
+  'citrulline-3:s': s_citrulline_3s,
+  'citrulline-5': s_citrulline_5,
+  'citrulline-5:card2': n_citrulline_5,
+  'citrulline-5:s': s_citrulline_5s,
+  'citrulline-8': s_citrulline_8,
+  'citrulline-8:card2': n_citrulline_8,
+  'citrulline-8:s': s_citrulline_8s,
+  'citrulline-11': s_citrulline_11,
+  'citrulline-11:card2': n_citrulline_11,
+  'citrulline-11:s': s_citrulline_11s,
+  'citrulline-14:card2': n_citrulline_14,
+  'citrulline-17:card2': n_citrulline_17,
   'creatine-0': s_creatine_0,
   'creatine-0:card2': n_creatine_0,
   'creatine-1': s_creatine_1,
@@ -570,6 +613,7 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
 };
 
 export const SHEET_PHOTO: Record<string,string> = {
+  'citrulline-17': n_citrulline_17,
   'ahmedali-isolate': n_ahmedali_isolate,
   'anabolic-cuts': n_anabolic_cuts,
   'animal-cuts': n_animal_cuts,
@@ -587,15 +631,15 @@ export const SHEET_PHOTO: Record<string,string> = {
   'carb-7': n_carb_7,
   'carb-8': n_carb_8,
   'carb-9': n_carb_9,
-  'citrulline-0': s_citrulline_0,
-  'citrulline-1': s_citrulline_1,
-  'citrulline-11': s_citrulline_11,
-  'citrulline-2': s_citrulline_2,
-  'citrulline-3': s_citrulline_3,
+  'citrulline-0': n_citrulline_0,
+  'citrulline-1': n_citrulline_1,
+  'citrulline-11': n_citrulline_11,
+  'citrulline-2': n_citrulline_2,
+  'citrulline-3': n_citrulline_3,
   'citrulline-4': s_citrulline_4,
-  'citrulline-5': s_citrulline_5,
+  'citrulline-5': n_citrulline_5,
   'citrulline-6': s_citrulline_6,
-  'citrulline-8': s_citrulline_8,
+  'citrulline-8': n_citrulline_8,
   'creapower-creatine-150': n_creapower_creatine_150,
   'creapower-creatine-400': n_creapower_creatine_400,
   'creatine-0': n_creatine_0b,
@@ -689,6 +733,7 @@ export const SHEET_PHOTO: Record<string,string> = {
 };
 
 export const SHEET_PHOTO_S: Record<string,string> = {
+  'citrulline-17': n_citrulline_17s,
   'ahmedali-isolate': n_ahmedali_isolates,
   'anabolic-cuts': n_anabolic_cutss,
   'animal-cuts': n_animal_cutss,
@@ -706,15 +751,15 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'carb-7': n_carb_7s,
   'carb-8': n_carb_8s,
   'carb-9': n_carb_9s,
-  'citrulline-0': s_citrulline_0s,
-  'citrulline-1': s_citrulline_1s,
-  'citrulline-11': s_citrulline_11s,
-  'citrulline-2': s_citrulline_2s,
-  'citrulline-3': s_citrulline_3s,
+  'citrulline-0': n_citrulline_0s,
+  'citrulline-1': n_citrulline_1s,
+  'citrulline-11': n_citrulline_11s,
+  'citrulline-2': n_citrulline_2s,
+  'citrulline-3': n_citrulline_3s,
   'citrulline-4': s_citrulline_4s,
-  'citrulline-5': s_citrulline_5s,
+  'citrulline-5': n_citrulline_5s,
   'citrulline-6': s_citrulline_6s,
-  'citrulline-8': s_citrulline_8s,
+  'citrulline-8': n_citrulline_8s,
   'creapower-creatine-150': n_creapower_creatine_150s,
   'creapower-creatine-400': n_creapower_creatine_400s,
   'creatine-0': n_creatine_0bs,
