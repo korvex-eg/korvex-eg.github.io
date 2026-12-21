@@ -137,6 +137,10 @@ const specLine = (p: { id: string; name: string }): string => SPEC_LABEL[p.id] |
 
 // اسم وسطر مواصفات لكل مقاس — للمنتجات اللي ليها أكتر من مقاس والاسم لازم يتبع المقاس المختار
 const SIZE_FACE: Record<string, { name: string; spec: string }[]> = {
+    'protein-21': [
+        { name: 'Z Protein, 1kg, 30 servings', spec: '30 حصة · 1 كجم' },
+        { name: 'Z Protein, 1.5kg, 45 servings', spec: '45 حصة · 1.5 كجم' },
+    ],
     'citrulline-1': [
         { name: 'Citrulline Malate 3000', spec: '40 حصة · 130 جرام' },
         { name: 'Citrulline Malate 3000', spec: '80 حصة · 260 جرام' },
