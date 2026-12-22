@@ -1739,7 +1739,7 @@ export function App() {
                 <button type="button" className="added-cart" onClick={() => { setAddedKey(null); nav('/checkout'); }}>روح للسلة</button>
             </div>
         </div> : null}
-        {(loc.pathname || '').replace(/\/+$/, '') === '/checkout' || (loc.pathname || '').indexOf('/p/') === 0 ? null : <a className={'wa-float' + (waHidden ? ' is-hidden' : '') + (isInfo ? ' wa-float-hi' : '')} href={wa('أهلا KORVEX، عندي استفسار')} target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">{waIco}</a>}
+        {(loc.pathname || '').replace(/\/+$/, '') === '/checkout' ? null : <a className={'wa-float' + (waHidden ? ' is-hidden' : '') + (isInfo ? ' wa-float-hi' : '')} href={wa('أهلا KORVEX، عندي استفسار')} target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">{waIco}</a>}
         {loc.pathname === '/checkout' ? <CheckoutPage items={items} total={total} onClear={() => setQty({})} onBump={(k, d) => bump(k, d)} /> : <>
         <header className="kvx-top"><button type="button" className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="قائمة المنتجات" aria-expanded={menuOpen}><span /><span /><span /></button><a className="kvx-top-en" href="/" dir="ltr" aria-label="KORVEX - الصفحة الرئيسية" onClick={(e) => { e.preventDefault(); nav('/'); }}>KORVEX</a><span className="kvx-top-bar" /><HeaderActions count={count} onCart={() => nav('/checkout')} /></header>
         {isOffers ? <OffersPage qty={qty} onBump={bump} /> : isInfo ? (infoPath === '/policy' ? <PolicyPage /> : <AboutPage />) : <>
