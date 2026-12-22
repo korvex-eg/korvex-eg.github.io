@@ -288,6 +288,7 @@ import nx_card_s from './photos/nexus-creanew-500g-card2-s.webp';
 import nx_back from './photos/nexus-creanew-500g-back.webp';
 import rr_cre_back from './photos/creatine-4-back.webp';
 import dy_cre_back from './photos/creatine-3-back.webp';
+import mv_cre_back from './photos/creatine-24-back.webp';
 import nv_iso_back from './photos/novogen-isolate-1kg-back.webp';
 
 export type Product={id:string;brand:string;name:string;price:number;was:number|null;photo:string;photoSm?:string;fbPhoto?:string;back?:string;photos?:string[];order?:number;best?:number;desc?:string;disc?:number;sizes?:{label:string;price:number;was?:number|null;img?:string;photo?:string;photoSm?:string}[];flavors?:string[];flavorPhotos?:Record<string,string>;offer?:{old:number;price:number}};
@@ -376,7 +377,7 @@ export const products:Record<string,Product[]>={
     {id:'creatine-21',brand:"Crea-X",name:"Monohydrate 300g, 60 servings",price:700,was:725,photo:card_creatine_21,flavors:['Blue Raspberry','Lemonade','Watermelon']},
     {id:'creatine-22',brand:"Crea Legend",name:"Creatine, 100 servings",price:1800,was:null,photo:card_creatine_22,flavors:['Unflavored','Strawberry Mojito','Grape']},
     {id:'creatine-23',brand:"Commando Hellfire",name:"Hellfire Micronized Creatine, 40 servings",price:250,was:null,photo:card_creatine_23,flavors:['Unflavored']},
-    {id:'creatine-24',brand:"Marvelous",name:"Monohydrate 300g, 60 servings",price:800,was:null,photo:card_creatine_24,flavors:['Neutral','Mango','Watermelon']},
+    {id:'creatine-24',brand:"Marvelous",name:"Monohydrate 300g, 60 servings",price:800,was:null,photo:card_creatine_24,flavors:['Neutral','Mango','Watermelon'],photos:[mv_cre_back],back:mv_cre_back},
     {id:'creatine-25',brand:"Nexus",name:"Creatine 500g, 100 servings",price:700,was:null,photo:card_creatine_25,flavors:['Unflavored']},
     {id:'creatine-26',brand:"Premium",name:"Creatine 500g",price:900,was:1250,photo:card_creatine_26},
     {id:'creatine-27',brand:"Optimum Nutrition (ON)",name:"Micronized Creatine 300g, 60 servings",price:2000,was:null,photo:card_creatine_27,flavors:['Unflavored','Mango Orange','Strawberry','Watermelon Lime']},
