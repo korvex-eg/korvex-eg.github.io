@@ -1164,7 +1164,7 @@ function Rails({ qty, onBump, only }: { qty: Record<string, number>; onBump: (id
     }
     return <>{RAIL_IDS.map(id => {
         const sec = site.sections.find(s => s.id === id);
-        const list = (site.products[id] || []).slice(0, 10);
+        const list = (site.products[id] || []).filter(p => !site.out.has(p.id) && !GRID_HIDE.has(p.id)).slice(0, 5);
         if (!sec || !list.length) return null;
         return <section className="rail-sec" key={id} aria-label={sec.label}>
             <div className="rail-head">
@@ -1395,7 +1395,18 @@ function OffersPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id:
     const site = useContext(SiteCtx);
     const nav = useNavigate();
     const t = useOfferCountdown();
-    const items = site.offers.map(o => site.byId.get(o.id)).filter((p): p is Product => !!p && !!p.offer);
+    const live = !t.over && site.offers.length > 0;
+    const items = live ? site.offers.map(o => site.byId.get(o.id)).filter((p): p is Product => !!p && !!p.offer && p.price > 0 && !site.out.has(p.id)) : [];
+    // بعد ما الحملة تخلص الصفحة بتتحول لصفحة عادية: مفيش هيرو ولا عدّاد ولا تلج
+    if (!live) return <section className="ny-off" aria-label="العروض">
+        <div className="ny-off-card">
+            <span className="ny-off-ico" aria-hidden="true">%</span>
+            <h1 className="ny-off-t">العروض خلصت</h1>
+            <p className="ny-off-s">الحملة انتهت والأسعار رجعت لأصلها. كل المنتجات والأقسام لسه متاحة زي ما هي.</p>
+            <button type="button" className="track-btn ny-off-btn" onClick={() => nav('/')}>تسوق المنتجات</button>
+            <div className="ny-off-cats">{site.sections.slice(0, 6).map(c => <a key={c.id} href={c.path} onClick={e => { e.preventDefault(); nav(c.path); }}>{c.label}</a>)}</div>
+        </div>
+    </section>;
     return <section className="ny-sec" aria-label="عروض رأس السنة">
         <div className="ny-hero">
             <NySnow className="ny-snow-hero" flakes={NY_HERO_FLAKES} />
@@ -1431,6 +1442,102 @@ function OffersPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id:
             </div>}
         <p className="ny-note">الكميات محدودة والعروض لحد ٣ يناير ٢٠٢٧ أو نفاد الكمية.</p>
         <button type="button" className="ny-back" onClick={() => nav('/')}>↑ كل الأقسام</button>
+    </section>;
+}
+
+// ───────────── الرئيسية: شريط أقسام سريع + بلوك العروض + المنتجات على طول ─────────────
+function HomeCats({ offersOn }: { offersOn: boolean }) {
+    const site = useContext(SiteCtx);
+    const nav = useNavigate();
+    return <nav className="home-cats" aria-label="الأقسام">
+        {offersOn ? <a href="/offers" className="home-cat is-offer" onClick={e => { e.preventDefault(); nav('/offers'); }}>★ العروض</a> : null}
+        {[...site.sections].sort((a, b) => {
+            const ia = RAIL_IDS.indexOf(a.id), ib = RAIL_IDS.indexOf(b.id);
+            return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+        }).map(c => <a key={c.id} href={c.path} className="home-cat" onClick={e => { e.preventDefault(); nav(c.path); }}>{c.label}</a>)}
+    </nav>;
+}
+
+function HomeTop({ offersOn }: { offersOn: boolean }) {
+    const site = useContext(SiteCtx);
+    const nav = useNavigate();
+    const t = useOfferCountdown();
+    const items = site.offers.map(o => site.byId.get(o.id)).filter((p): p is Product => !!p && !!p.offer && p.price > 0 && !site.out.has(p.id));
+    return <section className="home-top" aria-label={offersOn ? 'عروض رأس السنة' : 'KORVEX'}>
+        <div className="home-top-glow" aria-hidden="true" />
+        <div className="home-top-in">
+            <p className="home-kicker" dir="ltr">KORVEX · SPORTS NUTRITION</p>
+            <h1 className="home-h1">{offersOn ? 'عروض رأس السنة' : 'اختار مكملك واطلب في دقيقة'}</h1>
+            <p className="home-sub">{offersOn ? 'خصومات على منتجات مختارة — لحد ٣ يناير' : 'أشهر ماركات المكملات في مصر في مكان واحد.'}</p>
+            {offersOn ? <>
+                <div className="home-timer" role="timer" aria-label="الوقت المتبقي على نهاية العروض">
+                    {t.over ? <span className="home-over">العروض خلصت</span> : <>
+                        <span className="home-t-dot" aria-hidden="true" />
+                        <span className="home-t-l">ينتهي خلال</span>
+                        <b>{t.d}</b><span>يوم</span>
+                        <em>·</em>
+                        <b>{String(t.h).padStart(2, '0')}</b><span>ساعة</span>
+                        <em>·</em>
+                        <b>{String(t.m).padStart(2, '0')}</b><span>دقيقة</span>
+                    </>}
+                </div>
+                {items.length ? <>
+                <div className="home-offers-head">
+                    <span className="home-offers-lbl">{items.length} منتج عليه خصم</span>
+                    <a className="home-offers-more" href="/offers" onClick={e => { e.preventDefault(); nav('/offers'); }}>شوف كل العروض ←</a>
+                </div>
+                <div className="home-offers">
+                    {items.map(p => {
+                        const o = p.offer!;
+                        const pct = o.old > o.price ? Math.round((1 - o.price / o.old) * 100) : 0;
+                        return <a key={p.id} className="home-offer" href={'/p/' + p.id} onClick={e => { e.preventDefault(); nav('/p/' + p.id); }}>
+                            <span className="home-offer-img"><img src={p.photoSm || p.photo} alt="" loading="lazy" />{pct ? <i className="home-offer-off">−{pct}%</i> : null}</span>
+                            <span className="home-offer-t">
+                                <span className="home-offer-b" dir="ltr">{p.brand}</span>
+                                <span className="home-offer-n">{p.name}</span>
+                                <span className="home-offer-p"><b><Price v={o.price} /></b></span>
+                                <s className="home-offer-old">{o.old.toLocaleString('en-US')} ج</s>
+                            </span>
+                        </a>;
+                    })}
+                </div>
+                </> : null}
+            </> : null}
+            {!offersOn ? <div className="home-cta">
+                <a className="home-cta-1" href="#products">تسوق المنتجات</a>
+                <a className="home-cta-2" href="#best">الأكثر مبيعاً</a>
+            </div> : null}
+        </div>
+    </section>;
+}
+
+function HomeBundles() {
+    const site = useContext(SiteCtx);
+    const onAdd = useContext(AddCtx);
+    if (!site.bundles.length) return null;
+    return <section className="home-bun" aria-label="الباكدجات">
+        <div className="home-prod-head">
+            <h2 className="home-prod-t">الباكدجات<span className="home-prod-en" dir="ltr">BUNDLES</span></h2>
+            <button type="button" className="home-prod-more" onClick={() => document.getElementById('bundles')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>كل الباكدجات ←</button>
+        </div>
+        <div className="home-bun-row">
+            {site.bundles.map(b => {
+                const items = b.ids.map(id => site.byId.get(id)).filter((p): p is Product => !!p);
+                const total = items.reduce((s, p) => s + p.price, 0);
+                const sale = Math.round(total * (1 - b.discount / 100) / 50) * 50;
+                const save = total - sale;
+                return <article className="home-bun-card" key={b.name}>
+                    <div className="home-bun-imgs" dir="ltr">{items.slice(0, 3).map(p => <img key={p.id} src={p.photoSm || p.photo} alt="" loading="lazy" />)}</div>
+                    <h3 className="home-bun-n">{b.name}</h3>
+                    <p className="home-bun-suit">{b.suit}</p>
+                    <div className="home-bun-buy">
+                        <p className="home-bun-p"><b><Price v={sale} /></b></p>
+                        <p className="home-bun-old"><s><Price v={total} /></s>{save > 0 ? <span className="home-bun-save">وفّر <Price v={save} /></span> : null}</p>
+                        <button type="button" className="home-bun-btn" onClick={() => onAdd('bundle:' + b.name)}>اطلب الباكدج</button>
+                    </div>
+                </article>;
+            })}
+        </div>
     </section>;
 }
 
@@ -1548,7 +1655,7 @@ export function App() {
         const size = p.sizes && p.sizes.length ? p.sizes[Math.min(+si, p.sizes.length - 1)] : null;
         const flavor = p.flavors && p.flavors.length ? p.flavors[Math.min(+fi, p.flavors.length - 1)] : null;
         // السعر بيتثبت مع السطر وقت الإضافة: من قسم العروض = سعر العرض، ومن أي مكان تاني = السعر العادي
-        const price = of === 'o' && p.offer ? p.offer.price : (size ? size.price : p.price);
+        const price = of === 'o' && p.offer && Date.now() <= OFFER_UNTIL ? p.offer.price : (size ? size.price : p.price);
         return { key: k, img: (flavor && p.flavorPhotos && p.flavorPhotos[flavor]) || p.photo, p, size, flavor, price, n: qty[k] };
     }).filter((x): x is NonNullable<typeof x> => x !== null);
     const total = items.reduce((s, it) => s + it.price * it.n, 0);
@@ -1607,15 +1714,10 @@ export function App() {
         <header className="kvx-top"><button type="button" className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="قائمة المنتجات" aria-expanded={menuOpen}><span /><span /><span /></button><a className="kvx-top-en" href="/" dir="ltr" aria-label="KORVEX - الصفحة الرئيسية" onClick={(e) => { e.preventDefault(); nav('/'); }}>KORVEX</a><span className="kvx-top-bar" /><HeaderActions count={count} onCart={() => nav('/checkout')} /></header>
         {isOffers ? <OffersPage qty={qty} onBump={bump} /> : isInfo ? (infoPath === '/policy' ? <PolicyPage /> : <AboutPage />) : <>
         {isProduct ? null : onlyCat ? <CategoryHead cat={onlyCat} /> : <>
-        <div className="solb-hero" style={{ backgroundImage: `url(/assets/hero-brand-v4.webp)` }}>
-            <div className="solb-hero-fade" aria-hidden="true" />
-        </div>
-        <button type="button" className="hero-cta hero-cta-over" onClick={() => document.getElementById('bundles')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>تسوق الآن</button>
-        <h1 className="solb-h1">اختار مكملك واطلب في دقيقة</h1>
-        <p className="solb-intro">أشهر ماركات المكملات في مصر في مكان واحد. حدّد الكمية واضغط اطلب، وطلبك يوصلنا على طول من غير ما تفتح واتساب.</p>
-        {(() => { const top = (site.best.length ? site.best : BEST_IDS.map(id => site.byId.get(id)).filter((x): x is Product => !!x)).slice(0, 4); return top.length ? <section className="best-top" aria-label="الأكثر مبيعاً">
-            <div className="shop-grid">{top.map(p => <Tile key={'top-' + p.id} p={p} qty={qty} onBump={bump} />)}</div>
-        </section> : null; })()}
+        <HomeCats offersOn={offersOn} />
+        <HomeTop offersOn={offersOn} />
+        <HomeBundles />
+        <div id="products"><Rails qty={qty} onBump={bump} /></div>
         <HeroSlider />
         <div className="trust-strip">{TRUST.map(t => <span className="trust-item" key={t.label}><span className="trust-ico">{trustIcons[t.icon]}</span>{t.label}</span>)}</div>
         <div className="shop-stats"><span><b>{ready ? site.all.length : '…'}</b> منتج</span><span><b>{site.sections.length}</b> أقسام</span><span>طلب في دقيقة</span></div>
@@ -1641,7 +1743,7 @@ export function App() {
             {site.sections.map(c => <a key={c.id} href={c.path} onClick={e => { e.preventDefault(); nav(loc.pathname === c.path ? '/' : c.path); }} aria-current={loc.pathname === c.path ? 'page' : undefined} className={'shop-cat-tile ct4' + (loc.pathname === c.path ? ' active' : '')}><span className="ct4-bg">{CATIMG[c.id] ? <img src={CATIMG[c.id]} alt="" /> : null}</span><span className="ct4-name">{c.label}</span></a>)}
         </nav>
         </>}
-        {isProduct ? null : <Rails qty={qty} onBump={bump} only={onlyCat} />}
+        {isProduct || !onlyCat ? null : <Rails qty={qty} onBump={bump} only={onlyCat} />}
         <Routes><Route path="/p/:id" element={<ProductPage qty={qty} onBump={bump} />} /><Route path="*" element={null} /></Routes>
         <section className="shop-info" aria-label="معلومات الطلب">
             <h2 className="shop-info-title">معلومات الطلب</h2>
