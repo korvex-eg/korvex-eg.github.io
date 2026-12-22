@@ -313,6 +313,30 @@ const Tile = memo(function Tile({ p, qty, onBump, showOffer }: { p: Product; qty
     </article>;
 });
 
+// كارت مختصر لصفوف الأقسام في الرئيسية: صورة بنفس الحجم + الاسم + السعر + زرار اطلب
+// (النكهة والكمية والوصف والمقاسات مكانها صفحة المنتج)
+const MiniTile = memo(function MiniTile({ p, onAdd }: { p: Product; onAdd: (key: string) => void }) {
+    const site = useContext(SiteCtx);
+    const out = site.out.has(p.id);
+    const key = `${p.id}~0~0`;
+    const img = p.photoSm || p.photo;
+    return <article id={'prod-' + p.id} className={'shop-tile is-mini' + (out ? ' is-out' : '')}>
+        <div className="shop-photo-wrap">
+            <Link className="shop-photo" to={'/p/' + p.id} aria-label={`${p.brand} ${p.name}`}>
+                <img src={img} alt={`${p.brand} ${p.name}`} loading="lazy" decoding="async" data-alt-src={p.fbPhoto || p.photo} />
+                {out ? <span className="shop-out-badge">غير متوفر</span> : null}
+            </Link>
+        </div>
+        <div className="shop-body">
+            <Link className="shop-name pd-link" to={'/p/' + p.id} dir="ltr">{p.name}</Link>
+            <p className="shop-price">{p.price > 0 ? <strong><Price v={p.price} /></strong> : <strong className="shop-soon">السعر قريب</strong>}</p>
+            {out || p.price <= 0
+                ? <span className="shop-order is-disabled">{out ? 'غير متوفر حالياً' : 'السعر قريب'}</span>
+                : <button type="button" className="shop-order" onClick={() => onAdd(key)}>اطلب</button>}
+        </div>
+    </article>;
+});
+
 // ترتيب أولوية الماركات جوه كل قسم — طلب صاحب المتجر
 const PRIORITY: string[] = ['novogen', 'red rex', 'crea power', 'pureganic', 'tractor', 'muscletech', 'cesar'];
 // ترتيب يدوي من اللوحة (order) بيكسب على ترتيب الماركات
@@ -1155,6 +1179,7 @@ function CategoryHead({ cat }: { cat: SectionDef }) {
 
 function Rails({ qty, onBump, only }: { qty: Record<string, number>; onBump: (id: string, d: number) => void; only?: SectionDef | null }) {
     const site = useContext(SiteCtx);
+    const onAdd = useContext(AddCtx);
     if (only) {
         const list = (site.products[only.id] || []).filter(p => !GRID_HIDE.has(p.id));
         const ordered = list.map((p, i) => ({ p, i, r: rankOf(p) })).sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.p);
@@ -1171,7 +1196,7 @@ function Rails({ qty, onBump, only }: { qty: Record<string, number>; onBump: (id
                 <h2 className="rail-title">{sec.label}</h2>
                 <NavLink to={sec.path} className="rail-more">شوف الكل</NavLink>
             </div>
-            <div className="rail">{list.map(p => <div className="rail-item" key={p.id}><Tile p={p} qty={qty} onBump={onBump} /></div>)}</div>
+            <div className="rail">{list.map(p => <div className="rail-item" key={p.id}><MiniTile p={p} onAdd={onAdd} /></div>)}</div>
         </section>;
     })}</>;
 }
