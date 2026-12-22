@@ -287,6 +287,7 @@ import nx_card from './photos/nexus-creanew-500g-card2.webp';
 import nx_card_s from './photos/nexus-creanew-500g-card2-s.webp';
 import nx_back from './photos/nexus-creanew-500g-back.webp';
 import rr_cre_back from './photos/creatine-4-back.webp';
+import dy_cre_back from './photos/creatine-3-back.webp';
 
 export type Product={id:string;brand:string;name:string;price:number;was:number|null;photo:string;photoSm?:string;fbPhoto?:string;back?:string;photos?:string[];order?:number;best?:number;desc?:string;disc?:number;sizes?:{label:string;price:number;was?:number|null;img?:string;photo?:string;photoSm?:string}[];flavors?:string[];flavorPhotos?:Record<string,string>;offer?:{old:number;price:number}};
 export const products:Record<string,Product[]>={
@@ -353,7 +354,7 @@ export const products:Record<string,Product[]>={
     {id:'creapower-creatine-150',brand:"Crea Power",name:"Monohydrate 150g, 30 servings",price:550,was:null,photo:cpCre150,flavors:['Unflavored']},
     {id:'creatine-2',brand:"Crea Power",name:"Monohydrate 250g, 50 servings",price:775,was:875,photo:p41,flavors:['Unflavored']},
     {id:'creapower-creatine-400',brand:"Crea Power",name:"Monohydrate 400g, 80 servings",price:1200,was:1300,photo:cpCre400,flavors:['Unflavored']},
-    {id:'creatine-3',brand:"Dorian Yates",name:"Monohydrate 300g, 60 servings",price:1200,was:1350,photo:p42,flavors:['Strawberry','Peach','Cherry']},
+    {id:'creatine-3',brand:"Dorian Yates",name:"Monohydrate 300g, 60 servings",price:1200,was:1350,photo:p42,flavors:['Strawberry','Peach','Cherry'],photos:[dy_cre_back],back:dy_cre_back},
     {id:'redrex-creatine-150',brand:"Red Rex (Big Ramy)",name:"Monohydrate 150g, 30 servings",price:550,was:null,photo:rrCre150,flavors:['Unflavored']},
     {id:'creatine-4',brand:"Red Rex (Big Ramy)",name:"Monohydrate 300g, 60 servings",price:1050,was:null,photo:p43,flavors:['Orange','Mango','Unflavored'],photos:[rr_cre_back],back:rr_cre_back},
     {id:'creatine-5',brand:"Challenger",name:"Monohydrate 300g, 60 servings",price:750,was:null,photo:p44,flavors:['Unflavored']},
