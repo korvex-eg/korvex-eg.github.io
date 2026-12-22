@@ -80,6 +80,7 @@ const STATIC_TABS = [
   { key: 'info', tab: 'معلومات الطلب' },
   { key: 'faq', tab: 'الأسئلة الشائعة' },
   { key: 'reviews', tab: 'آراء العملاء' },
+  { key: 'offers', tab: 'العروض' },
 ];
 const raw = {};
 for (const t of STATIC_TABS) {
@@ -110,13 +111,24 @@ const sectionsStatic = (raw.sections || []).map(r => ({
 const infoStatic = (raw.info || []).map(r => ({ t: str(r.title ?? r['0']), d: str(r.text ?? r['1']) })).filter(x => x.t && x.d);
 const faqStatic = (raw.faq || []).map(r => ({ q: str(r.question ?? r['0']), a: str(r.answer ?? r['1']) })).filter(x => x.q && x.a);
 const reviewsStatic = (raw.reviews || []).map(r => str(r.review ?? r['0'])).filter(Boolean);
+// تابات العروض: id المنتج | السعر القديم | سعر العرض | الترتيب | الحالة
+const offersStatic = (raw.offers || []).map(r => ({
+  id: str(r.id ?? r['id المنتج'] ?? r['0']),
+  old: num(r.old ?? r['السعر القديم'] ?? r['1']),
+  price: num(r.price ?? r['سعر العرض'] ?? r['2']),
+  order: num(r.order ?? r['الترتيب'] ?? r['3']),
+  hidden: /مخفي|hidden/i.test(str(r.status ?? r['الحالة'] ?? r['4'])),
+})).filter(x => x.id && x.price != null && x.price > 0);
+console.log('offers tab rows', offersStatic.length);
 writeFileSync('src/sheetStatic.ts',
   '// مولّد وقت البناء من الشيت (syncsheet.mjs) — متعدّلوش بإيدك\n' +
   'export type StaticSection = {id: string; label: string; title: string; lead: string; benefits: string[]; note: string; order: number|null};\n' +
   'export const STATIC_SECTIONS: StaticSection[] = ' + JSON.stringify(sectionsStatic) + ';\n' +
   'export const STATIC_INFO: {t: string; d: string}[] = ' + JSON.stringify(infoStatic) + ';\n' +
   'export const STATIC_FAQ: {q: string; a: string}[] = ' + JSON.stringify(faqStatic) + ';\n' +
-  'export const STATIC_REVIEWS: string[] = ' + JSON.stringify(reviewsStatic) + ';\n');
+  'export const STATIC_REVIEWS: string[] = ' + JSON.stringify(reviewsStatic) + ';\n' +
+  'export type StaticOffer = {id: string; old: number|null; price: number; order: number|null; hidden: boolean};\n' +
+  'export const STATIC_OFFERS: StaticOffer[] = ' + JSON.stringify(offersStatic) + ';\n');
 console.log('wrote src/sheetStatic.ts — sections', sectionsStatic.length, 'info', infoStatic.length, 'faq', faqStatic.length, 'reviews', reviewsStatic.length);
 
 // ── تاريخ الأسعار في الفوتر: بيتحسب من آخر تعديل أسعار في الشيت ──

@@ -425,6 +425,8 @@ import n_citrulline_8s from './photos/citrulline-8-card2-s.webp';
 import n_citrulline_11s from './photos/citrulline-11-card2-s.webp';
 import n_citrulline_14s from './photos/citrulline-14-card2-s.webp';
 import n_citrulline_17s from './photos/citrulline-17-card2-s.webp';
+import n_nexus_creanew from './photos/nexus-creanew-500g-card2.webp';
+import n_nexus_creanews from './photos/nexus-creanew-500g-card2-s.webp';
 
 // الصور القديمة لكروت الكرياتين — محفوظة عشان الرجوع ليها في أي وقت
 export const SHEET_PHOTO_PREV: Record<string,string> = {
@@ -628,6 +630,7 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
 };
 
 export const SHEET_PHOTO: Record<string,string> = {
+  'nexus-creanew-500g': n_nexus_creanew,
   'citrulline-17': n_citrulline_17,
   'ahmedali-isolate': n_ahmedali_isolate,
   'anabolic-cuts': n_anabolic_cuts,
@@ -750,6 +753,7 @@ export const SHEET_PHOTO: Record<string,string> = {
 };
 
 export const SHEET_PHOTO_S: Record<string,string> = {
+  'nexus-creanew-500g': n_nexus_creanews,
   'citrulline-17': n_citrulline_17s,
   'ahmedali-isolate': n_ahmedali_isolates,
   'anabolic-cuts': n_anabolic_cutss,
