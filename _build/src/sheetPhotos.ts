@@ -319,6 +319,7 @@ import n_custom_mxdt9e8ys from './photos/custom-mxdt9e8y-card2-s.webp';
 
 // كروت قسم الأيزوليت الجديدة
 import n_novogen_isolate_2kg from './photos/novogen-isolate-2kg-card2.webp';
+import n_novogen_isolate_1kg from './photos/novogen-isolate-1kg-card2.webp';
 import n_ahmedali_isolate from './photos/ahmedali-isolate-card2.webp';
 import n_redrex_isolate_1kg from './photos/redrex-isolate-1kg-card2.webp';
 import n_redrex_isolate_2kg from './photos/redrex-isolate-2kg-card2.webp';
@@ -359,6 +360,7 @@ import n_hydroxycut_hardcore_elite from './photos/hydroxycut-hardcore-elite-card
 import n_animal_cuts from './photos/animal-cuts-card2.webp';
 import n_anabolic_cuts from './photos/anabolic-cuts-card2.webp';
 import n_novogen_isolate_2kgs from './photos/novogen-isolate-2kg-card2-s.webp';
+import n_novogen_isolate_1kgs from './photos/novogen-isolate-1kg-card2-s.webp';
 import n_ahmedali_isolates from './photos/ahmedali-isolate-card2-s.webp';
 import n_redrex_isolate_1kgs from './photos/redrex-isolate-1kg-card2-s.webp';
 import n_redrex_isolate_2kgs from './photos/redrex-isolate-2kg-card2-s.webp';
@@ -706,6 +708,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'massgainer-8': n_massgainer_8,
   'massgainer-9': n_massgainer_9,
   'novogen-isolate-2kg': n_novogen_isolate_2kg,
+  'novogen-isolate-1kg': n_novogen_isolate_1kg,
   'preworkout-0': n_preworkout_0,
   'preworkout-1': n_preworkout_1,
   'preworkout-11': n_preworkout_11,
@@ -827,6 +830,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'massgainer-8': n_massgainer_8s,
   'massgainer-9': n_massgainer_9s,
   'novogen-isolate-2kg': n_novogen_isolate_2kgs,
+  'novogen-isolate-1kg': n_novogen_isolate_1kgs,
   'preworkout-0': n_preworkout_0s,
   'preworkout-1': n_preworkout_1s,
   'preworkout-11': n_preworkout_11s,
