@@ -1034,11 +1034,9 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
     const out = site.out.has(p.id);
     const size = p.sizes && p.sizes.length ? p.sizes[Math.min(si, p.sizes.length - 1)] : null;
     const flavor = p.flavors && p.flavors.length ? p.flavors[Math.min(fi, p.flavors.length - 1)] : null;
-    // المنتج لو داخل في حملة العروض: صفحة المنتج والسلة بياخدوا سعر العرض طول ما الحملة شغالة
-    const offerOn = !!p.offer && Date.now() <= OFFER_UNTIL;
-    const price = offerOn && p.offer ? p.offer.price : (size ? size.price : p.price);
-    const old = offerOn && p.offer ? p.offer.old : (size ? (size.was ?? null) : (p.was ?? null));
-    const key = p.id + '~' + (size ? si : 0) + '~' + (flavor ? fi : 0) + (offerOn ? '~o' : '');
+    const price = size ? size.price : p.price;
+    const old = size ? (size.was ?? null) : (p.was ?? null);
+    const key = p.id + '~' + (size ? si : 0) + '~' + (flavor ? fi : 0);
     const q = qty[key] || 0;
     const pct = old && old > price ? Math.round((1 - price / old) * 100) : 0;
     const front = (flavor && p.flavorPhotos && p.flavorPhotos[flavor]) || p.photo;
@@ -1090,7 +1088,7 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
             <p className="pd-brand" dir="ltr">{p.brand}</p>
             <h1 className="pd-name" dir="ltr">{(sizeFace(p.id, Math.min(si, (p.sizes || []).length - 1), !!(p.sizes && p.sizes.length > 1)) || { name: p.name }).name}</h1>
             {site.ratings[p.id] ? <Stars r={site.ratings[p.id]} big /> : null}
-            <div className="pd-price">{price > 0 ? <>{offerOn && p.offer ? <><strong><Price v={p.offer.price} /></strong><s className="shop-was"><Price v={p.offer.old} /></s><span className="shop-off">وفّر {pct}%</span></> : p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}<span className={'pd-avail' + (out ? ' is-out' : '')}>{out ? 'غير متوفر' : 'متوفر'}</span></div>
+            <div className="pd-price">{price > 0 ? <>{p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}<span className={'pd-avail' + (out ? ' is-out' : '')}>{out ? 'غير متوفر' : 'متوفر'}</span></div>
             {(() => { const pd = PDP_CONTENT[p.id]; const dt = pd ? ((pd.desc && pd.desc !== 'غير متوفر' ? pd.desc : '') || p.desc || '') : (p.desc || PDESC[sec ? sec.id : ''] || PDESC.protein); return dt ? <p className="pd-desc">{dt}</p> : null; })()}
             <p className="pd-ar">{AR_CAT[sec ? sec.id : ''] || (sec ? sec.label : 'مكمل')} من <bdi dir="ltr">{p.brand}</bdi>{line ? ' — ' + line : ''}. متاح في KORVEX مع توصيل لكل محافظات مصر{price > 0 ? '، بسعر ' + money(price) : ''}.</p>
             <dl className="pd-facts">
