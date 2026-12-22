@@ -288,6 +288,7 @@ import nx_card_s from './photos/nexus-creanew-500g-card2-s.webp';
 import nx_back from './photos/nexus-creanew-500g-back.webp';
 import rr_cre_back from './photos/creatine-4-back.webp';
 import dy_cre_back from './photos/creatine-3-back.webp';
+import nv_iso_back from './photos/novogen-isolate-1kg-back.webp';
 
 export type Product={id:string;brand:string;name:string;price:number;was:number|null;photo:string;photoSm?:string;fbPhoto?:string;back?:string;photos?:string[];order?:number;best?:number;desc?:string;disc?:number;sizes?:{label:string;price:number;was?:number|null;img?:string;photo?:string;photoSm?:string}[];flavors?:string[];flavorPhotos?:Record<string,string>;offer?:{old:number;price:number}};
 export const products:Record<string,Product[]>={
@@ -472,6 +473,8 @@ for (const _k of Object.keys(products)) {
     if (_p.back) EXTRAS[_p.id] = { ...(EXTRAS[_p.id] || {}), back: _p.back };
   }
 }
+// منتجات بتيجي من الشيت بس (مش ليها صف في الكود): ضهر الكارت هنا
+EXTRAS['novogen-isolate-1kg'] = { ...(EXTRAS['novogen-isolate-1kg'] || {}), back: nv_iso_back };
 
 // snapshot الشيت وقت البناء (syncsheet.mjs): الاسم/السعر/الأحجام تبقى زي الشيت
 // من أول رسم، قبل ما الشيت نفسه يوصل — عشان مفيش رقم قديم يظهر ولا يتغيّر بعدين
