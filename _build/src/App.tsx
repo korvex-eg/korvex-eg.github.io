@@ -988,6 +988,10 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
     const [si, setSi] = useState(0);
     const [fi, setFi] = useState(0);
     const [face, setFace] = useState(0);
+    // سحب الجاليري بالإصبع أو بالماوس: حالة الأنيميشن والاتجاه
+    const [slide, setSlide] = useState({ n: 0, d: 1 });
+    const dragRef = useRef<{ x: number; y: number; id: number } | null>(null);
+    const movedRef = useRef(false);
     useEffect(() => {
         setSi(0); setFi(0); setFace(0);
         const el = document.getElementById('pd-scroll'); if (el) el.scrollTop = 0;
@@ -1018,12 +1022,18 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
     const sizeGals = (p.sizes || []).map(s => s.photo).filter(Boolean) as string[];
     const gal = [...sizeGals, rawPhoto, front, ...(p.photos && p.photos.length ? p.photos : (back ? [back] : []))]
         .filter((u, i, a) => !!u && a.indexOf(u) === i);
+    const faceNow = gal.length ? Math.min(face, gal.length - 1) : 0;
+    const goFace = (dir: number) => {
+        if (gal.length < 2) return;
+        setFace(f => { const c = Math.min(f, gal.length - 1); return ((c + dir) % gal.length + gal.length) % gal.length; });
+        setSlide(s2 => ({ n: s2.n + 1, d: dir }));
+    };
     const goSizeFace = (i: number) => {
         setSi(i);
         const ph = (p.sizes && p.sizes[i] && p.sizes[i].photo) || '';
         if (ph) { const k = gal.indexOf(ph); if (k >= 0) setFace(k); }
     };
-    const img = gal[Math.min(face, gal.length - 1)] || front;
+    const img = gal[faceNow] || front;
     const line = p.sizes && p.sizes.length > 1 && size ? size.label.replace(/\s*[-\u2013]\s*/g, ' \u00b7 ') : specLine(p);
     return <div className="pd-wrap" id="pd-scroll">
         <div className="pd-bar">
@@ -1032,11 +1042,22 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
         </div>
         <div className="pd-body">
             <div className="pd-media">
-            <div className={'pd-photo' + (gal.length > 1 ? ' has-back' : '')}>
-                <img src={img} alt={p.brand + ' ' + p.name} onClick={gal.length > 1 ? () => setFace(f => (f + 1) % gal.length) : undefined} data-alt-src={p.fbPhoto || p.photo} />
+            <div className={'pd-photo' + (gal.length > 1 ? ' has-back' : '') + ' pd-swipe'}
+                tabIndex={gal.length > 1 ? 0 : undefined}
+                role={gal.length > 1 ? 'group' : undefined}
+                aria-label={gal.length > 1 ? 'صور المنتج، اسحب يمين أو شمال' : undefined}
+                onPointerDown={gal.length > 1 ? (e) => { dragRef.current = { x: e.clientX, y: e.clientY, id: e.pointerId }; movedRef.current = false; try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); } catch { /* ignore */ } } : undefined}
+                onPointerMove={gal.length > 1 ? (e) => { const d = dragRef.current; if (!d) return; if (Math.abs(e.clientX - d.x) > 8) movedRef.current = true; } : undefined}
+                onPointerUp={gal.length > 1 ? (e) => { const d = dragRef.current; dragRef.current = null; if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y; if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) { movedRef.current = true; goFace(dx < 0 ? 1 : -1); } } : undefined}
+                onPointerCancel={gal.length > 1 ? () => { dragRef.current = null; } : undefined}
+                onClick={gal.length > 1 ? () => { if (movedRef.current) { movedRef.current = false; return; } goFace(1); } : undefined}
+                onKeyDown={gal.length > 1 ? (e) => { if (e.key === 'ArrowLeft') { e.preventDefault(); goFace(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); goFace(1); } } : undefined}
+            >
+                <img key={img + '~' + slide.n} className={slide.n ? (slide.d > 0 ? 'pd-anim-next' : 'pd-anim-prev') : undefined} src={img} alt={p.brand + ' ' + p.name} draggable={false} data-alt-src={p.fbPhoto || p.photo} />
             </div>
+            {gal.length > 1 ? <div className="pd-dots" aria-hidden="true">{gal.map((_, i) => <span key={i} className={'pd-dot' + (i === faceNow ? ' is-on' : '')} />)}</div> : null}
             {gal.length > 1 ? <div className="pd-thumbs">
-                {gal.map((u, i) => <button key={u + i} type="button" className={'pd-thumb' + (face === i ? ' is-sel' : '')} onClick={() => setFace(i)} aria-label={'صورة ' + (i + 1)}><img src={u} alt="" loading="lazy" data-alt-src={p.fbPhoto || p.photo} /></button>)}
+                {gal.map((u, i) => <button key={u + i} type="button" className={'pd-thumb' + (faceNow === i ? ' is-sel' : '')} onClick={() => { setFace(i); setSlide(s2 => ({ n: s2.n + 1, d: 1 })); }} aria-label={'صورة ' + (i + 1)}><img src={u} alt="" loading="lazy" data-alt-src={p.fbPhoto || p.photo} /></button>)}
             </div> : null}
             </div>
             <p className="pd-brand" dir="ltr">{p.brand}</p>
