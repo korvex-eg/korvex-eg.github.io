@@ -202,6 +202,8 @@ import s_redrex_isolate_2kgs from './photos/redrex-isolate-2kg-sheet-s.webp';
 import s_redrex_protein_1900s from './photos/redrex-protein-1900.webp';
 
 import n_creatine_0 from './photos/creatine-0-card2.webp';
+import n_protein_1 from './photos/protein-1-card2.webp';
+import n_protein_2 from './photos/protein-2-card2.webp';
 import n_creatine_0b from './photos/creatine-0-card3.webp';
 import n_creatine_38 from './photos/creatine-38-card2.webp';
 import n_creatine_39 from './photos/creatine-39-card2.webp';
@@ -231,6 +233,8 @@ import n_creapower_creatine_150 from './photos/creapower-creatine-150-card2.webp
 import n_redrex_creatine_150 from './photos/redrex-creatine-150-card2.webp';
 import n_creapower_creatine_400 from './photos/creapower-creatine-400-card2.webp';
 import n_creatine_0s from './photos/creatine-0-card2-s.webp';
+import n_protein_1s from './photos/protein-1-card2-s.webp';
+import n_protein_2s from './photos/protein-2-card2-s.webp';
 import n_creatine_0bs from './photos/creatine-0-card3-s.webp';
 import n_creatine_38s from './photos/creatine-38-card2-s.webp';
 import n_creatine_39s from './photos/creatine-39-card2-s.webp';
@@ -532,6 +536,12 @@ export const SHEET_PHOTO_PREV: Record<string,string> = {
   // كارت بروتين protein-21 القديم — محفوظ
   'protein-21': s_protein_21,
   'protein-21:card2prev': n_protein_21_prev,
+
+  // كارت بروتين protein-1 القديم (الممزق) — محفوظ
+  'protein-1:card2prev': s_protein_1,
+
+  // كارت بروتين protein-2 القديم — محفوظ
+  'protein-2:card2prev': s_protein_2,
   'protein-21:s': s_protein_21s,
 
   // كروت الأيزوليت القديمة — محفوظة
@@ -711,7 +721,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'preworkout-13': n_preworkout_13,
   'preworkout-10': n_preworkout_10,
   'preworkout-8': n_preworkout_8,
-  'protein-1': s_protein_1,
+  'protein-1': n_protein_1,
   'protein-11': s_protein_11,
   'protein-12': s_protein_12,
   'protein-14': s_protein_14,
@@ -719,7 +729,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'protein-16': s_protein_16,
   'protein-17': s_protein_17,
   'protein-19': s_protein_19,
-  'protein-2': s_protein_2,
+  'protein-2': n_protein_2,
   'protein-21': n_protein_21,
   'protein-4': s_protein_4,
   'protein-5': n_protein_5,
@@ -832,7 +842,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'preworkout-13': n_preworkout_13s,
   'preworkout-10': n_preworkout_10s,
   'preworkout-8': n_preworkout_8s,
-  'protein-1': s_protein_1s,
+  'protein-1': n_protein_1s,
   'protein-11': s_protein_11s,
   'protein-12': s_protein_12s,
   'protein-14': s_protein_14s,
@@ -840,7 +850,7 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'protein-16': s_protein_16s,
   'protein-17': s_protein_17s,
   'protein-19': s_protein_19s,
-  'protein-2': s_protein_2s,
+  'protein-2': n_protein_2s,
   'protein-21': n_protein_21s,
   'protein-4': s_protein_4s,
   'protein-5': n_protein_5s,
