@@ -346,7 +346,7 @@ export const products:Record<string,Product[]>={
     {id:'massgainer-19',brand:"Cesar Nutrition",name:"Z Mass Gainer 6kg",price:2350,was:null,photo:card_massgainer_19,flavors:['Chocolate','Strawberry'],photos:[cz5b],back:cz5b}
   ],
   creatine:[
-    {id:'nexus-creanew-500g',brand:"NE Xus",name:"CreaNew 100% Creatine Monohydrate 500g, 100 servings",price:850,was:null,photo:nx_card,photoSm:nx_card_s,flavors:['Unflavored'],photos:[nx_back],back:nx_back},
+    {id:'nexus-creanew-500g',brand:"Nexus",name:"Nexus CreaNew 100% Creatine 500g",price:850,was:null,photo:nx_card,photoSm:nx_card_s,flavors:['Unflavored'],photos:[nx_back],back:nx_back},
     {id:'creatine-0',brand:"Pureganic",name:"Monohydrate 500g, 100 servings",price:850,was:1000,photo:card_creatine_0,flavors:['Unflavored']},
     {id:'creatine-1',brand:"Tractor",name:"Monohydrate 240g, 80 servings",price:700,was:null,photo:card_creatine_1},
     {id:'creapower-creatine-150',brand:"Crea Power",name:"Monohydrate 150g, 30 servings",price:550,was:null,photo:cpCre150,flavors:['Unflavored']},
