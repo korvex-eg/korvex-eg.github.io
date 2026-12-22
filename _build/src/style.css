@@ -1216,3 +1216,6 @@ a.kvx-top-en, a.solb-logo { text-decoration: none; cursor: pointer; }
 @media (max-width:720px){.solb-hero{margin-left:-16px;margin-right:-16px}}
 @media (min-width:900px){.solb-hero{height:360px;background-position:center 6%}.solb-hero-fade{background:linear-gradient(to bottom,#0a0a0c38,#0a0a0c00 30%,#0a0a0c8c 80%,#0a0a0c),linear-gradient(to right,#0a0a0c4d,#0a0a0c00 16%,#0a0a0c00 84%,#0a0a0c4d)}.hero-cta-over{margin-top:-30px;padding:13px 42px;font-size:17px}.solb-h1{font-size:25px;margin:6px 0 4px}}
 @media (min-width:1400px){.solb-hero{height:500px}}
+
+/* أرقام السعر في صفحة المنتج تفضل ثابتة العرض */
+.pd-price strong{font-variant-numeric:tabular-nums}
