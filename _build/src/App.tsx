@@ -1103,9 +1103,6 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
                 {p.flavors && p.flavors.length ? <><dt>النكهات</dt><dd>{p.flavors.length === 1 ? 'نكهة واحدة' : p.flavors.length + ' نكهات'}</dd></> : null}
                 <dt>القسم</dt><dd>{sec ? sec.label : '—'}</dd>
             </dl>
-            <a className="pd-ask" href={wa('أهلا KORVEX، عايز أسأل عن ' + p.brand + ' ' + p.name + (size ? ' — ' + size.label : ''))} target="_blank" rel="noopener noreferrer">
-                <span className="pd-ask-ico" aria-hidden="true">{waIco}</span> اسأل عن المنتج على واتساب
-            </a>
             {site.ratings[p.id] && site.ratings[p.id].items.some(x => x.text) ? <div className="pd-revs">
                 <h2 className="pd-revs-title">آراء اللي اشتروا</h2>
                 {site.ratings[p.id].items.filter(x => x.text).slice(0, 5).map((x, i) => <div className="pd-rev" key={i}>
@@ -1742,7 +1739,7 @@ export function App() {
                 <button type="button" className="added-cart" onClick={() => { setAddedKey(null); nav('/checkout'); }}>روح للسلة</button>
             </div>
         </div> : null}
-        {(loc.pathname || '').replace(/\/+$/, '') === '/checkout' ? null : <a className={'wa-float' + (waHidden ? ' is-hidden' : '') + (isInfo ? ' wa-float-hi' : '')} href={wa('أهلا KORVEX، عندي استفسار')} target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">{waIco}</a>}
+        {(loc.pathname || '').replace(/\/+$/, '') === '/checkout' || (loc.pathname || '').indexOf('/p/') === 0 ? null : <a className={'wa-float' + (waHidden ? ' is-hidden' : '') + (isInfo ? ' wa-float-hi' : '')} href={wa('أهلا KORVEX، عندي استفسار')} target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">{waIco}</a>}
         {loc.pathname === '/checkout' ? <CheckoutPage items={items} total={total} onClear={() => setQty({})} onBump={(k, d) => bump(k, d)} /> : <>
         <header className="kvx-top"><button type="button" className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="قائمة المنتجات" aria-expanded={menuOpen}><span /><span /><span /></button><a className="kvx-top-en" href="/" dir="ltr" aria-label="KORVEX - الصفحة الرئيسية" onClick={(e) => { e.preventDefault(); nav('/'); }}>KORVEX</a><span className="kvx-top-bar" /><HeaderActions count={count} onCart={() => nav('/checkout')} /></header>
         {isOffers ? <OffersPage qty={qty} onBump={bump} /> : isInfo ? (infoPath === '/policy' ? <PolicyPage /> : <AboutPage />) : <>
