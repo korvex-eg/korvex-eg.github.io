@@ -18,6 +18,7 @@ const Price = ({ v }: { v: number }) => {
     return <>{money(v)}</>;
 };
 import brandLogo from './photos/brand-logo.webp';
+import heroBrand from './photos/hero-brand-v4.webp';
 import hero1 from './photos/hero-1.webp';
 import hero2 from './photos/hero-2.webp';
 import hero3 from './photos/hero-3.webp';
@@ -1492,7 +1493,7 @@ function HomeTop({ offersOn }: { offersOn: boolean }) {
         <div className="home-top-glow" aria-hidden="true" />
         <div className="home-top-in">
             <p className="home-kicker" dir="ltr">KORVEX · SPORTS NUTRITION</p>
-            <h1 className="home-h1">{offersOn ? 'عروض رأس السنة' : 'اختار مكملك واطلب في دقيقة'}</h1>
+            <h2 className="home-h1">{offersOn ? 'عروض رأس السنة' : 'اختار مكملك واطلب في دقيقة'}</h2>
             <p className="home-sub">{offersOn ? 'خصومات على منتجات مختارة — لحد ٣ يناير' : 'أشهر ماركات المكملات في مصر في مكان واحد.'}</p>
             {offersOn ? <>
                 <div className="home-timer" role="timer" aria-label="الوقت المتبقي على نهاية العروض">
@@ -1739,11 +1740,16 @@ export function App() {
         <header className="kvx-top"><button type="button" className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="قائمة المنتجات" aria-expanded={menuOpen}><span /><span /><span /></button><a className="kvx-top-en" href="/" dir="ltr" aria-label="KORVEX - الصفحة الرئيسية" onClick={(e) => { e.preventDefault(); nav('/'); }}>KORVEX</a><span className="kvx-top-bar" /><HeaderActions count={count} onCart={() => nav('/checkout')} /></header>
         {isOffers ? <OffersPage qty={qty} onBump={bump} /> : isInfo ? (infoPath === '/policy' ? <PolicyPage /> : <AboutPage />) : <>
         {isProduct ? null : onlyCat ? <CategoryHead cat={onlyCat} /> : <>
+        <div className="solb-hero" style={{ backgroundImage: `url(${heroBrand})` }}>
+            <div className="solb-hero-fade" aria-hidden="true" />
+        </div>
+        <button type="button" className="hero-cta hero-cta-over" onClick={() => document.getElementById('products')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}>تسوق الآن</button>
+        <h1 className="solb-h1">اختار مكملك واطلب في دقيقة</h1>
+        <p className="solb-intro">أشهر ماركات المكملات في مصر في مكان واحد. حدّد الكمية واضغط اطلب، وطلبك يوصلنا على طول من غير ما تفتح واتساب.</p>
         <HomeCats offersOn={offersOn} />
         <HomeTop offersOn={offersOn} />
         <HomeBundles />
         <div id="products"><Rails qty={qty} onBump={bump} /></div>
-        <HeroSlider />
         <div className="trust-strip">{TRUST.map(t => <span className="trust-item" key={t.label}><span className="trust-ico">{trustIcons[t.icon]}</span>{t.label}</span>)}</div>
         <div className="shop-stats"><span><b>{ready ? site.all.length : '…'}</b> منتج</span><span><b>{site.sections.length}</b> أقسام</span><span>طلب في دقيقة</span></div>
         <ol className="shop-steps"><li>اختار القسم</li><li>حدّد الكمية</li><li>أكّد الطلب وهيوصلنا</li></ol>
