@@ -1088,3 +1088,5 @@ a.kvx-top-en, a.solb-logo { text-decoration: none; cursor: pointer; }
   .ny-snow i{animation:none;display:none}
   .ny-bulb{animation:none;opacity:.85}
 }
+
+.cart-info .cart-offer-tag{display:inline-block;width:max-content;max-width:100%;justify-self:start;align-self:start;background:#d92542;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px;line-height:1.5}

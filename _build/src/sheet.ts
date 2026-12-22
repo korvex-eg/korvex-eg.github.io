@@ -450,14 +450,8 @@ function buildSiteData(tabs: Tabs | null): SiteData {
             const base = p.price > 0 ? p.price : null;
             const oldPrice = o.old != null && o.old > o.price ? o.old : (base != null && base > o.price ? base : null);
             if (oldPrice == null) continue;
-            if (p.sizes && p.sizes.length) {
-                let idx = p.sizes.findIndex(sz => sz.price === base);
-                if (idx < 0) idx = 0;
-                p.sizes = p.sizes.map((sz, i) => i === idx ? { ...sz, price: o.price, was: oldPrice } : sz);
-            } else {
-                p.was = oldPrice;
-                p.price = o.price;
-            }
+            // سعر المنتج في الشيت بيفضل زي ما هو (السعر العادي)، وسعر العرض بيتخزن لوحده
+            // عشان يظهر في قسم العروض بس، والسلة بتاخد سعر العرض وقت الإضافة من الكارت
             p.offer = { old: oldPrice, price: o.price };
             offers.push({ id: o.id, old: oldPrice, price: o.price, order: o.order ?? null });
         }

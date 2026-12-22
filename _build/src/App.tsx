@@ -250,7 +250,8 @@ const Tile = memo(function Tile({ p, qty, onBump, showOffer }: { p: Product; qty
     const shownName = face ? face.name : p.name;
     const price = size ? size.price : p.price;
     const old = size ? (size.was ?? null) : (p.was ?? null);
-    const key = `${p.id}~${size ? si : 0}~${flavor ? fi : 0}`;
+    const baseKey = `${p.id}~${size ? si : 0}~${flavor ? fi : 0}`;
+    const key = showOffer && p.offer ? baseKey + '~o' : baseKey;
     const q = qty[key] || 0;
     const n = q > 0 ? q : 1;
     const pct = old && old > price ? Math.round((1 - price / old) * 100) : 0;
@@ -295,7 +296,7 @@ const Tile = memo(function Tile({ p, qty, onBump, showOffer }: { p: Product; qty
             <Link className="shop-name pd-link" to={'/p/' + p.id} dir="ltr">{shownName}</Link>
             {site.ratings[p.id] ? <Stars r={site.ratings[p.id]} /> : null}
             <p className="shop-spec">{line}</p>
-            <p className="shop-price">{price > 0 ? <>{showOffer && p.offer ? <><strong className="offer-now"><Price v={price} /></strong><s className="shop-was"><Price v={p.offer.old} /></s><span className="shop-off">وفّر {Math.round((1 - p.offer.price / p.offer.old) * 100)}%</span></> : p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}{!out ? <span className="shop-avail">متوفر</span> : null}</p>
+            <p className="shop-price">{price > 0 ? <>{showOffer && p.offer ? <><strong className="offer-now"><Price v={p.offer.price} /></strong><s className="shop-was"><Price v={p.offer.old} /></s><span className="shop-off">وفّر {Math.round((1 - p.offer.price / p.offer.old) * 100)}%</span></> : p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}{!out ? <span className="shop-avail">متوفر</span> : null}</p>
             {p.sizes && p.sizes.length > 1 ? <div className="shop-opts" role="group" aria-label="الحجم">{p.sizes.map((sz, i) => <button key={sz.label} type="button" className={'shop-chip' + (i === si ? ' is-sel' : '')} onClick={() => setSi(i)}>{sz.label}</button>)}</div> : null}
             {p.flavors && p.flavors.length ? <FlavorPick flavors={p.flavors} value={fi} onChange={setFi} /> : null}
             {out || price <= 0
@@ -599,7 +600,7 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
         setReceipt(f); setRcptErr(false);
         try { setReceiptUrl(URL.createObjectURL(f)); } catch (_) { setReceiptUrl(''); }
     };
-    const lines = items.map((it, i) => `${i + 1}) ${it.p.brand} - ${it.p.name}${it.size ? ` (${it.size.label})` : ''}${it.flavor ? ` - ${it.flavor}` : ''} × ${it.n} = ${money(it.price * it.n)}`);
+    const lines = items.map((it, i) => `${i + 1}) ${it.p.brand} - ${it.p.name}${it.size ? ` (${it.size.label})` : ''}${it.flavor ? ` - ${it.flavor}` : ''}${it.key.endsWith('~o') ? ' [عرض]' : ''} × ${it.n} = ${money(it.price * it.n)}`);
     const submit = (e: React.FormEvent) => {
         e.preventDefault();
         if (RECEIPT_UPLOAD && prepaid && !receipt) { setRcptErr(true); return; }
@@ -644,6 +645,7 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
                 <bdi dir="ltr" className="cart-name">{d.type}</bdi>
                 {d.servings ? <bdi dir="ltr" className="cart-meta">{d.servings}</bdi> : null}
                 {d.size ? <span className="cart-meta">{d.size}</span> : null}
+                {it.key.endsWith('~o') ? <span className="cart-meta cart-offer-tag">عرض</span> : null}
                 {it.flavor ? <bdi dir="ltr" className="cart-meta cart-flavor">{it.flavor}</bdi> : null}
                 <span className="cart-unit"><Price v={it.price} /> للواحد</span>
                 <div className="cart-ctl">
@@ -1519,12 +1521,13 @@ export function App() {
             const names = bitems.map(p => p.brand + ' ' + p.name).join(' + ');
             return { key: k, img: bitems[0] ? bitems[0].photo : undefined, p: { id: k, brand: 'بكج', name: b.name + ' (' + names + ') - خصم ' + Math.round(b.discount) + '%', price: sale } as unknown as Product, size: null, flavor: null, price: sale, n: qty[k] };
         }
-        const [pid, si, fi] = k.split('~');
+        const [pid, si, fi, of] = k.split('~');
         const p = site.byId.get(pid);
         if (!p) return null;
         const size = p.sizes && p.sizes.length ? p.sizes[Math.min(+si, p.sizes.length - 1)] : null;
         const flavor = p.flavors && p.flavors.length ? p.flavors[Math.min(+fi, p.flavors.length - 1)] : null;
-        const price = size ? size.price : p.price;
+        // السعر بيتثبت مع السطر وقت الإضافة: من قسم العروض = سعر العرض، ومن أي مكان تاني = السعر العادي
+        const price = of === 'o' && p.offer ? p.offer.price : (size ? size.price : p.price);
         return { key: k, img: (flavor && p.flavorPhotos && p.flavorPhotos[flavor]) || p.photo, p, size, flavor, price, n: qty[k] };
     }).filter((x): x is NonNullable<typeof x> => x !== null);
     const total = items.reduce((s, it) => s + it.price * it.n, 0);
