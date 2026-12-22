@@ -253,6 +253,7 @@ const Tile = memo(function Tile({ p, qty, onBump, showOffer }: { p: Product; qty
     const old = size ? (size.was ?? null) : (p.was ?? null);
     const baseKey = `${p.id}~${size ? si : 0}~${flavor ? fi : 0}`;
     const key = showOffer && p.offer ? baseKey + '~o' : baseKey;
+    const href = showOffer && p.offer && Date.now() <= OFFER_UNTIL ? '/p/' + p.id + '?o=1' : '/p/' + p.id;
     const q = qty[key] || 0;
     const n = q > 0 ? q : 1;
     const pct = old && old > price ? Math.round((1 - price / old) * 100) : 0;
@@ -285,7 +286,7 @@ const Tile = memo(function Tile({ p, qty, onBump, showOffer }: { p: Product; qty
     const flipIdx = canFlip ? photoIdxs.indexOf(si) : -1;
     return <article id={'prod-' + p.id} className={'shop-tile' + (out ? ' is-out' : '')}>
         <div className="shop-photo-wrap">
-        <Link className="shop-photo" to={'/p/' + p.id} aria-label={`${p.brand} ${p.name}`} onClick={onPhotoClick} onTouchStart={canFlip ? onPhotoTouchStart : undefined} onTouchEnd={canFlip ? onPhotoTouchEnd : undefined}><img src={imgSm} srcSet={imgSm !== img ? `${imgSm} 480w, ${img} 800w` : undefined} sizes="(max-width: 700px) 46vw, 240px" alt={`${p.brand} ${p.name}`} loading="lazy" decoding="async" data-alt-src={p.fbPhoto || p.photo} />{out ? <span className="shop-out-badge">غير متوفر</span> : null}</Link>
+        <Link className="shop-photo" to={href} aria-label={`${p.brand} ${p.name}`} onClick={onPhotoClick} onTouchStart={canFlip ? onPhotoTouchStart : undefined} onTouchEnd={canFlip ? onPhotoTouchEnd : undefined}><img src={imgSm} srcSet={imgSm !== img ? `${imgSm} 480w, ${img} 800w` : undefined} sizes="(max-width: 700px) 46vw, 240px" alt={`${p.brand} ${p.name}`} loading="lazy" decoding="async" data-alt-src={p.fbPhoto || p.photo} />{out ? <span className="shop-out-badge">غير متوفر</span> : null}</Link>
         {canFlip ? <>
             <button type="button" className="sz-nav sz-prev" dir="ltr" aria-label="الحجم السابق" onClick={e => { e.preventDefault(); e.stopPropagation(); goSize(-1); }}>‹</button>
             <button type="button" className="sz-nav sz-next" dir="ltr" aria-label="الحجم التالي" onClick={e => { e.preventDefault(); e.stopPropagation(); goSize(1); }}>›</button>
@@ -294,7 +295,7 @@ const Tile = memo(function Tile({ p, qty, onBump, showOffer }: { p: Product; qty
         </div>
         <div className="shop-body">
             <h3 className="shop-brand" dir="ltr">{p.brand}</h3>
-            <Link className="shop-name pd-link" to={'/p/' + p.id} dir="ltr">{shownName}</Link>
+            <Link className="shop-name pd-link" to={href} dir="ltr">{shownName}</Link>
             {site.ratings[p.id] ? <Stars r={site.ratings[p.id]} /> : null}
             <p className="shop-spec">{line}</p>
             <p className="shop-price">{price > 0 ? <>{showOffer && p.offer ? <><strong className="offer-now"><Price v={p.offer.price} /></strong><s className="shop-was"><Price v={p.offer.old} /></s><span className="shop-off">وفّر {Math.round((1 - p.offer.price / p.offer.old) * 100)}%</span></> : p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}{!out ? <span className="shop-avail">متوفر</span> : null}</p>
@@ -320,16 +321,17 @@ const MiniTile = memo(function MiniTile({ p, onAdd }: { p: Product; onAdd: (key:
     const site = useContext(SiteCtx);
     const out = site.out.has(p.id);
     const key = `${p.id}~0~0`;
+    const href = '/p/' + p.id;
     const img = p.photoSm || p.photo;
     return <article id={'prod-' + p.id} className={'shop-tile is-mini' + (out ? ' is-out' : '')}>
         <div className="shop-photo-wrap">
-            <Link className="shop-photo" to={'/p/' + p.id} aria-label={`${p.brand} ${p.name}`}>
+            <Link className="shop-photo" to={href} aria-label={`${p.brand} ${p.name}`}>
                 <img src={img} alt={`${p.brand} ${p.name}`} loading="lazy" decoding="async" data-alt-src={p.fbPhoto || p.photo} />
                 {out ? <span className="shop-out-badge">غير متوفر</span> : null}
             </Link>
         </div>
         <div className="shop-body">
-            <Link className="shop-name pd-link" to={'/p/' + p.id} dir="ltr">{p.name}</Link>
+            <Link className="shop-name pd-link" to={href} dir="ltr">{p.name}</Link>
             <p className="shop-price">{p.price > 0 ? <strong><Price v={p.price} /></strong> : <strong className="shop-soon">السعر قريب</strong>}</p>
             {out || p.price <= 0
                 ? <span className="shop-order is-disabled">{out ? 'غير متوفر حالياً' : 'السعر قريب'}</span>
@@ -1010,6 +1012,7 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
     const site = useContext(SiteCtx);
     const onAdd = useContext(AddCtx);
     const nav = useNavigate();
+    const loc = useLocation();
     const [si, setSi] = useState(0);
     const [fi, setFi] = useState(0);
     const [face, setFace] = useState(0);
@@ -1034,9 +1037,13 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
     const out = site.out.has(p.id);
     const size = p.sizes && p.sizes.length ? p.sizes[Math.min(si, p.sizes.length - 1)] : null;
     const flavor = p.flavors && p.flavors.length ? p.flavors[Math.min(fi, p.flavors.length - 1)] : null;
-    const price = size ? size.price : p.price;
-    const old = size ? (size.was ?? null) : (p.was ?? null);
-    const key = p.id + '~' + (size ? si : 0) + '~' + (flavor ? fi : 0);
+    // سعر العرض بيتفعّل بس لو الدخول كان من مسار العروض (شريط العروض في الرئيسية أو صفحة /offers)
+    // الدخول من صفحة القسم أو من البحث بيفضل بالسعر الأساسي
+    const fromOffer = new URLSearchParams(loc.search).get('o') === '1';
+    const offerOn = fromOffer && !!p.offer && Date.now() <= OFFER_UNTIL;
+    const price = offerOn && p.offer ? p.offer.price : (size ? size.price : p.price);
+    const old = offerOn && p.offer ? p.offer.old : (size ? (size.was ?? null) : (p.was ?? null));
+    const key = p.id + '~' + (size ? si : 0) + '~' + (flavor ? fi : 0) + (offerOn ? '~o' : '');
     const q = qty[key] || 0;
     const pct = old && old > price ? Math.round((1 - price / old) * 100) : 0;
     const front = (flavor && p.flavorPhotos && p.flavorPhotos[flavor]) || p.photo;
@@ -1088,7 +1095,7 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
             <p className="pd-brand" dir="ltr">{p.brand}</p>
             <h1 className="pd-name" dir="ltr">{(sizeFace(p.id, Math.min(si, (p.sizes || []).length - 1), !!(p.sizes && p.sizes.length > 1)) || { name: p.name }).name}</h1>
             {site.ratings[p.id] ? <Stars r={site.ratings[p.id]} big /> : null}
-            <div className="pd-price">{price > 0 ? <>{p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}<span className={'pd-avail' + (out ? ' is-out' : '')}>{out ? 'غير متوفر' : 'متوفر'}</span></div>
+            <div className="pd-price">{price > 0 ? <>{offerOn && p.offer ? <><strong><Price v={p.offer.price} /></strong><s className="shop-was"><Price v={p.offer.old} /></s><span className="shop-off">وفّر {pct}%</span></> : p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}<span className={'pd-avail' + (out ? ' is-out' : '')}>{out ? 'غير متوفر' : 'متوفر'}</span></div>
             {(() => { const pd = PDP_CONTENT[p.id]; const dt = pd ? ((pd.desc && pd.desc !== 'غير متوفر' ? pd.desc : '') || p.desc || '') : (p.desc || PDESC[sec ? sec.id : ''] || PDESC.protein); return dt ? <p className="pd-desc">{dt}</p> : null; })()}
             <p className="pd-ar">{AR_CAT[sec ? sec.id : ''] || (sec ? sec.label : 'مكمل')} من <bdi dir="ltr">{p.brand}</bdi>{line ? ' — ' + line : ''}. متاح في KORVEX مع توصيل لكل محافظات مصر{price > 0 ? '، بسعر ' + money(price) : ''}.</p>
             <dl className="pd-facts">
@@ -1516,7 +1523,7 @@ function HomeTop({ offersOn }: { offersOn: boolean }) {
                     {items.map(p => {
                         const o = p.offer!;
                         const pct = o.old > o.price ? Math.round((1 - o.price / o.old) * 100) : 0;
-                        return <a key={p.id} className="home-offer" href={'/p/' + p.id} onClick={e => { e.preventDefault(); nav('/p/' + p.id); }}>
+                        return <a key={p.id} className="home-offer" href={'/p/' + p.id + '?o=1'} onClick={e => { e.preventDefault(); nav('/p/' + p.id + '?o=1'); }}>
                             <span className="home-offer-img"><img src={p.photoSm || p.photo} alt="" loading="lazy" />{pct ? <i className="home-offer-off">−{pct}%</i> : null}</span>
                             <span className="home-offer-t">
                                 <span className="home-offer-b" dir="ltr">{p.brand}</span>
