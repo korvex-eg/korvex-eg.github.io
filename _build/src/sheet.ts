@@ -464,6 +464,19 @@ function buildSiteData(tabs: Tabs | null): SiteData {
         if (p.id === 'massgainer-10' && /60\s*servings/i.test(p.name)) p.name = p.name.replace(/60\s*servings/i, '10 servings');
     }
 
+    // الكابتن (22-12-2026): الكرياتين مونوهيدرات مش منكّه — خيار النكهة بيتشال خالص من منتجات الكرياتين
+    // اللي مفيهاش نكهة حقيقية (Unflavored/Neutral لوحدها مش نكهة). Red Rex 300g (creatine-4) الشيت
+    // مكتوب فيه Orange;Mango وهي مش منكهة، فبيتشال بالاسم. أي منتج كرياتين منكّه فعلاً بيفضل زي ما هو.
+    const UNFLAVORED_ONLY = /^(unflavored|neutral|بدون نكهة|بلا نكهة|سادة|بدون)$/i;
+    const FORCE_PLAIN = new Set(['creatine-4']);
+    for (const sec of Object.keys(prods)) for (const p of prods[sec]) {
+        if (sec !== 'creatine') continue;
+        if (FORCE_PLAIN.has(p.id) || (p.flavors && p.flavors.length && p.flavors.every(f => UNFLAVORED_ONLY.test(String(f).trim())))) {
+            p.flavors = undefined;
+            p.flavorPhotos = undefined;
+        }
+    }
+
     return {
         products: prods, all, best, bestReady, byId, out, catLabel, sections, hidden: hiddenAll, sectionOf: pSec, store: { ...store, shipping: SHIP_LINE, price_date: PRICE_DATE, hours: HOURS_LINE },
         bundleRows, offers,
