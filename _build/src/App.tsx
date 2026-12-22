@@ -2,7 +2,7 @@ import React, { memo, useCallback, useContext, useEffect, useMemo, useRef, useSt
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Product } from './data';
 import { PDP_CONTENT } from './pdpContent';
-import { loadSiteData, BUILTIN, SiteData, SectionDef, BundleDef, Rating, SHIP_LINE, SHIP_FREE_2000, SHIP_PREPAID, PAY_NUMBER, ACTIVE_CITIES, DAKAHLIA, GOVERNORATES, govFee, OFFER_UNTIL } from './sheet';
+import { loadSiteData, BUILTIN, SiteData, SectionDef, BundleDef, Rating, SHIP_LINE, SHIP_FREE_2000, SHIP_PREPAID, PAY_NUMBER, GOVERNORATES, govFee, OFFER_UNTIL } from './sheet';
 import { Admin } from './Admin';
 import { ADMIN_ENDPOINT } from './adminConfig';
 import { AboutPage, PolicyPage } from './Info';
@@ -554,7 +554,6 @@ function GlobalSearch({ qty, onBump }: { qty: Record<string, number>; onBump: (i
 
 
 
-const OTHER_AREA = '__other__';
 
 const COUPON_ON = false; // خانة كود الخصم مقفولة لحد ما السكربت الجديد يتنشر
 // رفع صورة التحويل: بيتفعّل مع نسخة السكريبت اللي بتستقبل الملف
@@ -701,22 +700,11 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
         </div>
         {ship === 0 ? <p className="free-nudge is-ok">الشحن عليك مجاني{prepaid ? ' (دفع مسبق)' : ''}</p> : <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني — أو اختار الدفع المسبق وتوصلك مجانًا</p>}
         <input required className="shop-search" placeholder="الاسم الثلاثي *" value={name} onChange={e => setName(e.target.value)} aria-label="الاسم الثلاثي" />
-        <p className="deliv-note">التوصيل لكل محافظات مصر. اختار المحافظة، وبعدها المنطقة لو محتاج.</p>
-        <select required value={governorate} onChange={e => { const g = e.target.value; setGovernorate(g); setArea(''); setCity(g === DAKAHLIA && ACTIVE_CITIES.length === 1 ? ACTIVE_CITIES[0].name : ''); }} aria-label="المحافظة">
+        <p className="deliv-note">التوصيل لكل محافظات مصر. اختار المحافظة واكتب عنوانك بالتفصيل.</p>
+        <select required value={governorate} onChange={e => setGovernorate(e.target.value)} aria-label="المحافظة">
             <option value="" disabled>المحافظة *</option>
             {GOVERNORATES.map(g => <option key={g} value={g}>{g}</option>)}
         </select>
-        {governorate === DAKAHLIA ? <>
-        <select required value={city} onChange={e => { setCity(e.target.value); setArea(''); }} aria-label="المدينة">
-            <option value="" disabled>المدينة *</option>
-            {ACTIVE_CITIES.map(c => <option key={c.name} value={c.name}>{c.name}</option>)}
-        </select>
-        <select required value={area} disabled={!city} onChange={e => { if (e.target.value === OTHER_AREA) { setArea(''); window.open(wa('أهلا KORVEX، منطقتي مش موجودة في القايمة. أنا في ' + (city || ACTIVE_CITIES[0].name) + ' ف منطقة: '), '_blank', 'noopener'); } else setArea(e.target.value); }} aria-label="المنطقة">
-            <option value="" disabled>المنطقة *</option>
-            {(ACTIVE_CITIES.find(c => c.name === city)?.areas || []).map(a => <option key={a} value={a}>{a}</option>)}
-            <option value={OTHER_AREA}>منطقتي مش موجودة</option>
-        </select>
-        </> : null}
         <textarea required className="shop-search" rows={2} placeholder="العنوان بشكل مفصل: المدينة، الحي، الشارع، علامة مميزة *" value={addr} onChange={e => setAddr(e.target.value)} aria-label="العنوان بشكل مفصل" />
         <input required className="shop-search" type="tel" inputMode="tel" pattern="01[0-9]{9}" dir="ltr" placeholder="رقم للتواصل (01xxxxxxxxx) *" value={phone} onChange={e => setPhone(e.target.value)} aria-label="رقم للتواصل" />
         <input className="shop-search" type="tel" inputMode="tel" pattern="01[0-9]{9}" dir="ltr" placeholder="رقم إضافي (اختياري)" value={phone2} onChange={e => setPhone2(e.target.value)} aria-label="رقم إضافي" />
