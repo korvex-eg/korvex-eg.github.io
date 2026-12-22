@@ -284,7 +284,7 @@ import card_protein_9 from './photos/protein-9-card.webp';
 import card_protein_maxfit from './photos/protein-maxfit-card.webp';
 import card_citrulline_1 from './photos/citrulline-1-card.webp';
 
-export type Product={id:string;brand:string;name:string;price:number;was:number|null;photo:string;photoSm?:string;fbPhoto?:string;back?:string;photos?:string[];order?:number;best?:number;desc?:string;disc?:number;sizes?:{label:string;price:number;was?:number|null;img?:string;photo?:string;photoSm?:string}[];flavors?:string[];flavorPhotos?:Record<string,string>};
+export type Product={id:string;brand:string;name:string;price:number;was:number|null;photo:string;photoSm?:string;fbPhoto?:string;back?:string;photos?:string[];order?:number;best?:number;desc?:string;disc?:number;sizes?:{label:string;price:number;was?:number|null;img?:string;photo?:string;photoSm?:string}[];flavors?:string[];flavorPhotos?:Record<string,string>;offer?:{old:number;price:number}};
 export const products:Record<string,Product[]>={
   isolate:[
     {id:'novogen-isolate-2kg',brand:"Novogen",name:"Whey Protein Isolate 2kg, 60 servings",price:3800,was:null,photo:card_novogen_isolate_2kg},

@@ -1005,3 +1005,86 @@ a.kvx-top-en, a.solb-logo { text-decoration: none; cursor: pointer; }
 .co-sum-row.co-sum-total { margin-top: 1px; padding: 9px 0 2px; border-top: 1px solid #2b2b33; color: #fff; font-size: 15px; }
 .co-sum-row.co-sum-total > span { color: #fff; font-weight: 700; }
 .co-sum-row.co-sum-total > strong { font-size: 19px; color: #fff; }
+
+/* ═══════════ قسم العروض / رأس السنة ═══════════ */
+/* التلج والزينة جوه القسم ده بس، وخفيفين: transform/opacity فقط */
+.ny-sec{position:relative;overflow:hidden;padding:0 0 34px;background:#08070a}
+.ny-hero{position:relative;overflow:hidden;margin:0 0 22px;padding:78px 18px 40px;text-align:center;
+  background:
+    radial-gradient(120% 90% at 50% -10%,rgba(184,35,43,.55) 0%,rgba(120,18,25,.28) 38%,rgba(8,7,10,0) 72%),
+    radial-gradient(80% 60% at 85% 100%,rgba(233,196,106,.14) 0%,rgba(8,7,10,0) 70%),
+    linear-gradient(180deg,#100a0c 0%,#0a0709 60%,#08070a 100%);
+  border-bottom:1px solid rgba(233,196,106,.22)}
+.ny-hero:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,rgba(255,255,255,0) 2px 9px)}
+.ny-lights{position:absolute;top:0;left:0;width:100%;height:64px;pointer-events:none}
+.ny-bulb{filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 9px currentColor);animation:nyGlow 3.4s ease-in-out infinite}
+.ny-bulb.b0{animation-delay:0s}.ny-bulb.b1{animation-delay:.5s}.ny-bulb.b2{animation-delay:1s}.ny-bulb.b3{animation-delay:1.5s}
+@keyframes nyGlow{0%,100%{opacity:.35}50%{opacity:1}}
+.ny-snow{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:3;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,#000 26%,rgba(0,0,0,.55) 44%,rgba(0,0,0,.3) 68%,rgba(0,0,0,.16) 100%);
+  mask-image:linear-gradient(180deg,#000 0%,#000 26%,rgba(0,0,0,.55) 44%,rgba(0,0,0,.3) 68%,rgba(0,0,0,.16) 100%)}
+.ny-snow-hero{-webkit-mask-image:none;mask-image:none}
+.ny-snow i{position:absolute;top:0;border-radius:50%;background:#fff;display:block;
+  animation-name:nyFall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+.ny-snow i.f1{background:#dfe8f6;opacity:.75}
+.ny-snow i.f2{box-shadow:0 0 5px rgba(255,255,255,.6)}
+.ny-snow i.ball{background:radial-gradient(circle at 34% 28%,#fff 0%,#f4f8ff 40%,#ccd6e6 76%,#a9b6cb 100%);
+  box-shadow:0 0 12px rgba(255,255,255,.55),inset -2px -3px 7px rgba(120,135,160,.4)}
+.ny-snow i.bauble{background:radial-gradient(circle at 32% 26%,#fff7dc 0%,#eecb74 36%,#b8892a 76%,#7a5613 100%);
+  box-shadow:0 0 14px rgba(233,196,106,.6)}
+@keyframes nyFall{
+  0%{transform:translate3d(0,-32px,0)}
+  33%{transform:translate3d(calc(var(--dx,20px) * .55),calc(var(--fall,900px) * .34),0)}
+  66%{transform:translate3d(calc(var(--dx,20px) * .32),calc(var(--fall,900px) * .68),0)}
+  100%{transform:translate3d(var(--dx,20px),var(--fall,900px),0)}
+}
+.ny-santa{position:absolute;left:10px;bottom:2px;width:186px;height:206px;opacity:.97;pointer-events:none;filter:drop-shadow(0 10px 30px rgba(0,0,0,.45))}
+.ny-art-b{width:206px;height:224px;left:6px}
+.ny-art-c{width:206px;height:222px;left:6px}
+.ny-2027{position:absolute;top:34px;left:50%;transform:translateX(-50%);font:800 120px/1 system-ui,sans-serif;letter-spacing:.06em;
+  color:transparent;-webkit-text-stroke:1px rgba(233,196,106,.16);pointer-events:none;user-select:none}
+@media(max-width:700px){
+  .ny-hero{padding:46px 14px 30px}
+  .ny-halo{transform:scale(.6);transform-box:fill-box;transform-origin:center}
+  .ny-santa{position:relative;left:auto;right:auto;bottom:auto;display:block;margin:10px auto 4px;
+    width:108px;height:120px;opacity:.97}
+  .ny-art-b{width:126px;height:112px}.ny-art-c{width:112px;height:124px}
+  .ny-2027{display:none}
+  .ny-snow i.f1{display:none}
+  .ny-snow i.ball{opacity:.75}}
+.ny-kicker{position:relative;margin:6px 0 8px;font:600 11px/1.4 system-ui,sans-serif;letter-spacing:.28em;color:#e9c46a;opacity:.9}
+.ny-title{position:relative;margin:0 0 8px;font-size:clamp(28px,7vw,44px);line-height:1.15;color:#fff;
+  text-shadow:0 2px 18px rgba(184,35,43,.55)}
+.ny-sub{position:relative;margin:0 auto 16px;max-width:420px;color:#e7dede;font-size:15px}
+.ny-timer{position:relative;display:inline-flex;align-items:center;gap:10px;direction:ltr;
+  padding:12px 22px;border-radius:14px;border:1px solid rgba(233,196,106,.34);background:rgba(20,12,14,.72)}
+.ny-t-cell{display:flex;flex-direction:column;align-items:center;min-width:56px}
+.ny-t-cell b{font-size:28px;line-height:1.1;color:#f0d68a;font-weight:800;font-variant-numeric:tabular-nums;text-shadow:0 2px 12px rgba(233,196,106,.35)}
+.ny-t-cell i{font-style:normal;font-size:9.5px;color:#a3958a;letter-spacing:.08em}
+.ny-t-sep{color:rgba(233,196,106,.32);font-weight:200;font-size:15px;transform:translateY(-5px)}
+.ny-over{color:#e9c46a;font-size:14px}
+.ny-grid{padding:0 12px;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:701px){.ny-grid{justify-content:center;grid-template-columns:repeat(auto-fit,minmax(220px,260px));gap:16px}}
+.ny-grid .shop-tile{border-color:rgba(233,196,106,.22);box-shadow:0 8px 26px rgba(0,0,0,.45)}
+.offer-now{color:#ff6b6b}
+.ny-grid .shop-off{background:rgba(184,35,43,.18);border:1px solid rgba(233,196,106,.45);color:#f0d68a;font-weight:700}
+.ny-grid .shop-was{opacity:.75}
+.ny-grid .shop-price{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:0 4px;justify-content:center}
+.ny-grid .shop-off{margin:0;flex:0 0 auto;white-space:nowrap}
+.ny-grid .shop-price strong{flex:0 0 auto}
+.ny-note{margin:16px 16px 6px;text-align:center;color:#9d9494;font-size:12px}
+.ny-empty{margin:26px auto;max-width:420px;padding:28px 18px;text-align:center;border-radius:18px;
+  border:1px dashed rgba(233,196,106,.3);background:rgba(18,11,13,.6)}
+.ny-empty-t{margin:0 0 6px;color:#fff;font-weight:700}
+.ny-empty-s{margin:0 0 16px;color:#a99f9f;font-size:13px}
+.ny-back{display:block;margin:8px auto 0;background:none;border:0;color:#b9aeae;font:inherit;cursor:pointer}
+.ny-chip{border-color:rgba(233,196,106,.45)!important;color:#f0d68a!important}
+.ny-drw .drw-ico{color:#e9c46a}
+.ny-tile .ny-tile-badge{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:34px;color:#e9c46a;
+  background:radial-gradient(circle at 50% 45%,rgba(184,35,43,.85),rgba(10,7,9,.95) 70%)}
+.ny-tile{border:1px solid rgba(233,196,106,.35)!important}
+@media(prefers-reduced-motion:reduce){
+  .ny-snow i{animation:none;display:none}
+  .ny-bulb{animation:none;opacity:.85}
+}

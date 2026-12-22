@@ -1,6 +1,6 @@
 import { products as builtinProducts, Product, unavailable as builtinUnavailable, PHOTOS, EXTRAS } from './data';
 import { SNAP, SNAP_AT } from './sheetSnapshot';
-import { STATIC_SECTIONS, STATIC_INFO, STATIC_FAQ, STATIC_REVIEWS } from './sheetStatic';
+import { STATIC_SECTIONS, STATIC_INFO, STATIC_FAQ, STATIC_REVIEWS, STATIC_OFFERS } from './sheetStatic';
 import { PRICE_DATE } from './priceDate';
 import brandLogo from './photos/brand-logo.webp';
 import { SHEET_PHOTO, SHEET_PHOTO_S } from './sheetPhotos';
@@ -35,6 +35,11 @@ export type StoreInfo = { hours: string; payment: string; shipping: string; retu
 export type InfoCard = { t: string; d: string };
 export type Faq = { q: string; a: string };
 export type BundleDef = { name: string; suit: string; ids: string[]; discount: number };
+// العروض: بتتقرا من تاب «العروض» في الشيت، ومحدودة بتاريخ النهاية
+export type OfferRow = { id: string; old: number | null; price: number; order: number | null };
+export const OFFER_UNTIL_ISO = '2027-01-03T23:59:59+02:00';
+export const OFFER_UNTIL = new Date(OFFER_UNTIL_ISO).getTime();
+export const offersLive = (n: number, now = Date.now()) => n > 0 && now <= OFFER_UNTIL;
 export type RawBundle = { row: number; name: string; suit: string; ids: string; discount: number };
 export type RatingItem = { stars: number; text: string; name: string; at: string };
 export type Rating = { avg: number; count: number; items: RatingItem[] };
@@ -58,6 +63,7 @@ export type SiteData = {
     ratings: RatingsMap;
     bundles: BundleDef[];
     bundleRows: RawBundle[];
+    offers: OfferRow[];
     live?: boolean;
 };
 
@@ -434,6 +440,30 @@ function buildSiteData(tabs: Tabs | null): SiteData {
         if (name && ids.length && !bHidden) bundles.push({ name, suit, ids, discount: disc });
     }
 
+    // ── العروض: تاب «العروض» — بنطبّق سعر العرض على المنتج، والسعر القديم بيتحفظ للعرض المشطوب ──
+    const offers: OfferRow[] = [];
+    {
+        const rows = (STATIC_OFFERS || []).filter(o => o && o.id && !o.hidden && o.price > 0);
+        for (const o of rows) {
+            const p = byId.get(o.id);
+            if (!p) continue;
+            const base = p.price > 0 ? p.price : null;
+            const oldPrice = o.old != null && o.old > o.price ? o.old : (base != null && base > o.price ? base : null);
+            if (oldPrice == null) continue;
+            if (p.sizes && p.sizes.length) {
+                let idx = p.sizes.findIndex(sz => sz.price === base);
+                if (idx < 0) idx = 0;
+                p.sizes = p.sizes.map((sz, i) => i === idx ? { ...sz, price: o.price, was: oldPrice } : sz);
+            } else {
+                p.was = oldPrice;
+                p.price = o.price;
+            }
+            p.offer = { old: oldPrice, price: o.price };
+            offers.push({ id: o.id, old: oldPrice, price: o.price, order: o.order ?? null });
+        }
+        offers.sort((a, b) => (a.order ?? 9999) - (b.order ?? 9999));
+    }
+
     // تصحيح من الكابتن (2026-12-15): الملصق وصفحة الموزع بيقولوا 60 سكوب، والحصة 6 سكوبات (300 جم) = 10 حصص،
     // والشيت لسه مكتوب فيه «60 servings». الشرط بيتحقق من الاسم الحالي، فلو الشيت اتعدّل التصحيح ده بيسكت لوحده.
     for (const s of Object.keys(prods)) for (const p of prods[s]) {
@@ -442,7 +472,7 @@ function buildSiteData(tabs: Tabs | null): SiteData {
 
     return {
         products: prods, all, best, bestReady, byId, out, catLabel, sections, hidden: hiddenAll, sectionOf: pSec, store: { ...store, shipping: SHIP_LINE, price_date: PRICE_DATE, hours: HOURS_LINE },
-        bundleRows,
+        bundleRows, offers,
         info: fixInfo(info.length ? info : BUILTIN_INFO),
         faq: fixFaq(faq.length ? faq : BUILTIN_FAQ),
         reviews: reviews.length ? reviews : BUILTIN_REVIEWS,

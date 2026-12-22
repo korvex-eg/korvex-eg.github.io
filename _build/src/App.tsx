@@ -2,7 +2,7 @@ import React, { memo, useCallback, useContext, useEffect, useMemo, useRef, useSt
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Product } from './data';
 import { PDP_CONTENT } from './pdpContent';
-import { loadSiteData, BUILTIN, SiteData, SectionDef, BundleDef, Rating, SHIP_LINE, SHIP_FREE_2000, SHIP_PREPAID, PAY_NUMBER, ACTIVE_CITIES, DAKAHLIA, GOVERNORATES, govFee } from './sheet';
+import { loadSiteData, BUILTIN, SiteData, SectionDef, BundleDef, Rating, SHIP_LINE, SHIP_FREE_2000, SHIP_PREPAID, PAY_NUMBER, ACTIVE_CITIES, DAKAHLIA, GOVERNORATES, govFee, OFFER_UNTIL } from './sheet';
 import { Admin } from './Admin';
 import { ADMIN_ENDPOINT } from './adminConfig';
 import { AboutPage, PolicyPage } from './Info';
@@ -236,7 +236,7 @@ function RateOrder({ items }: { items: CartItem[] }) {
     </div>;
 }
 
-const Tile = memo(function Tile({ p, qty, onBump }: { p: Product; qty: Record<string, number>; onBump: (id: string, d: number) => void }) {
+const Tile = memo(function Tile({ p, qty, onBump, showOffer }: { p: Product; qty: Record<string, number>; onBump: (id: string, d: number) => void; showOffer?: boolean }) {
     const nav = useNavigate();
     const site = useContext(SiteCtx);
     const onAdd = useContext(AddCtx);
@@ -295,7 +295,7 @@ const Tile = memo(function Tile({ p, qty, onBump }: { p: Product; qty: Record<st
             <Link className="shop-name pd-link" to={'/p/' + p.id} dir="ltr">{shownName}</Link>
             {site.ratings[p.id] ? <Stars r={site.ratings[p.id]} /> : null}
             <p className="shop-spec">{line}</p>
-            <p className="shop-price">{price > 0 ? <>{p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}{!out ? <span className="shop-avail">متوفر</span> : null}</p>
+            <p className="shop-price">{price > 0 ? <>{showOffer && p.offer ? <><strong className="offer-now"><Price v={price} /></strong><s className="shop-was"><Price v={p.offer.old} /></s><span className="shop-off">وفّر {Math.round((1 - p.offer.price / p.offer.old) * 100)}%</span></> : p.disc && p.disc > 0 && p.disc < 95 ? <><strong><Price v={price} /></strong><s className="shop-was"><Price v={Math.round(price / (1 - p.disc / 100))} /></s><span className="shop-off">خصم {Math.round(p.disc)}%</span></> : <strong><Price v={price} /></strong>}</> : <strong className="shop-soon">السعر قريب</strong>}{!out ? <span className="shop-avail">متوفر</span> : null}</p>
             {p.sizes && p.sizes.length > 1 ? <div className="shop-opts" role="group" aria-label="الحجم">{p.sizes.map((sz, i) => <button key={sz.label} type="button" className={'shop-chip' + (i === si ? ' is-sel' : '')} onClick={() => setSi(i)}>{sz.label}</button>)}</div> : null}
             {p.flavors && p.flavors.length ? <FlavorPick flavors={p.flavors} value={fi} onChange={setFi} /> : null}
             {out || price <= 0
@@ -388,6 +388,7 @@ function CatBar() {
     const go = (to: string) => (e: React.MouseEvent) => { e.preventDefault(); nav(to); };
     return <nav className="catbar" aria-label="الأقسام">
         <a href="/" className={'catbar-chip' + (!cur ? ' is-on' : '')} aria-current={!cur ? 'page' : undefined} onClick={go('/')}>كل الأقسام</a>
+        {site.offers.length > 0 && Date.now() <= OFFER_UNTIL ? <a href="/offers" className={'catbar-chip ny-chip' + (loc.pathname === '/offers' ? ' is-on' : '')} aria-current={loc.pathname === '/offers' ? 'page' : undefined} onClick={go('/offers')}>العروض</a> : null}
         {site.sections.map(c => <a key={c.id} href={c.path} className={'catbar-chip' + (cur && cur.id === c.id ? ' is-on' : '')} aria-current={cur && cur.id === c.id ? 'page' : undefined} onClick={go(c.path)}>{c.label}</a>)}
     </nav>;
 }
@@ -937,6 +938,11 @@ function ProdMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
                 <button type="button" className="drw-x" onClick={onClose} aria-label="قفل القائمة">{uIcons.x}</button>
             </div>
             <div className="drw-list">
+                {site.offers.length > 0 && Date.now() <= OFFER_UNTIL ? <a href="/offers" className="drw-row ny-drw" onClick={go('/offers')}>
+                    <span className="drw-ico" aria-hidden="true">★</span>
+                    <span className="drw-label">العروض</span>
+                    <span className="drw-chev" aria-hidden="true">{uIcons.chev}</span>
+                </a> : null}
                 {rows.map(({ r, sec }) => <a key={r.id} href={sec!.path} className="drw-row" onClick={go(sec!.path)}>
                     <span className="drw-ico" aria-hidden="true">{icons[r.id] || null}</span>
                     <span className="drw-label" dir="ltr">{r.label}</span>
@@ -1147,6 +1153,264 @@ function Rails({ qty, onBump, only }: { qty: Record<string, number>; onBump: (id
     })}</>;
 }
 
+
+// ───────────── قسم العروض / رأس السنة ─────────────
+// التلج والزينة بيتعرضوا جوه القسم ده بس — مش في باقي الموقع (التلج في كل صفحة بيهنّج التليفونات القديمة)
+const NY_LIGHTS = (() => {
+    const out: { x: number; y: number; c: string }[] = [];
+    for (let i = 0; i < 14; i++) {
+        const t = i / 13;
+        const x = 8 + t * 84;
+        const y = 6 + Math.sin(t * Math.PI) * 7;
+        out.push({ x, y, c: ['#e9c46a', '#d94b3f', '#e9c46a', '#f4f1de'][i % 4] });
+    }
+    return out;
+})();
+
+// ── تلج القسم: طبقتين (بعيد صغير + قريب كبير) + كور تلج وكرات ذهبية ──
+// مولّد ثابت (مش Math.random) عشان السيرفر والكلاينت يطلعوا نفس الحبات بالظبط
+const NY_FLAKES = (() => {
+    let seed = 20270103;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    type F = { l: number; sz: number; d: number; dl: number; op: number; dx: number; cls: string };
+    const out: F[] = [];
+    // طبقة بعيدة: حبات صغيرة كتير، بطيئة، باهتة، منتشرة على العرض كله
+    for (let i = 0; i < 60; i++) {
+        const sz = 1.6 + rnd() * 2.4;
+        out.push({ l: rnd() * 100, sz, d: 13 + rnd() * 9, dl: -rnd() * 22, op: 0.4 + rnd() * 0.32, dx: -30 + rnd() * 60, cls: 'f1' });
+    }
+    // طبقة قريبة: حبات أوضح، أسرع شوية، انحراف أكبر مع الرياح
+    for (let i = 0; i < 40; i++) {
+        const sz = 3.2 + rnd() * 3;
+        out.push({ l: rnd() * 100, sz, d: 7.5 + rnd() * 5, dl: -rnd() * 12, op: 0.6 + rnd() * 0.35, dx: -46 + rnd() * 92, cls: 'f2' });
+    }
+    // كور تلج كبيرة (قريبة قوي من الكاميرا)
+    for (let i = 0; i < 12; i++) {
+        const sz = 9 + rnd() * 10;
+        out.push({ l: rnd() * 100, sz, d: 6 + rnd() * 4, dl: -rnd() * 10, op: 0.9, dx: -60 + rnd() * 120, cls: 'ball' });
+    }
+    // كرات زينة ذهبية — لمسة فخامة
+    for (let i = 0; i < 3; i++) {
+        const sz = 8 + rnd() * 5;
+        out.push({ l: 6 + rnd() * 88, sz, d: 9 + rnd() * 4, dl: -rnd() * 11, op: 0.92, dx: -50 + rnd() * 100, cls: 'bauble' });
+    }
+    return out;
+})();
+
+// تلج زيادة جوه الهيرو بس — عشان الجزء العلوي يبقى كثيف والكروت تحت خفيفة
+const NY_HERO_FLAKES = (() => {
+    let seed = 20271231;
+    const rnd = () => { seed = (seed * 1103515245 + 12345) & 0x7fffffff; return seed / 0x7fffffff; };
+    type F = { l: number; sz: number; d: number; dl: number; op: number; dx: number; cls: string };
+    const out: F[] = [];
+    for (let i = 0; i < 26; i++) {
+        const sz = 2.2 + rnd() * 3.4;
+        out.push({ l: rnd() * 100, sz, d: 6 + rnd() * 6, dl: -rnd() * 12, op: 0.55 + rnd() * 0.4, dx: -40 + rnd() * 80, cls: rnd() > 0.86 ? 'ball' : 'f2' });
+    }
+    return out;
+})();
+
+function NySnow({ className = '', flakes = NY_FLAKES }: { className?: string; flakes?: typeof NY_FLAKES }) {
+    const ref = useRef<HTMLDivElement | null>(null);
+    const [h, setH] = useState(1200);
+    useEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const set = () => { const v = el.clientHeight; if (v > 120) setH(v); };
+        set();
+        let ro: any = null;
+        if (typeof ResizeObserver !== 'undefined') { ro = new ResizeObserver(set); ro.observe(el); }
+        else window.addEventListener('resize', set);
+        return () => { if (ro) ro.disconnect(); else window.removeEventListener('resize', set); };
+    }, []);
+    return <div className={'ny-snow ' + className} ref={ref} aria-hidden="true">
+        {flakes.map((f, i) => <i key={i} className={f.cls} style={{
+            left: f.l.toFixed(2) + '%',
+            width: f.sz.toFixed(1) + 'px',
+            height: f.sz.toFixed(1) + 'px',
+            opacity: f.op,
+            animationDuration: f.d.toFixed(1) + 's',
+            animationDelay: f.dl.toFixed(1) + 's',
+            ['--dx' as any]: f.dx.toFixed(0) + 'px',
+            ['--fall' as any]: h + 'px',
+        }} />)}
+    </div>;
+}
+
+// نسخة رسمة الهيرو — بنختار واحدة ونعرضها للكابتن قبل النشر
+// a = بابا نويل 3D/ريالستيك بإضاءة سينمائية | b = لاين-آرت ذهبي | c = تشكيلة رأس سنة فاخرة من غير بابا نويل
+const NY_VARIANT: 'a' | 'b' | 'c' = (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('ny')) as any || 'a';
+
+// ── ٣ اتجاهات شتوية، كلها ببابا نويل مرسوم بتظليل وإضاءة (مش بلوك) ──
+// الاتجاه ١: كلوز-أب سينمائي — إضاءة حمراء من الجنب + تلج + بوكيه
+function NyArtA() {
+    return <svg className="ny-santa ny-art-a" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
+        <defs>
+            <radialGradient id="aGlow" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stopColor="#ff4a4a" stopOpacity="0.38" /><stop offset="1" stopColor="#b8232b" stopOpacity="0" /></radialGradient>
+            <linearGradient id="aCoat" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#d02a34" /><stop offset="0.55" stopColor="#8d141c" /><stop offset="1" stopColor="#4a0a0f" /></linearGradient>
+            <linearGradient id="aFur" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="0.6" stopColor="#efe9df" /><stop offset="1" stopColor="#b9b1a6" /></linearGradient>
+            <linearGradient id="aBeard" x1="0.2" y1="0" x2="0.8" y2="1"><stop offset="0" stopColor="#ffffff" /><stop offset="0.5" stopColor="#f1ece2" /><stop offset="1" stopColor="#c3bbaf" /></linearGradient>
+            <radialGradient id="aSkin" cx="0.42" cy="0.35" r="0.75"><stop offset="0" stopColor="#f3c6a6" /><stop offset="0.6" stopColor="#e0a986" /><stop offset="1" stopColor="#a86b50" /></radialGradient>
+            <linearGradient id="aRim" x1="0" y1="0" x2="1" y2="0.2"><stop offset="0" stopColor="#ffb4a0" stopOpacity="0" /><stop offset="0.75" stopColor="#ffb4a0" stopOpacity="0.22" /><stop offset="1" stopColor="#ffd7a1" stopOpacity="0.5" /></linearGradient>
+        </defs>
+        <ellipse cx="120" cy="120" rx="118" ry="118" fill="url(#aGlow)" />
+        <circle cx="34" cy="58" r="4" fill="#ffd7a1" opacity="0.35" />
+        <circle cx="206" cy="46" r="6" fill="#ff9d9d" opacity="0.22" />
+        <circle cx="196" cy="132" r="3" fill="#fff" opacity="0.35" />
+        <circle cx="26" cy="150" r="2.5" fill="#fff" opacity="0.3" />
+        <circle cx="214" cy="196" r="5" fill="#ffd7a1" opacity="0.2" />
+        <g transform="translate(24 40) scale(1.55)">
+            <path d="M18 140c0-34 19-54 52-54s52 20 52 54z" fill="url(#aCoat)" />
+            <path d="M56 92h28c0 10-6 16-14 16s-14-6-14-16z" fill="url(#aFur)" />
+            <path d="M36 44c0 34 14 58 34 58s34-24 34-58c-6 10-18 14-34 14s-28-4-34-14z" fill="url(#aBeard)" />
+            <path d="M48 26h44v16c0 11-10 19-22 19s-22-8-22-19z" fill="url(#aSkin)" />
+            <ellipse cx="61" cy="38" rx="3.6" ry="2.7" fill="#3a1f1a" /><ellipse cx="79" cy="38" rx="3.6" ry="2.7" fill="#3a1f1a" />
+            <circle cx="62.2" cy="37.2" r="0.9" fill="#fff" opacity="0.85" /><circle cx="80.2" cy="37.2" r="0.9" fill="#fff" opacity="0.85" />
+            <path d="M55 31c3-3 8-3 11-1M74 30c3-2 8-2 11 1" stroke="#f6f2ea" strokeWidth="3.6" strokeLinecap="round" fill="none" />
+            <path d="M70 42c2.4 0 4 1.6 4 4s-1.6 4-4 4-4-1.6-4-4 1.6-4 4-4z" fill="#c9805f" opacity="0.8" />
+            <path d="M60 55c4-3 8-4 10-1.5 2-2.5 6-1.5 10 1.5-4 5-7 6-10 6s-6-1-10-6z" fill="url(#aBeard)" />
+            <path d="M40 22c1-24 13-40 30-40 13 0 23 9 27 21 2 7 7 11 12 14-5 3-11 2-16-1-5-3-8-6-13-6-12 0-21 4-27 12z" fill="url(#aCoat)" />
+            <path d="M37 19c13-4 37-6 50-5 7 1 10 5 9 10-2 5-6 6-13 6-13-2-30-1-40 1-6 1-9-1-9-5 0-3 1-6 3-7z" fill="url(#aFur)" />
+            <circle cx="122" cy="13" r="10" fill="url(#aFur)" />
+            <path d="M18 140c0-34 19-54 52-54s52 20 52 54z" fill="url(#aRim)" />
+            <path d="M40 22c1-24 13-40 30-40 13 0 23 9 27 21" stroke="#ffd7a1" strokeWidth="1.6" fill="none" opacity="0.35" />
+        </g>
+    </svg>;
+}
+
+// الاتجاه ٢: بانوراما شتاء — صنوبر متلج + قمر + أرضية تلج + بابا نويل في المشهد
+function NyArtB() {
+    return <svg className="ny-santa ny-art-b" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
+        <defs>
+            <radialGradient id="bMoon" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#fff8e6" /><stop offset="0.7" stopColor="#ffe9b8" /><stop offset="1" stopColor="#ffe9b8" stopOpacity="0.1" /></radialGradient>
+            <linearGradient id="bPine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#12332a" /><stop offset="1" stopColor="#0a1a16" /></linearGradient>
+            <linearGradient id="bSnowG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#eef4f7" /><stop offset="1" stopColor="#b9c6cd" /></linearGradient>
+            <linearGradient id="bCoat" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#c92a33" /><stop offset="1" stopColor="#6f0f16" /></linearGradient>
+            <radialGradient id="bWarm" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#ffcf6b" stopOpacity="0.45" /><stop offset="1" stopColor="#ffcf6b" stopOpacity="0" /></radialGradient>
+        </defs>
+        <circle cx="186" cy="52" r="26" fill="url(#bMoon)" />
+        <circle cx="186" cy="52" r="15" fill="#fff8e6" opacity="0.95" />
+        {/* صنوبر */}
+        <path d="M18 196l26-70 26 70z" fill="url(#bPine)" />
+        <path d="M18 196l26-70 26 70z" fill="none" stroke="#dbe7ec" strokeWidth="1.2" opacity="0.35" />
+        <path d="M0 200l20-52 20 52z" fill="url(#bPine)" opacity="0.8" />
+        <path d="M196 200l22-58 22 58z" fill="url(#bPine)" opacity="0.9" />
+        <path d="M182 204l18-44 18 44z" fill="url(#bPine)" opacity="0.7" />
+        {/* أرضية تلج */}
+        <path d="M0 214c40-14 84-16 120-10 40 6 78 10 120 2v54H0z" fill="url(#bSnowG)" opacity="0.9" />
+        <path d="M0 214c40-14 84-16 120-10 40 6 78 10 120 2" stroke="#fff" strokeWidth="1.5" fill="none" opacity="0.5" />
+        {/* فانوس/إضاءة دافية */}
+        <circle cx="150" cy="150" r="34" fill="url(#bWarm)" />
+        {/* بابا نويل */}
+        <g transform="translate(70 84) scale(0.95)">
+            <path d="M8 140c0-30 16-48 44-48s44 18 44 48z" fill="url(#bCoat)" />
+            <path d="M40 96h24c0 9-5 14-12 14s-12-5-12-14z" fill="#f4f1ea" />
+            <path d="M22 52c0 30 12 50 30 50s30-20 30-50c-5 9-16 13-30 13s-25-4-30-13z" fill="#f7f4ee" />
+            <path d="M32 34h40v14c0 10-9 17-20 17s-20-7-20-17z" fill="#e6b79b" />
+            <ellipse cx="44" cy="45" rx="3" ry="2.3" fill="#3a1f1a" /><ellipse cx="60" cy="45" rx="3" ry="2.3" fill="#3a1f1a" />
+            <path d="M24 30c1-21 12-35 26-35 11 0 20 8 23 18 2 6 6 10 10 12-4 3-10 2-14-1-4-3-7-5-11-5-10 0-18 3-24 11z" fill="url(#bCoat)" />
+            <path d="M21 27c11-4 32-5 43-4 6 1 9 4 8 9-2 4-5 5-11 5-11-1-26-1-35 1-5 1-8-1-8-4 0-3 1-5 3-6z" fill="#f7f4ee" />
+            <circle cx="94" cy="21" r="8" fill="#f7f4ee" />
+            {/* كيس هدايا */}
+            <path d="M96 118c10-2 18 4 19 13 1 10-5 16-14 17-10 1-17-4-18-13-1-10 4-16 13-17z" fill="#4a0a0f" />
+        </g>
+    </svg>;
+}
+
+// الاتجاه ٣: فاخر ذهبي — إطار زينة ذهبي + بابا نويل بإضاءة دافية + كرات
+function NyArtC() {
+    return <svg className="ny-santa ny-art-c" viewBox="0 0 240 260" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="cGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f6e3a8" /><stop offset="0.5" stopColor="#d9a93f" /><stop offset="1" stopColor="#8a6516" /></linearGradient>
+            <radialGradient id="cWarm" cx="0.45" cy="0.4" r="0.65"><stop offset="0" stopColor="#ffcf6b" stopOpacity="0.35" /><stop offset="1" stopColor="#ffcf6b" stopOpacity="0" /></radialGradient>
+            <linearGradient id="cCoat" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stopColor="#d4551f" /><stop offset="0.6" stopColor="#8d141c" /><stop offset="1" stopColor="#4a0a0f" /></linearGradient>
+            <linearGradient id="cFur" x1="0" y1="0" x2="0.2" y2="1"><stop offset="0" stopColor="#fffaf0" /><stop offset="0.7" stopColor="#efe4cf" /><stop offset="1" stopColor="#c9bda6" /></linearGradient>
+            <radialGradient id="cSkin" cx="0.42" cy="0.35" r="0.75"><stop offset="0" stopColor="#f7cda9" /><stop offset="0.6" stopColor="#e0a986" /><stop offset="1" stopColor="#a86b50" /></radialGradient>
+        </defs>
+        <circle cx="120" cy="126" r="112" fill="url(#cWarm)" />
+        <circle cx="52" cy="70" r="14" fill="url(#cGold)" opacity="0.9" />
+        <rect x="49" y="52" width="6" height="6" rx="1.5" fill="url(#cGold)" />
+        <circle cx="190" cy="96" r="9" fill="url(#cGold)" opacity="0.75" />
+        <g transform="translate(56 74) scale(1.05)">
+            <path d="M8 140c0-30 16-48 44-48s44 18 44 48z" fill="url(#cCoat)" />
+            <path d="M40 96h24c0 9-5 14-12 14s-12-5-12-14z" fill="url(#cFur)" />
+            <path d="M22 52c0 30 12 50 30 50s30-20 30-50c-5 9-16 13-30 13s-25-4-30-13z" fill="url(#cFur)" />
+            <path d="M32 34h40v14c0 10-9 17-20 17s-20-7-20-17z" fill="url(#cSkin)" />
+            <ellipse cx="44" cy="45" rx="3.2" ry="2.4" fill="#3a1f1a" /><ellipse cx="60" cy="45" rx="3.2" ry="2.4" fill="#3a1f1a" />
+            <circle cx="45" cy="44.2" r="0.8" fill="#fff" opacity="0.85" /><circle cx="61" cy="44.2" r="0.8" fill="#fff" opacity="0.85" />
+            <path d="M38 39c3-3 7-3 10-1M56 38c3-2 7-2 10 1" stroke="#fffaf0" strokeWidth="3.2" strokeLinecap="round" fill="none" />
+            <path d="M52 49c2.2 0 3.6 1.4 3.6 3.6S54.2 56 52 56s-3.6-1.4-3.6-3.6S49.8 49 52 49z" fill="#c9805f" opacity="0.8" />
+            <path d="M24 30c1-21 12-35 26-35 11 0 20 8 23 18 2 6 6 10 10 12-4 3-10 2-14-1-4-3-7-5-11-5-10 0-18 3-24 11z" fill="url(#cCoat)" />
+            <path d="M21 27c11-4 32-5 43-4 6 1 9 4 8 9-2 4-5 5-11 5-11-1-26-1-35 1-5 1-8-1-8-4 0-3 1-5 3-6z" fill="url(#cFur)" />
+            <circle cx="94" cy="21" r="8" fill="url(#cFur)" />
+            <rect x="46" y="112" width="12" height="10" rx="2" fill="url(#cGold)" opacity="0.9" />
+        </g>
+    </svg>;
+}
+
+function NySanta() {
+    if (NY_VARIANT === 'b') return <NyArtB />;
+    if (NY_VARIANT === 'c') return <NyArtC />;
+    return <NyArtA />;
+}
+
+function useOfferCountdown() {
+    const calc = () => {
+        const left = Math.max(0, OFFER_UNTIL - Date.now());
+        const m = Math.floor(left / 60000);
+        return { d: Math.floor(m / 1440), h: Math.floor((m % 1440) / 60), m: m % 60, over: left <= 0 };
+    };
+    const [t, setT] = useState(calc);
+    useEffect(() => {
+        const id = window.setInterval(() => setT(calc()), 30000);
+        return () => window.clearInterval(id);
+    }, []);
+    return t;
+}
+
+function OffersPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id: string, d: number) => void }) {
+    const site = useContext(SiteCtx);
+    const nav = useNavigate();
+    const t = useOfferCountdown();
+    const items = site.offers.map(o => site.byId.get(o.id)).filter((p): p is Product => !!p && !!p.offer);
+    return <section className="ny-sec" aria-label="عروض رأس السنة">
+        <div className="ny-hero">
+            <NySnow className="ny-snow-hero" flakes={NY_HERO_FLAKES} />
+            <svg className="ny-lights" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M6 4 Q 50 18 94 4" stroke="#3a1a1d" strokeWidth="0.5" fill="none" />
+                {NY_LIGHTS.map((l, i) => <g key={i} className={'ny-bulb b' + (i % 4)} style={{ color: l.c }}>
+                    <circle className="ny-halo" cx={l.x} cy={l.y} r="5.2" fill={l.c} opacity="0.2" />
+                    <circle cx={l.x} cy={l.y} r="2.6" fill={l.c} opacity="0.5" />
+                    <circle cx={l.x} cy={l.y} r="1.25" fill="#fff6e2" opacity="0.95" />
+                </g>)}
+            </svg>
+            <span className="ny-2027" aria-hidden="true" dir="ltr">2027</span>
+            <NySanta />
+            <p className="ny-kicker" dir="ltr">KORVEX · NEW YEAR 2027</p>
+            <h1 className="ny-title">عروض رأس السنة</h1>
+            <p className="ny-sub">خصومات على منتجات مختارة — لحد ٣ يناير</p>
+            <div className="ny-timer" role="timer" aria-label="الوقت المتبقي على نهاية العروض">
+                {t.over ? <span className="ny-over">العروض خلصت</span> : <>
+                    <span className="ny-t-cell"><b>{t.d}</b><i>يوم</i></span>
+                    <span className="ny-t-sep">:</span>
+                    <span className="ny-t-cell"><b>{String(t.h).padStart(2, '0')}</b><i>ساعة</i></span>
+                    <span className="ny-t-sep">:</span>
+                    <span className="ny-t-cell"><b>{String(t.m).padStart(2, '0')}</b><i>دقيقة</i></span>
+                </>}
+            </div>
+        </div>
+        <NySnow />
+        {items.length ? <div className="shop-grid ny-grid">{items.map(p => <Tile key={p.id} p={p} qty={qty} onBump={onBump} showOffer />)}</div>
+            : <div className="ny-empty">
+                <p className="ny-empty-t">مفيش عروض شغالة دلوقتي</p>
+                <p className="ny-empty-s">أول ما ننزل عروض جديدة هتلاقيها هنا.</p>
+                <button type="button" className="track-btn" onClick={() => nav('/')}>رجوع للمتجر</button>
+            </div>}
+        <p className="ny-note">الكميات محدودة والعروض لحد ٣ يناير ٢٠٢٧ أو نفاد الكمية.</p>
+        <button type="button" className="ny-back" onClick={() => nav('/')}>↑ كل الأقسام</button>
+    </section>;
+}
+
 export function App() {
     const nav = useNavigate();
     const [site, setSite] = useState<SiteData>(BUILTIN);
@@ -1281,6 +1545,9 @@ export function App() {
     // صفحات معلومات (عننا / السياسة والشروط) — بتاخد الهيدر والفوتر بس من غير أقسام الرئيسية
     const infoPath = loc.pathname.replace(/\/+$/, '');
     const isInfo = infoPath === '/about' || infoPath === '/policy';
+    // قسم العروض: بيظهر بس لو فيه عروض شغالة وقبل تاريخ النهاية
+    const isOffers = infoPath === '/offers';
+    const offersOn = site.offers.length > 0 && Date.now() <= OFFER_UNTIL;
     // صفحة القسم بقت صفحة لوحدها بعنوانها وزرار الرجوع — مفيش نزول تلقائي لصف المنتجات
     if (loc.pathname === '/admin') return <Admin site={site} />;
     const goSearch = () => {
@@ -1314,7 +1581,7 @@ export function App() {
         {(loc.pathname || '').replace(/\/+$/, '') === '/checkout' ? null : <a className={'wa-float' + (waHidden ? ' is-hidden' : '') + (isInfo ? ' wa-float-hi' : '')} href={wa('أهلا KORVEX، عندي استفسار')} target="_blank" rel="noopener noreferrer" aria-label="كلمنا على واتساب">{waIco}</a>}
         {loc.pathname === '/checkout' ? <CheckoutPage items={items} total={total} onClear={() => setQty({})} onBump={(k, d) => bump(k, d)} /> : <>
         <header className="kvx-top"><button type="button" className="menu-btn" onClick={() => setMenuOpen(true)} aria-label="قائمة المنتجات" aria-expanded={menuOpen}><span /><span /><span /></button><a className="kvx-top-en" href="/" dir="ltr" aria-label="KORVEX - الصفحة الرئيسية" onClick={(e) => { e.preventDefault(); nav('/'); }}>KORVEX</a><span className="kvx-top-bar" /><HeaderActions count={count} onCart={() => nav('/checkout')} /></header>
-        {isInfo ? (infoPath === '/policy' ? <PolicyPage /> : <AboutPage />) : <>
+        {isOffers ? <OffersPage qty={qty} onBump={bump} /> : isInfo ? (infoPath === '/policy' ? <PolicyPage /> : <AboutPage />) : <>
         {isProduct ? null : onlyCat ? <CategoryHead cat={onlyCat} /> : <>
         <div className="solb-hero" style={{ backgroundImage: `url(/assets/hero-brand-v4.webp)` }}>
             <div className="solb-hero-fade" aria-hidden="true" />
@@ -1346,6 +1613,7 @@ export function App() {
             <div className="shop-grid">{bestList.map(p => <Tile key={p.id} p={p} qty={qty} onBump={bump} />)}</div>
         </section> : null}
         <nav className="shop-cats" id="cats" aria-label="الأقسام">
+            {offersOn ? <a href="/offers" onClick={e => { e.preventDefault(); nav('/offers'); }} className={'shop-cat-tile ct4 ny-tile' + (loc.pathname === '/offers' ? ' active' : '')}><span className="ct4-bg"><span className="ny-tile-badge" aria-hidden="true">★</span></span><span className="ct4-name">العروض</span></a> : null}
             {site.sections.map(c => <a key={c.id} href={c.path} onClick={e => { e.preventDefault(); nav(loc.pathname === c.path ? '/' : c.path); }} aria-current={loc.pathname === c.path ? 'page' : undefined} className={'shop-cat-tile ct4' + (loc.pathname === c.path ? ' active' : '')}><span className="ct4-bg">{CATIMG[c.id] ? <img src={CATIMG[c.id]} alt="" /> : null}</span><span className="ct4-name">{c.label}</span></a>)}
         </nav>
         </>}

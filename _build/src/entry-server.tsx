@@ -3,7 +3,8 @@ import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { App } from './App';
 import { products } from './data';
-import { BUILTIN_SECTIONS, BUILTIN_RAW } from './sheet';
+import { BUILTIN_SECTIONS, BUILTIN_RAW, OFFER_UNTIL } from './sheet';
+import { STATIC_OFFERS } from './sheetStatic';
 import { HIDDEN_IDS, OUT_IDS } from './sheetStatus';
 
 export type RouteMeta = { path: string; title: string; desc: string; noindex?: boolean; inSitemap?: boolean; noCanon?: boolean };
@@ -71,6 +72,11 @@ export function routes(): RouteMeta[] {
     const d = p.desc && String(p.desc).trim() ? String(p.desc).trim() : (p.name + ' من ' + p.brand + ' متوفر في KORVEX مع توصيل لكل محافظات مصر.');
     out.push({ path: '/p/' + p.id, title: p.brand + ' ' + p.name + ' | KORVEX', desc: d.slice(0, 155), inSitemap: Number(p.price) > 0 && !OUT.has(p.id) });
   }
+  const offersOn = (STATIC_OFFERS || []).some(o => o && !o.hidden && o.price > 0) && Date.now() <= OFFER_UNTIL;
+  // صفحة العروض بتتولد دايمًا (عشان تقدر تتفتح بلينك)، لكن مش بتتفهرس وهي فاضية أو بعد الميعاد
+  out.push(offersOn
+    ? { path: '/offers', title: 'عروض رأس السنة | KORVEX', desc: 'خصومات على منتجات مختارة في KORVEX لحد ٣ يناير ٢٠٢٧ — كمية محدودة وتوصيل لكل محافظات مصر.' }
+    : { path: '/offers', title: 'العروض | KORVEX', desc: 'عروض KORVEX.', noindex: true, inSitemap: false });
   out.push({ path: '/checkout', title: 'إتمام الطلب | KORVEX', desc: 'إتمام الطلب في KORVEX.', noindex: true });
   out.push({ path: '/about', title: 'عننا | KORVEX', desc: 'KORVEX موزّع مكملات رياضية في مصر، وبيوصل لكل محافظات مصر.' });
   out.push({ path: '/policy', title: 'السياسة والشروط | KORVEX', desc: 'البيانات، التوصيل، الأسعار، والاسترجاع في KORVEX.' });
