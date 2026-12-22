@@ -286,6 +286,7 @@ import card_citrulline_1 from './photos/citrulline-1-card.webp';
 import nx_card from './photos/nexus-creanew-500g-card2.webp';
 import nx_card_s from './photos/nexus-creanew-500g-card2-s.webp';
 import nx_back from './photos/nexus-creanew-500g-back.webp';
+import rr_cre_back from './photos/creatine-4-back.webp';
 
 export type Product={id:string;brand:string;name:string;price:number;was:number|null;photo:string;photoSm?:string;fbPhoto?:string;back?:string;photos?:string[];order?:number;best?:number;desc?:string;disc?:number;sizes?:{label:string;price:number;was?:number|null;img?:string;photo?:string;photoSm?:string}[];flavors?:string[];flavorPhotos?:Record<string,string>;offer?:{old:number;price:number}};
 export const products:Record<string,Product[]>={
@@ -354,7 +355,7 @@ export const products:Record<string,Product[]>={
     {id:'creapower-creatine-400',brand:"Crea Power",name:"Monohydrate 400g, 80 servings",price:1200,was:1300,photo:cpCre400,flavors:['Unflavored']},
     {id:'creatine-3',brand:"Dorian Yates",name:"Monohydrate 300g, 60 servings",price:1200,was:1350,photo:p42,flavors:['Strawberry','Peach','Cherry']},
     {id:'redrex-creatine-150',brand:"Red Rex (Big Ramy)",name:"Monohydrate 150g, 30 servings",price:550,was:null,photo:rrCre150,flavors:['Unflavored']},
-    {id:'creatine-4',brand:"Red Rex (Big Ramy)",name:"Monohydrate 300g, 60 servings",price:1050,was:null,photo:p43,flavors:['Orange','Mango','Unflavored']},
+    {id:'creatine-4',brand:"Red Rex (Big Ramy)",name:"Monohydrate 300g, 60 servings",price:1050,was:null,photo:p43,flavors:['Orange','Mango','Unflavored'],photos:[rr_cre_back],back:rr_cre_back},
     {id:'creatine-5',brand:"Challenger",name:"Monohydrate 300g, 60 servings",price:750,was:null,photo:p44,flavors:['Unflavored']},
     {id:'creatine-6',brand:"Muscle Add",name:"Cre Add Monohydrate 300g, 60 servings",price:975,was:null,photo:card_creatine_6,flavors:['Unflavored']},
     {id:'creatine-7',brand:"Novogen",name:"Monohydrate 300g, 60 servings",price:899,was:1000,photo:card_creatine_7},
