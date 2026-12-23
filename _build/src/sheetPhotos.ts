@@ -427,6 +427,8 @@ import n_citrulline_14s from './photos/citrulline-14-card2-s.webp';
 import n_citrulline_17s from './photos/citrulline-17-card2-s.webp';
 import n_nexus_creanew from './photos/nexus-creanew-500g-card2.webp';
 import n_nexus_creanews from './photos/nexus-creanew-500g-card2-s.webp';
+import n_creatine_0x2 from './photos/creatine-0x2-card2.webp';
+import n_creatine_0x2s from './photos/creatine-0x2-card2-s.webp';
 
 // الصور القديمة لكروت الكرياتين — محفوظة عشان الرجوع ليها في أي وقت
 export const SHEET_PHOTO_PREV: Record<string,string> = {
@@ -750,6 +752,7 @@ export const SHEET_PHOTO: Record<string,string> = {
 
   'yava-pureiso-1kg': n_yava_pureiso_1kg,
   'yava-pureiso-2kg': n_yava_pureiso_2kg,
+  'creatine-0x2': n_creatine_0x2,
 };
 
 export const SHEET_PHOTO_S: Record<string,string> = {
@@ -873,4 +876,5 @@ export const SHEET_PHOTO_S: Record<string,string> = {
 
   'yava-pureiso-1kg': n_yava_pureiso_1kgs,
   'yava-pureiso-2kg': n_yava_pureiso_2kgs,
+  'creatine-0x2': n_creatine_0x2s,
 };

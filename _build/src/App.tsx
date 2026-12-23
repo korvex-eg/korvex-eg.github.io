@@ -526,7 +526,7 @@ const blob = (p: Product, catLabel: Record<string, string>) => norm(p.brand + ' 
 
 function GlobalSearch({ qty, onBump }: { qty: Record<string, number>; onBump: (id: string, d: number) => void }) {
     const site = useContext(SiteCtx);
-    const ALL = site.all;
+    const ALL = useMemo(() => site.all.filter(p => !OFFERS_ONLY.has(p.id)), [site.all]);
     const [q, setQ] = useState('');
     const [brand, setBrand] = useState('');
     const brands = useMemo(() => [...new Set(ALL.map(p => canonBrand(p.brand)))].sort((a, b) => a.localeCompare(b, 'en')), [ALL]);
@@ -874,7 +874,7 @@ function HeaderActions({ count, onCart }: { count: number; onCart: () => void })
     const [open, setOpen] = useState(false);
     const box = useRef<HTMLDivElement | null>(null);
     const nq = norm(q.trim());
-    const hits = useMemo(() => nq ? site.all.filter(p => qMatch(blob(p, site.catLabel), nq)).slice(0, 8) : [], [nq, site]);
+    const hits = useMemo(() => nq ? site.all.filter(p => !OFFERS_ONLY.has(p.id) && qMatch(blob(p, site.catLabel), nq)).slice(0, 8) : [], [nq, site]);
     useEffect(() => {
         const onDoc = (e: MouseEvent) => { if (box.current && !box.current.contains(e.target as Node)) setOpen(false); };
         document.addEventListener('mousedown', onDoc);
@@ -1134,6 +1134,8 @@ const SLIDE_IDS = ['protein-0', 'creatine-32', 'preworkout-1'];
 const RAIL_IDS = ['protein', 'isolate', 'creatine', 'massgainer', 'preworkout', 'citrulline', 'carb', 'burner'];
 // منتجات بتتشال من جريد القسم بس (صفحة المنتج بتفضل زي ما هي)
 const GRID_HIDE = new Set<string>([]);
+// بنود عروض بتظهر في قسم العروض بس — مش في الأقسام ولا البحث (صفحة المنتج شغالة عادي)
+const OFFERS_ONLY = new Set<string>(['creatine-0x2']);
 
 const HEROES: string[] = [hero1, hero2, hero3];
 
@@ -1152,7 +1154,7 @@ function HeroSlider() {
 
 function CategoryHead({ cat }: { cat: SectionDef }) {
     const site = useContext(SiteCtx);
-    const n = (site.products[cat.id] || []).filter(p => !GRID_HIDE.has(p.id)).length;
+    const n = (site.products[cat.id] || []).filter(p => !GRID_HIDE.has(p.id) && !OFFERS_ONLY.has(p.id)).length;
     return <>
     <div className="pd-bar cat-bar">
         <Link className="pd-back" to="/">→ رجوع</Link>
@@ -1174,7 +1176,7 @@ function Rails({ qty, onBump, only }: { qty: Record<string, number>; onBump: (id
     const site = useContext(SiteCtx);
     const onAdd = useContext(AddCtx);
     if (only) {
-        const list = (site.products[only.id] || []).filter(p => !GRID_HIDE.has(p.id));
+        const list = (site.products[only.id] || []).filter(p => !GRID_HIDE.has(p.id) && !OFFERS_ONLY.has(p.id));
         const ordered = list.map((p, i) => ({ p, i, r: rankOf(p) })).sort((a, b) => a.r - b.r || a.i - b.i).map(x => x.p);
         return <section className="rail-sec rail-one" id="cat-view" aria-label={only.label}>
             <div className="shop-grid">{ordered.map(p => <Tile key={p.id} p={p} qty={qty} onBump={onBump} />)}</div>
@@ -1182,7 +1184,7 @@ function Rails({ qty, onBump, only }: { qty: Record<string, number>; onBump: (id
     }
     return <>{RAIL_IDS.map(id => {
         const sec = site.sections.find(s => s.id === id);
-        const list = (site.products[id] || []).filter(p => !site.out.has(p.id) && !GRID_HIDE.has(p.id)).slice(0, 5);
+        const list = (site.products[id] || []).filter(p => !site.out.has(p.id) && !GRID_HIDE.has(p.id) && !OFFERS_ONLY.has(p.id)).slice(0, 5);
         if (!sec || !list.length) return null;
         return <section className="rail-sec" key={id} aria-label={sec.label}>
             <div className="rail-head">
@@ -1743,7 +1745,7 @@ export function App() {
         <HomeBundles />
         <div id="products"><Rails qty={qty} onBump={bump} /></div>
         <div className="trust-strip">{TRUST.map(t => <span className="trust-item" key={t.label}><span className="trust-ico">{trustIcons[t.icon]}</span>{t.label}</span>)}</div>
-        <div className="shop-stats"><span><b>{ready ? site.all.length : '…'}</b> منتج</span><span><b>{site.sections.length}</b> أقسام</span><span>طلب في دقيقة</span></div>
+        <div className="shop-stats"><span><b>{ready ? site.all.filter(p => !OFFERS_ONLY.has(p.id)).length : '…'}</b> منتج</span><span><b>{site.sections.length}</b> أقسام</span><span>طلب في دقيقة</span></div>
         <ol className="shop-steps"><li>اختار القسم</li><li>حدّد الكمية</li><li>أكّد الطلب وهيوصلنا</li></ol>
         <GlobalSearch qty={qty} onBump={bump} />
         <div className="goal-sec">
