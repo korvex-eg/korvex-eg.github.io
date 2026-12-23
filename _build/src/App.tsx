@@ -1761,10 +1761,6 @@ export function App() {
             <h2 className="bundle-title">الأكثر مبيعاً <span className="shop-en" dir="ltr">BEST SELLERS</span></h2>
             <div className="shop-grid">{bestList.map(p => <Tile key={p.id} p={p} qty={qty} onBump={bump} />)}</div>
         </section> : null}
-        <nav className="shop-cats" id="cats" aria-label="الأقسام">
-            {offersOn ? <a href="/offers" onClick={e => { e.preventDefault(); nav('/offers'); }} className={'shop-cat-tile ct4 ny-tile' + (loc.pathname === '/offers' ? ' active' : '')}><span className="ct4-bg"><span className="ny-tile-badge" aria-hidden="true">★</span></span><span className="ct4-name">العروض</span></a> : null}
-            {site.sections.map(c => <a key={c.id} href={c.path} onClick={e => { e.preventDefault(); nav(loc.pathname === c.path ? '/' : c.path); }} aria-current={loc.pathname === c.path ? 'page' : undefined} className={'shop-cat-tile ct4' + (loc.pathname === c.path ? ' active' : '')}><span className="ct4-bg">{CATIMG[c.id] ? <img src={CATIMG[c.id]} alt="" /> : null}</span><span className="ct4-name">{c.label}</span></a>)}
-        </nav>
         </>}
         {isProduct || !onlyCat ? null : <Rails qty={qty} onBump={bump} only={onlyCat} />}
         <Routes><Route path="/p/:id" element={<ProductPage qty={qty} onBump={bump} />} /><Route path="*" element={null} /></Routes>
