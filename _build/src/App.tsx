@@ -2,7 +2,7 @@ import React, { memo, useCallback, useContext, useEffect, useMemo, useRef, useSt
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Product } from './data';
 import { PDP_CONTENT } from './pdpContent';
-import { loadSiteData, BUILTIN, SiteData, SectionDef, BundleDef, Rating, SHIP_LINE, SHIP_FREE_2000, SHIP_PREPAID, PAY_NUMBER, GOVERNORATES, govFee, OFFER_UNTIL } from './sheet';
+import { loadSiteData, BUILTIN, SiteData, SectionDef, BundleDef, Rating, SHIP_LINE, SHIP_FREE_2000, SHIP_PREPAID, PAY_NUMBER, GOVERNORATES, govFee, prepaidFee, OFFER_UNTIL } from './sheet';
 import { Admin } from './Admin';
 import { ADMIN_ENDPOINT } from './adminConfig';
 import { AboutPage, PolicyPage } from './Info';
@@ -31,7 +31,7 @@ import cat_carb from './photos/cat/carb.webp';
 import cat_isolate from './photos/cat/isolate.webp';
 import cat_burner from './photos/cat/burner.webp';
 
-const SHIP_MSGS = ['شحن مجاني عند الدفع المسبق', SHIP_FREE_2000];
+const SHIP_MSGS = ['خصم ٥٠٪ على الشحن مع الدفع المسبق', SHIP_FREE_2000];
 const SHIP_EMOJI = ['💳', '📦'];
 
 const PHONE = '201152884715';
@@ -603,7 +603,9 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
     const [checking, setChecking] = useState(false);
     const shipBase = governorate ? govFee(governorate) : 0;
     const prepaid = pay !== 'cash';
-    const ship = (prepaid || total >= FREE_SHIP_OVER) ? 0 : shipBase;
+    const freeShip = total >= FREE_SHIP_OVER;
+    // الدفع المسبق: نص سعر الشحن. الكاش: سعر الشحن الكامل، ومجاني فوق ٢٠٠٠ ج.
+    const ship = freeShip || !governorate ? 0 : (prepaid ? prepaidFee(governorate) : shipBase);
     const disc = applied ? Math.round(total * rate) : 0;
     // خصم الدفع المسبق 2% على (المنتجات + الشحن)
     const prepaidDisc = prepaid ? Math.round((total + ship) * 0.02 * 100) / 100 : 0;
@@ -663,8 +665,8 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
     };
     return <form className="checkout-card" onSubmit={submit}>
         {ship === 0
-            ? <div className="ship-prog is-ok" role="status"><p className="ship-prog-txt">الشحن عليك مجاني ✓{prepaid ? ' (دفع مسبق)' : ''}</p></div>
-            : <div className="ship-prog" role="status"><div className="ship-prog-bar"><span style={{ width: Math.min(100, Math.round((total / FREE_SHIP_OVER) * 100)) + '%' }} /></div><p className="ship-prog-txt">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> وتوصلك مجانًا — أو ادفع مسبق وتوصلك مجانًا على طول</p></div>}
+            ? <div className="ship-prog is-ok" role="status"><p className="ship-prog-txt">الشحن عليك مجاني ✓{freeShip ? '' : ''}</p></div>
+            : <div className="ship-prog" role="status"><div className="ship-prog-bar"><span style={{ width: Math.min(100, Math.round((total / FREE_SHIP_OVER) * 100)) + '%' }} /></div><p className="ship-prog-txt">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> وتوصلك مجانًا — أو ادفع مسبق وخد خصم ٥٠٪ على الشحن</p></div>}
         <ul className="checkout-items cart-list">{items.map(it => { const d = cartParts(it); return <li key={it.key} className="cart-row">
             {it.img ? <img className="cart-img" src={it.img} alt="" loading="lazy" /> : <span className="cart-img cart-img-ph" aria-hidden="true">K</span>}
             <div className="cart-info">
@@ -693,12 +695,12 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
         {applied ? <p className="checkout-discount">خصم {applied}: -{Math.round(rate * 100)}% (−{money(disc)})</p> : null}
         <div className="co-sum">
             <p className="co-sum-row"><span>المنتجات</span><strong><Price v={total} /></strong></p>
-            <p className="co-sum-row co-sum-ship"><span>الشحن</span><strong>{ship === 0 ? 'مجاني' : (governorate ? <Price v={ship} /> : 'بيتحدد بعد اختيار المحافظة')}</strong></p>
+            <p className="co-sum-row co-sum-ship"><span>الشحن{prepaid && ship > 0 ? ' (خصم ٥٠٪ دفع مسبق)' : ''}</span><strong>{!governorate && !freeShip ? 'بيتحدد بعد اختيار المحافظة' : ship === 0 ? 'مجاني' : <Price v={ship} />}</strong></p>
             {applied ? <p className="co-sum-row"><span>خصم {applied}</span><strong>−<Price v={disc} /></strong></p> : null}
             {prepaidDisc > 0 ? <p className="co-sum-row"><span>خصم دفع مسبق 2%</span><strong>−<Price v={prepaidDisc} /></strong></p> : null}
             <p className="co-sum-row co-sum-total checkout-total"><span>الإجمالي</span><strong><Price v={final} /></strong></p>
         </div>
-        {ship === 0 ? <p className="free-nudge is-ok">الشحن عليك مجاني{prepaid ? ' (دفع مسبق)' : ''}</p> : <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني — أو اختار الدفع المسبق وتوصلك مجانًا</p>}
+        {ship === 0 ? <p className="free-nudge is-ok">الشحن عليك مجاني{freeShip ? ' (فوق ٢٠٠٠ ج)' : ''}</p> : <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني — أو اختار الدفع المسبق وخد خصم ٥٠٪ على الشحن</p>}
         <input required className="shop-search" placeholder="الاسم الثلاثي *" value={name} onChange={e => setName(e.target.value)} aria-label="الاسم الثلاثي" />
         <p className="deliv-note">التوصيل لكل محافظات مصر. اختار المحافظة واكتب عنوانك بالتفصيل.</p>
         <select required value={governorate} onChange={e => setGovernorate(e.target.value)} aria-label="المحافظة">
@@ -713,7 +715,7 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
             <legend>طريقة الدفع</legend>
             {(['cash', 'instapay', 'vodafone'] as const).map(k => <label key={k} className={'pay-opt' + (pay === k ? ' is-sel' : '')}><input type="radio" name="pay" value={k} checked={pay === k} onChange={() => setPay(k)} /><span>{PAY_LABEL[k]}</span></label>)}
             {pay !== 'cash' ? <div className="pay-info">
-                <p className="pay-title">استفيد بخصم 2% وارفع صورة التحويل</p>
+                <p className="pay-title">استفيد بخصم ٥٠٪ على الشحن وخصم 2% وارفع صورة التحويل</p>
                 <div className="pay-brands" aria-hidden="true">
                     <span className="pay-brand pay-brand-vf"><i />فودافون كاش</span>
                     <span className="pay-brand pay-brand-ip"><i />انستاباي</span>
@@ -1683,7 +1685,7 @@ export function App() {
     const addedItem = addedKey ? (items.find(it => it.key === addedKey) || null) : null;
     const basketPanel = items.length > 0 ? <div className="basket-card">
         <div className="basket-sum"><strong>{count}</strong> منتج في طلبك · الإجمالي <strong><Price v={total} /></strong></div>
-        {total < FREE_SHIP_OVER ? <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني — أو ادفع مسبق في الشيك أوت وتوصلك مجانًا</p> : <p className="free-nudge is-ok">الشحن عليك مجاني</p>}
+        {total < FREE_SHIP_OVER ? <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني — أو ادفع مسبق في الشيك أوت وخد خصم ٥٠٪ على الشحن</p> : <p className="free-nudge is-ok">الشحن عليك مجاني</p>}
         <div className="basket-actions">
             <a className="basket-send" href="/checkout" onClick={(e) => { e.preventDefault(); nav('/checkout'); }}>إتمام الطلب ←</a>
             <button type="button" className="basket-clear" onClick={() => setQty({})}>مسح</button>

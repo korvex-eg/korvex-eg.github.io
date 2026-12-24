@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { HOURS_LINE, SHIP_FREE_2000, SHIP_PREPAID } from './sheet';
+import { HOURS_LINE, SHIP_FREE_2000 } from './sheet';
 
 const PHONE = '201152884715';
 const wa = (text: string) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
@@ -66,7 +66,7 @@ export function PolicyPage() {
             </div>
             <div className="info-card">
                 <h2>التوصيل</h2>
-                <p>التوصيل لكل محافظات مصر، من يوم لـ ٣ أيام. {SHIP_PREPAID} (انستاباي أو فودافون كاش)، وشحن مجاني كمان فوق ٢٠٠٠ ج.</p>
+                <p>التوصيل لكل محافظات مصر، من يوم لـ ٣ أيام. الدفع المسبق (انستاباي أو فودافون كاش) عليه خصم ٥٠٪ على الشحن، والشحن مجاني فوق ٢٠٠٠ ج.</p>
             </div>
             <div className="info-card">
                 <h2>الاسترجاع والاستبدال</h2>

@@ -110,8 +110,12 @@ export const govFee = (gov: string) => (gov === DAKAHLIA ? FEE_DAKAHLIA : FEE_OT
 export const DEFAULT_FEE = Math.min(...ACTIVE_CITIES.map(c => c.fee));
 const toAr = (n: number) => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
 export const HOURS_LINE = 'متاح ٢٤ ساعة لاستقبال الطلبات — الجمعة إجازة';
+// ٢٤-١٢-٢٠٢٦ (الكابتن): الدفع المسبق بقى عليه خصم ٥٠٪ على الشحن بدل شحن مجاني
+export const PREPAID_SHIP_OFF = 0.5;
+// شحن الدفع المسبق = نص سعر الشحن (الدقهلية ٢٥ ج، باقي المحافظات ٣٧.٥ ج)
+export const prepaidFee = (gov: string) => Math.round(govFee(gov) * (1 - PREPAID_SHIP_OFF) * 100) / 100;
 export const SHIP_FREE_2000 = 'شحن مجاني فوق ٢٠٠٠ ج';
-export const SHIP_PREPAID = 'شحن مجاني عند الدفع المسبق';
+export const SHIP_PREPAID = 'خصم ٥٠٪ على الشحن مع الدفع المسبق';
 export const SHIP_LINE = 'التوصيل لكل محافظات مصر' + '. ' + SHIP_PREPAID + '، و' + SHIP_FREE_2000 + '. التوصيل من يوم لـ ٣ أيام.';
 export const PAY_NUMBER = '01152884715';
 const PAY_ANSWER = 'كاش عند الاستلام، أو انستاباي، أو فودافون كاش على رقم ' + PAY_NUMBER + '. بعد التحويل ابعت صورة الإيصال على واتساب.';
