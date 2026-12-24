@@ -17,6 +17,7 @@ const Price = ({ v }: { v: number }) => {
     if (!ready) return <span className="px-skel" aria-label="السعر بيتحمّل">—</span>;
     return <>{money(v)}</>;
 };
+import { OFFER_PHOTO, OFFER_PHOTO_S } from './sheetPhotos';
 import brandLogo from './photos/brand-logo.webp';
 import heroBrand from './photos/hero-brand-v4.webp';
 import hero1 from './photos/hero-1.webp';
@@ -281,8 +282,10 @@ const Tile = memo(function Tile({ p, qty, onBump, showOffer }: { p: Product; qty
     const sizePhoto = (size && size.photo) || null;
     const sizePhotoSm = (size && size.photoSm) || sizePhoto;
     const flavPhoto = (flavor && p.flavorPhotos && p.flavorPhotos[flavor]) || null;
-    const img = sizePhoto || flavPhoto || p.photo;
-    const imgSm = sizePhotoSm || sizePhoto || flavPhoto || p.photoSm || p.photo;
+    // كارت العرض (بالسعر) بيتعرض في قسم العروض بس — القسم وصفحة المنتج بيفضلوا على كارت المنتج
+    const offPhoto = showOffer && p.offer ? (OFFER_PHOTO[p.id] || null) : null;
+    const img = offPhoto || sizePhoto || flavPhoto || p.photo;
+    const imgSm = (showOffer && p.offer ? (OFFER_PHOTO_S[p.id] || offPhoto) : null) || sizePhotoSm || sizePhoto || flavPhoto || p.photoSm || p.photo;
     const flipIdx = canFlip ? photoIdxs.indexOf(si) : -1;
     return <article id={'prod-' + p.id} className={'shop-tile' + (out ? ' is-out' : '')}>
         <div className="shop-photo-wrap">
@@ -1511,7 +1514,7 @@ function HomeTop({ offersOn }: { offersOn: boolean }) {
                         const o = p.offer!;
                         const pct = o.old > o.price ? Math.round((1 - o.price / o.old) * 100) : 0;
                         return <a key={p.id} className="home-offer" href={'/p/' + p.id + '?o=1'} onClick={e => { e.preventDefault(); nav('/p/' + p.id + '?o=1'); }}>
-                            <span className="home-offer-img"><img src={p.photoSm || p.photo} alt="" loading="lazy" />{pct ? <i className="home-offer-off">−{pct}%</i> : null}</span>
+                            <span className="home-offer-img"><img src={OFFER_PHOTO_S[p.id] || OFFER_PHOTO[p.id] || p.photoSm || p.photo} alt="" loading="lazy" />{pct ? <i className="home-offer-off">−{pct}%</i> : null}</span>
                             <span className="home-offer-t">
                                 <span className="home-offer-b" dir="ltr">{p.brand}</span>
                                 <span className="home-offer-n">{p.name}</span>

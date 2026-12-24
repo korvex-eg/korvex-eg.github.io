@@ -431,6 +431,10 @@ import n_creatine_0x2 from './photos/creatine-0x2-card2.webp';
 import n_creatine_0x2s from './photos/creatine-0x2-card2-s.webp';
 import n_massgainer_20 from './photos/massgainer-20-card2.webp';
 import n_massgainer_20s from './photos/massgainer-20-card2-s.webp';
+import o_creatine_42 from './photos/creatine-42-offer.webp';
+import o_creatine_42s from './photos/creatine-42-offer-s.webp';
+import o_massgainer_20 from './photos/massgainer-20-offer.webp';
+import o_massgainer_20s from './photos/massgainer-20-offer-s.webp';
 
 // الصور القديمة لكروت الكرياتين — محفوظة عشان الرجوع ليها في أي وقت
 export const SHEET_PHOTO_PREV: Record<string,string> = {
@@ -881,4 +885,15 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'yava-pureiso-2kg': n_yava_pureiso_2kgs,
   'creatine-0x2': n_creatine_0x2s,
   'massgainer-20': n_massgainer_20s,
+};
+
+
+// كروت العرض (بالسعر) — بتظهر في قسم العروض وستريب العروض بس، مش في القسم ولا صفحة المنتج
+export const OFFER_PHOTO: Record<string,string> = {
+  'creatine-42': o_creatine_42,
+  'massgainer-20': o_massgainer_20,
+};
+export const OFFER_PHOTO_S: Record<string,string> = {
+  'creatine-42': o_creatine_42s,
+  'massgainer-20': o_massgainer_20s,
 };
