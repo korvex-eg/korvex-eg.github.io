@@ -1035,7 +1035,9 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
     const price = offerOn && p.offer ? p.offer.price : (size ? size.price : p.price);
     const old = offerOn && p.offer ? p.offer.old : (size ? (size.was ?? null) : (p.was ?? null));
     const key = p.id + '~' + (size ? si : 0) + '~' + (flavor ? fi : 0) + (offerOn ? '~o' : '');
-    const q = qty[key] || 0;
+    // الكمية في صفحة المنتج بتبدأ من ١ — الصفر مش بيتعرض ولا بيتحسب
+    const qInCart = qty[key] || 0;
+    const q = qInCart > 0 ? qInCart : 1;
     const pct = old && old > price ? Math.round((1 - price / old) * 100) : 0;
     const front = (flavor && p.flavorPhotos && p.flavorPhotos[flavor]) || p.photo;
     const back = p.back || '';
@@ -1123,9 +1125,9 @@ function ProductPage({ qty, onBump }: { qty: Record<string, number>; onBump: (id
                     <div className="shop-qty" role="group" aria-label="الكمية">
                         <button type="button" onClick={() => onBump(key, 1)} aria-label="زود الكمية">+</button>
                         <span aria-live="polite">{q}</span>
-                        <button type="button" onClick={() => onBump(key, -1)} disabled={q === 0} aria-label="قلل الكمية">−</button>
+                        <button type="button" onClick={() => { if (qInCart > 1) onBump(key, -1); }} disabled={q <= 1} aria-label="قلل الكمية">−</button>
                     </div>
-                    <button type="button" className="shop-order" dir="ltr" onClick={() => { if (q === 0) onBump(key, 1); nav('/checkout'); }}>Order Now</button>
+                    <button type="button" className="shop-order" dir="ltr" onClick={() => { if (qInCart === 0) onBump(key, 1); nav('/checkout'); }}>Order Now</button>
                 </>}
             </div>
         </div>
