@@ -2,7 +2,7 @@ import React, { memo, useCallback, useContext, useEffect, useMemo, useRef, useSt
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Product } from './data';
 import { PDP_CONTENT } from './pdpContent';
-import { loadSiteData, BUILTIN, SiteData, SectionDef, BundleDef, Rating, SHIP_LINE, SHIP_FREE_2000, SHIP_PREPAID, PAY_NUMBER, GOVERNORATES, govFee, prepaidFee, OFFER_UNTIL } from './sheet';
+import { loadSiteData, BUILTIN, SiteData, SectionDef, BundleDef, Rating, SHIP_LINE, SHIP_FREE_2000, SHIP_PREPAID, PAY_NUMBER, GOVERNORATES, govFee, prepaidFee, FEE_DAKAHLIA, FEE_OTHER_GOV, FREE_SHIP_OVER, FEE_LO, FEE_HI, SHIP_RULE, OFFER_UNTIL } from './sheet';
 import { Admin } from './Admin';
 import { ADMIN_ENDPOINT } from './adminConfig';
 import { AboutPage, PolicyPage } from './Info';
@@ -37,7 +37,6 @@ const SHIP_EMOJI = ['💳', '📦'];
 const PHONE = '201152884715';
 const wa = (text: string) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 const money = (n: number) => n.toLocaleString('en-US') + ' ج';
-const FREE_SHIP_OVER = 2000;
 
 const I = (d: React.ReactNode) => <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
 const CAT_PICK: Record<string, string> = { protein: 'protein-0', isolate: 'novogen-isolate-2kg', creatine: 'creatine-32', massgainer: 'massgainer-14', preworkout: 'preworkout-1', citrulline: 'citrulline-13', carb: 'carb-19', burner: 'black-spider-25' };
@@ -695,16 +694,18 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
         {applied ? <p className="checkout-discount">خصم {applied}: -{Math.round(rate * 100)}% (−{money(disc)})</p> : null}
         <div className="co-sum">
             <p className="co-sum-row"><span>المنتجات</span><strong><Price v={total} /></strong></p>
-            <p className="co-sum-row co-sum-ship"><span>الشحن{prepaid && ship > 0 ? ' (خصم ٥٠٪ دفع مسبق)' : ''}</span><strong>{!governorate && !freeShip ? 'بيتحدد بعد اختيار المحافظة' : ship === 0 ? 'مجاني' : <Price v={ship} />}</strong></p>
+            <p className="co-sum-row co-sum-ship"><span>الشحن{prepaid && ship > 0 ? ' (خصم ٥٠٪ دفع مسبق)' : ''}</span><strong>{!governorate && !freeShip ? (FEE_LO === FEE_HI ? `${FEE_HI} ج` : `${FEE_LO}–${FEE_HI} ج حسب المحافظة`) : ship === 0 ? 'مجاني' : <Price v={ship} />}</strong></p>
             {applied ? <p className="co-sum-row"><span>خصم {applied}</span><strong>−<Price v={disc} /></strong></p> : null}
             {prepaidDisc > 0 ? <p className="co-sum-row"><span>خصم دفع مسبق 2%</span><strong>−<Price v={prepaidDisc} /></strong></p> : null}
             <p className="co-sum-row co-sum-total checkout-total"><span>الإجمالي</span><strong><Price v={final} /></strong></p>
         </div>
-        {ship === 0 ? <p className="free-nudge is-ok">الشحن عليك مجاني{freeShip ? ' (فوق ٢٠٠٠ ج)' : ''}</p> : <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني — أو اختار الدفع المسبق وخد خصم ٥٠٪ على الشحن</p>}
+        {ship === 0 && freeShip ? <p className="free-nudge is-ok">الشحن عليك مجاني (فوق ٢٠٠٠ ج)</p>
+            : <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني — أو اختار الدفع المسبق وخد خصم ٥٠٪ على الشحن</p>}
         <input required className="shop-search" placeholder="الاسم الثلاثي *" value={name} onChange={e => setName(e.target.value)} aria-label="الاسم الثلاثي" />
         <p className="deliv-note">التوصيل لكل محافظات مصر. اختار المحافظة واكتب عنوانك بالتفصيل.</p>
+        <p className="ship-rule">{SHIP_RULE}</p>
         <select required value={governorate} onChange={e => setGovernorate(e.target.value)} aria-label="المحافظة">
-            <option value="" disabled>المحافظة *</option>
+            <option value="" disabled>اختار المحافظة *</option>
             {GOVERNORATES.map(g => <option key={g} value={g}>{g}</option>)}
         </select>
         <textarea required className="shop-search" rows={2} placeholder="العنوان بشكل مفصل: المدينة، الحي، الشارع، علامة مميزة *" value={addr} onChange={e => setAddr(e.target.value)} aria-label="العنوان بشكل مفصل" />
@@ -1685,6 +1686,7 @@ export function App() {
     const addedItem = addedKey ? (items.find(it => it.key === addedKey) || null) : null;
     const basketPanel = items.length > 0 ? <div className="basket-card">
         <div className="basket-sum"><strong>{count}</strong> منتج في طلبك · الإجمالي <strong><Price v={total} /></strong></div>
+        <p className="ship-rule">{SHIP_RULE}</p>
         {total < FREE_SHIP_OVER ? <p className="free-nudge">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> للشحن المجاني — أو ادفع مسبق في الشيك أوت وخد خصم ٥٠٪ على الشحن</p> : <p className="free-nudge is-ok">الشحن عليك مجاني</p>}
         <div className="basket-actions">
             <a className="basket-send" href="/checkout" onClick={(e) => { e.preventDefault(); nav('/checkout'); }}>إتمام الطلب ←</a>

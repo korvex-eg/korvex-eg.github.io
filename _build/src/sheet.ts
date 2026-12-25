@@ -104,7 +104,7 @@ export const ACTIVE_CITIES = DELIVERY_CITIES.filter(c => c.on && c.areas.length 
 // محافظات مصر الـ٢٧ — الدقهلية الأولانية (هي الأساس)، وباقي المحافظات وراها.
 export const DAKAHLIA = 'الدقهلية';
 export const FEE_DAKAHLIA = 50;
-export const FEE_OTHER_GOV = 75;
+export const FEE_OTHER_GOV = 100;
 export const GOVERNORATES: string[] = [DAKAHLIA, 'القاهرة', 'الجيزة', 'الإسكندرية', 'القليوبية', 'الشرقية', 'البحيرة', 'المنوفية', 'الغربية', 'كفر الشيخ', 'دمياط', 'بورسعيد', 'الإسماعيلية', 'السويس', 'شمال سيناء', 'جنوب سيناء', 'الفيوم', 'بني سويف', 'المنيا', 'أسيوط', 'سوهاج', 'قنا', 'الأقصر', 'أسوان', 'البحر الأحمر', 'الوادي الجديد', 'مطروح'];
 export const govFee = (gov: string) => (gov === DAKAHLIA ? FEE_DAKAHLIA : FEE_OTHER_GOV);
 export const DEFAULT_FEE = Math.min(...ACTIVE_CITIES.map(c => c.fee));
@@ -116,7 +116,15 @@ export const PREPAID_SHIP_OFF = 0.5;
 export const prepaidFee = (gov: string) => Math.round(govFee(gov) * (1 - PREPAID_SHIP_OFF) * 100) / 100;
 export const SHIP_FREE_2000 = 'شحن مجاني فوق ٢٠٠٠ ج';
 export const SHIP_PREPAID = 'خصم ٥٠٪ على الشحن مع الدفع المسبق';
-export const SHIP_LINE = 'التوصيل لكل محافظات مصر' + '. ' + SHIP_PREPAID + '، و' + SHIP_FREE_2000 + '. التوصيل من يوم لـ ٣ أيام.';
+// سطر سعر الشحن — مبني على الأرقام الفعلية فوق، فأي تغيير فيها بيمشي لوحده على الموقع
+export const FREE_SHIP_OVER = 2000;
+export const FEE_LO = Math.min(FEE_DAKAHLIA, FEE_OTHER_GOV);
+export const FEE_HI = Math.max(FEE_DAKAHLIA, FEE_OTHER_GOV);
+export const SHIP_RULE = FEE_LO === FEE_HI
+    ? `الشحن ${FEE_HI}\u00a0ج لكل المحافظات، ومجاني فوق ${FREE_SHIP_OVER}\u00a0ج · ${SHIP_PREPAID}.`
+    : `الشحن ${FEE_OTHER_GOV}\u00a0ج لباقي المحافظات، و${FEE_DAKAHLIA}\u00a0ج للدقهلية، ومجاني فوق ${FREE_SHIP_OVER}\u00a0ج · ${SHIP_PREPAID}.`;
+// السطر الموحّد اللي بيظهر في التشيك أوت ومعلومات الطلب والأسئلة الشائعة — بيحمل نفس الأرقام
+export const SHIP_LINE = 'التوصيل لكل محافظات مصر. ' + SHIP_RULE + ' التوصيل من يوم لـ ٣ أيام.';
 export const PAY_NUMBER = '01152884715';
 const PAY_ANSWER = 'كاش عند الاستلام، أو انستاباي، أو فودافون كاش على رقم ' + PAY_NUMBER + '. بعد التحويل ابعت صورة الإيصال على واتساب.';
 const ORDER_ANSWER = 'اختار المنتج، حدّد الكمية، واضغط Order Now، املأ بياناتك واختار طريقة الدفع. طلبك بيوصلنا على طول وبنكلمك على واتساب لتأكيده.';

@@ -390,6 +390,9 @@ button.shop-order { border: 0; cursor: pointer; font-family: inherit; width: 100
 .free-nudge { margin: 8px 0 0; font-size: 13px; color: #ffb3bf; }
 .free-nudge strong { color: #fff; }
 .free-nudge.is-ok { color: #7bd88f; }
+/* سطر قاعدة الشحن — بيبان من أول ما السلة/الشيك أوت يفتحوا */
+.ship-rule { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: #cfd3da; background: #14141a; border: 1px solid #262630; border-radius: 12px; padding: 8px 10px; }
+.free-nudge.ship-rule { color: #cfd3da; }
 .pay-box { border: 1px solid #2b2b33; border-radius: 16px; margin: 4px 0; padding: 8px 12px 12px; display: grid; gap: 8px; }
 .pay-box legend { font-size: 12px; color: #b6bac2; padding: 0 8px; }
 .pay-opt { display: flex; align-items: center; gap: 8px; border: 1px solid #2b2b33; border-radius: 12px; padding: 12px 12px; font-size: 14px; color: #eef0f3; cursor: pointer; }
