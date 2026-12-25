@@ -663,8 +663,8 @@ function Checkout({ items, total, onClear, onDone, onBump }: { items: CartItem[]
         window.scrollTo(0, 0);
     };
     return <form className="checkout-card" onSubmit={submit}>
-        {ship === 0
-            ? <div className="ship-prog is-ok" role="status"><p className="ship-prog-txt">الشحن عليك مجاني ✓{freeShip ? '' : ''}</p></div>
+        {ship === 0 && freeShip
+            ? <div className="ship-prog is-ok" role="status"><p className="ship-prog-txt">الشحن عليك مجاني ✓ (فوق ٢٠٠٠ ج)</p></div>
             : <div className="ship-prog" role="status"><div className="ship-prog-bar"><span style={{ width: Math.min(100, Math.round((total / FREE_SHIP_OVER) * 100)) + '%' }} /></div><p className="ship-prog-txt">فاضلك <strong><Price v={FREE_SHIP_OVER - total} /></strong> وتوصلك مجانًا — أو ادفع مسبق وخد خصم ٥٠٪ على الشحن</p></div>}
         <ul className="checkout-items cart-list">{items.map(it => { const d = cartParts(it); return <li key={it.key} className="cart-row">
             {it.img ? <img className="cart-img" src={it.img} alt="" loading="lazy" /> : <span className="cart-img cart-img-ph" aria-hidden="true">K</span>}
