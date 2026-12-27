@@ -1,5 +1,7 @@
 // صور المنتجات من الشيت (كروت KORVEX) — مولّد آلي
 
+import s_combo_creatine_citrulline from './photos/combo-creatine-citrulline-sheet.webp';
+import s_combo_creatine_citrullines from './photos/combo-creatine-citrulline-sheet-s.webp';
 import s_ahmedali_isolate from './photos/ahmedali-isolate-sheet.webp';
 import s_anabolic_cuts from './photos/anabolic-cuts-sheet.webp';
 import s_animal_cuts from './photos/animal-cuts-sheet.webp';
@@ -756,6 +758,7 @@ export const SHEET_PHOTO: Record<string,string> = {
   'yava-pureiso-2kg': n_yava_pureiso_2kg,
   'creatine-0x2': n_creatine_0x2,
   'massgainer-20': n_massgainer_20,
+  'combo-creatine-citrulline': s_combo_creatine_citrulline,
 };
 
 export const SHEET_PHOTO_S: Record<string,string> = {
@@ -881,5 +884,6 @@ export const SHEET_PHOTO_S: Record<string,string> = {
   'yava-pureiso-2kg': n_yava_pureiso_2kgs,
   'creatine-0x2': n_creatine_0x2s,
   'massgainer-20': n_massgainer_20s,
+  'combo-creatine-citrulline': s_combo_creatine_citrullines,
 };
 
