@@ -34,7 +34,7 @@ import cat_burner from './photos/cat/burner.webp';
 const SHIP_MSGS = ['خصم ٥٠٪ على الشحن مع الدفع المسبق', SHIP_FREE_2000];
 const SHIP_EMOJI = ['💳', '📦'];
 
-const PHONE = '201152884715';
+const PHONE = '201065442015';
 const wa = (text: string) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 const money = (n: number) => n.toLocaleString('en-US') + ' ج';
 

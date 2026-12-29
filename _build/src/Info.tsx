@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { HOURS_LINE, SHIP_FREE_2000, SHIP_RULE } from './sheet';
 
-const PHONE = '201152884715';
+const PHONE = '201065442015';
 const wa = (text: string) => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
 
 function InfoBar({ label }: { label: string }) {
