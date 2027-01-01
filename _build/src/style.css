@@ -1222,3 +1222,8 @@ a.kvx-top-en, a.solb-logo { text-decoration: none; cursor: pointer; }
 
 /* أرقام السعر في صفحة المنتج تفضل ثابتة العرض */
 .pd-price strong{font-variant-numeric:tabular-nums}
+
+/* ديسكتوب: بانر عريض لصف المنتجات (الموبايل زي ما هو) */
+@media (min-width: 900px) {
+  .solb-hero { background-image: url('./photos/hero-brand-wide.webp') !important; background-size: cover; background-position: center center; }
+}
